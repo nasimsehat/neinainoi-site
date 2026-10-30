@@ -35,7 +35,7 @@
       <input class="hide" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit">sign up</button>
     </form>
-    <p class="done" role="status" hidden>thank you. check your inbox.</p>
+    <p class="done" role="status" hidden>thank you. you are on the list.</p>
     <a class="privacy" href="/privacy.html">privacy</a>
   </div>
 </main>
@@ -46,7 +46,7 @@
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const res = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { accept: 'application/json' } }).catch(() => null);
-    if (res && res.ok) { f.hidden = true; done.textContent = 'thank you. check your inbox.'; }
+    if (res && res.ok) { f.hidden = true; done.textContent = 'thank you. you are on the list.'; }
     else { done.textContent = 'that did not work. try again.'; }
     done.hidden = false;
   });

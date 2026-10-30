@@ -208,7 +208,8 @@ never names a city or country as origin.
   Rates are placeholders until a customs broker confirms the duty code.
 - Email signup (DECIDED): no third party visible anywhere. The form posts to our own
   `/api/subscribe` (Cloudflare Pages Function, `lib/signup.js`). The list is stored in
-  Cloudflare D1, double opt-in. Mail goes from hello@neinainoi.com through Resend, unbranded.
+  Cloudflare D1. Single step (DECIDED by the founder): signing up puts the address on the list
+  and sends one welcome email. No confirmation click. Mail goes from hello@neinainoi.com through Resend, unbranded.
   Both emails point to instagram @nei.nai.noi. The list moves to Shopify at launch.
 - Hosting: Cloudflare Pages. The private preview sits behind Cloudflare Access.
 - Screen size of w: 24 px at phone width, growing with the viewport (`--w` in CSS).
