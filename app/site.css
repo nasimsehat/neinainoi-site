@@ -224,3 +224,96 @@ button{font:inherit;color:inherit;cursor:pointer}
   .foot .preview{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+
+/* ---------- v2: the project first ---------- */
+.cjk{display:flex;gap:14px;font:400 15px/1.4 "Noto Sans SC","PingFang SC","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--grey);margin-top:10px}
+.cjk.side,.cjk.vline2{writing-mode:vertical-rl;flex-direction:row}
+.hero .vline2{position:absolute;z-index:5;right:calc(var(--pad) + 34px);top:24px;margin:0;background:var(--white);padding:10px 5px;font-size:13px;color:var(--ink)}
+.hero-go{position:absolute;z-index:6;left:var(--pad);top:24px}
+
+/* the field */
+.field{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.field-stage{background:var(--white);outline:var(--line);outline-offset:-1.5px;touch-action:none}
+.field-svg{width:100%;height:auto;display:block;user-select:none}
+.field-grid circle{fill:var(--ink);opacity:.35}
+.fp{cursor:grab;color:var(--ink);pointer-events:bounding-box}
+.fp:focus{outline:none}
+.fp.on,.fp:focus-visible{color:var(--loud)}
+.fp .hit{fill:none;stroke:transparent;stroke-width:1.6;pointer-events:stroke}
+.field-joins circle{fill:var(--white);stroke:var(--ink);stroke-width:.06}
+.field .adders{grid-column:1;margin-top:-8px}
+.field .add{display:inline-flex;align-items:center;gap:10px;--u:3.4px}
+.field-side{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;gap:16px}
+.field .counts{display:flex;flex-direction:column;gap:8px;--u:3.4px}
+.field .counts span{display:flex;align-items:center;gap:10px}
+.field .code b{word-break:break-all;font-weight:400}
+.field .hint{color:var(--grey)}
+.field.mini{grid-template-columns:1fr}
+.play{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.play-title{font-size:clamp(56px,7.4vw,120px)}
+
+/* three parts: one line, letters, chinese and japanese standing beside */
+.parts3{position:relative}
+.parts3 .cjk.side{position:absolute;right:var(--pad);top:96px}
+.parts3 .trio{margin-top:40px}
+.parts3 .under{margin-top:18px}
+
+/* looks: the title stands up the left edge */
+.looks-sec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
+.vtitle{writing-mode:vertical-rl;transform:rotate(180deg);font:500 clamp(48px,6vw,96px)/.9 var(--display);letter-spacing:-.04em;margin:0}
+.made .num{font:400 14px/1 var(--mono);color:var(--grey);margin:0 0 12px}
+
+/* worlds: the question is the title */
+.worlds-sec .q{font-size:clamp(48px,9vw,150px)}
+.worlds-sec .worlds-strip{margin-top:28px;border:0;padding:0}
+
+/* the wall: title laid over the photos */
+.wall-sec{position:relative}
+.wall-over{position:absolute;left:calc(var(--pad) + 24px);top:120px;background:var(--white);padding:18px 22px;max-width:420px;z-index:2}
+.challenge{margin-top:72px;background:var(--loud);color:var(--white);padding:24px;display:flex;flex-direction:column;gap:8px;max-width:640px;margin-left:auto}
+.challenge .big{color:var(--white);font-size:clamp(28px,3.4vw,52px)}
+.challenge.wide{max-width:none;margin:0}
+.wall figure .recipe{position:absolute;right:8px;bottom:8px;background:var(--ink);color:var(--white);padding:4px 6px;font-size:12px;text-decoration:none}
+
+/* drops: a huge number beside the collectibles */
+.drop-sec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start}
+.drop-num{display:flex;flex-direction:column;gap:6px}
+.num-huge{font:500 clamp(120px,17vw,260px)/.8 var(--display);letter-spacing:-.06em;color:var(--loud)}
+.cb .row{display:flex;justify-content:space-between;gap:12px;margin-top:6px}
+.join-sec .big{font-size:clamp(28px,3vw,44px);margin-bottom:20px}
+
+/* product pages */
+.pd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;padding:24px var(--pad) 0;align-items:start}
+.pd-main{aspect-ratio:3/4;background:var(--chrome);overflow:hidden}
+.pd-main img{width:100%;height:100%;object-fit:cover}
+.pd-main.seal-frame{display:grid;place-items:center}.pd-main.seal-frame img{width:30%;height:auto;opacity:.2}
+.pd-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.pd-more .ph{aspect-ratio:3/4;background:var(--chrome);display:grid;place-items:center;color:var(--grey);text-align:center;padding:8px}
+.pd-info{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
+.pd-info .huge{font-size:clamp(56px,7vw,120px)}
+.pd-info .by{font-size:clamp(24px,2.6vw,36px)}
+.pd-buy{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.pd-buy .price{font:500 28px/1 var(--display)}
+.pd .h{margin:18px 0 0;color:var(--grey)}
+.pd-draw{height:240px;display:grid;place-items:center}
+.pd-draw.empty{background:var(--chrome);color:var(--grey)}
+
+/* fewer hard lines: hairlines in chrome instead of ink */
+.compare{border-top:0;border-bottom:0}
+.kc{border-left:1px solid var(--chrome)}
+
+@media (max-width:760px){
+  .hero .vline2{display:none}
+  .play{grid-template-columns:minmax(0,1fr);gap:16px}
+  .field{grid-template-columns:minmax(0,1fr)}
+  .field-side{grid-column:1;grid-row:auto}
+  .looks-sec{grid-template-columns:minmax(0,1fr)}
+  .vtitle{writing-mode:horizontal-tb;transform:none}
+  .parts3 .cjk.side{position:static;writing-mode:horizontal-tb}
+  .wall-over{position:static;margin-top:16px;padding:0}
+  .drop-sec{grid-template-columns:minmax(0,1fr);gap:12px}
+  .drop-num{flex-direction:row;align-items:baseline;gap:12px}
+  .num-huge{font-size:96px}
+  .pd{grid-template-columns:minmax(0,1fr)}
+  .pd-info{position:static}
+}

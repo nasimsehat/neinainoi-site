@@ -223,12 +223,17 @@ never names a city or country as origin.
   Field, the Builder, look recipes and the cart.
 - A look is a list of placed parts (part, position, rotation, which snaps are joined). The
   same structure serialises to a URL so any build can be shared and reopened.
+  Built: app/field.js. Code format #b-... : per part a letter (i nei, u nai, y noi), quarter
+  turns 0 to 3, then x and y on a half-unit grid as two base-36 digits each (value*2+600).
+  build.py writes the same codes for drawings, looks and wall posts.
 - Snapping is geometric: two snap points join when they coincide on the pitch grid.
 - Must work with touch, mouse and keyboard. Must work on a phone.
 - Respect reduced motion. Every image has alt text. The Index works without JavaScript.
 - Commerce (DECIDED): Shopify used headless. This site is the front; Shopify handles cart,
   checkout, tax and orders. Integrate in phase 1, not before.
-- Currency: EUR only. Shipping: Europe and UK. Language: English only.
+- Currency: EUR only. Shipping: Europe and UK. Language: English, with short secondary lines
+  in Chinese and Japanese on key headings (app/build.py CJK). They must be checked by native
+  speakers before launch.
 - Prices shown to consumers include VAT and import duty (EU and UK law require tax-inclusive
   display). Shipping is paid by the customer and added at checkout. Goods ship from China.
   Rates are placeholders until a customs broker confirms the duty code.

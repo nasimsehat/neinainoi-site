@@ -150,13 +150,15 @@
       "no": "011",
       "img": "img/001-harness.jpg",
       "by": "made by @[name]",
-      "world": "loud"
+      "world": "loud",
+      "build": "harness"
     },
     {
       "no": "012",
       "img": "img/004-terrace.jpg",
       "by": "made by @[name]",
-      "world": "bare"
+      "world": "bare",
+      "build": "structure"
     },
     {
       "no": "013",
@@ -168,13 +170,15 @@
       "no": "014",
       "img": "img/002-column.jpg",
       "by": "made by @[name]",
-      "world": "fog"
+      "world": "fog",
+      "build": "column"
     },
     {
       "no": "015",
       "img": "img/001-harness.jpg",
       "by": "made by @[name]",
-      "world": "glitch"
+      "world": "glitch",
+      "build": "harness"
     },
     {
       "no": "016",
@@ -191,7 +195,8 @@
       "what": "its own colour and cloth, on our parts.",
       "edition": "edition of [_]",
       "price": "[€ ]",
-      "size": "tall"
+      "size": "tall",
+      "left": "[_] of [_] left"
     },
     {
       "no": "c 002",
@@ -200,7 +205,8 @@
       "what": "an object made for the snap.",
       "edition": "edition of [_]",
       "price": "[€ ]",
-      "size": "wide"
+      "size": "wide",
+      "left": "[_] of [_] left"
     },
     {
       "no": "c 003",
@@ -209,7 +215,8 @@
       "what": "a part drawn by someone else.",
       "edition": "edition of [_]",
       "price": "[€ ]",
-      "size": "tall"
+      "size": "tall",
+      "left": "[_] of [_] left"
     },
     {
       "no": "c 004",
@@ -218,7 +225,17 @@
       "what": "a look we would not have built.",
       "edition": "edition of [_]",
       "price": "[€ ]",
-      "size": "small"
+      "size": "small",
+      "left": "[_] of [_] left"
     }
-  ]
+  ],
+  "challenge": {
+    "title": "a mask from 7 parts.",
+    "tag": "#neinainoi-challenge",
+    "until": "[date]"
+  },
+  "drop": {
+    "no": "01",
+    "date": "[drop date]"
+  }
 }
