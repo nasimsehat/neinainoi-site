@@ -21,7 +21,9 @@ a{color:var(--ink)}
 .hold{overflow-x:hidden}
 .top{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;justify-content:space-between;
   padding:var(--pad);font:400 13px/1 var(--mono);letter-spacing:.02em}
+.top>span{background:var(--white);padding:6px 8px;margin:-6px -8px}
 .top a{text-decoration:none}
+.top span a+a{margin-left:20px}
 .top a:hover,.top a:focus-visible{text-decoration:underline}
 .hold main{position:relative;height:100svh;min-height:640px;overflow:hidden}
 
@@ -31,9 +33,7 @@ a{color:var(--ink)}
 .look.b{right:-6vw;top:-7vh;width:27vw;aspect-ratio:3/4;transform:rotate(5deg);z-index:1;background:var(--loud);overflow:hidden}
 .look.b img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
 
-.seal{position:absolute;z-index:4;left:calc(17vw + 30vh);top:50vh;width:min(15vw,230px);height:auto;
-  animation:turn 3s linear infinite}
-@keyframes turn{from{transform:perspective(800px) rotateY(0)}to{transform:perspective(800px) rotateY(360deg)}}
+.seal{position:absolute;z-index:4;left:calc(17vw + 30vh);top:50vh;width:min(15vw,230px);height:auto;transform:rotate(-9deg)}
 
 .line{position:absolute;z-index:5;right:calc(var(--pad) * .6);top:44vh;margin:0;padding:10px 6px;background:var(--white);writing-mode:vertical-rl;
   font:400 13px/1 var(--mono);letter-spacing:.02em}
@@ -48,26 +48,24 @@ a{color:var(--ink)}
   font:400 15px/1 var(--mono);cursor:pointer}
 .signup :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .done{margin:0;min-height:52px;display:flex;align-items:center;font:400 15px/1.3 var(--mono)}
-.small{margin:12px 0 0;font:400 12px/1.4 var(--mono);color:#5B5F66}
-.small a{color:#5B5F66}
 
 .name{position:absolute;z-index:3;left:-1.2vw;bottom:-2.2vw;width:103vw;height:auto;display:block;color:var(--ink)}
 
-@media (prefers-reduced-motion:reduce){.seal{animation:none}}
 
-/* phone: collage on top, the name across it, signup below */
+/* phone: one screen, no scroll. collage fills what the name and the signup leave. */
 @media (max-width:760px){
-  .hold main{height:auto;min-height:0;overflow:hidden;padding-bottom:40px;display:flex;flex-direction:column}
-  .collage{order:1}.name{order:2}.line{order:3}.join{order:4}
-  .collage{position:relative;height:150vw}
-  .look.a{left:auto;right:-12vw;top:22vw;width:44vw;transform:rotate(5deg)}
-  .look.film{left:5vw;top:16vw;height:auto;width:58vw;transform:rotate(-2deg)}
-  .look.b{right:auto;left:-10vw;top:104vw;width:38vw;transform:rotate(-6deg)}
-  .seal{left:46vw;top:84vw;width:30vw}
-  .name{position:relative;left:-2vw;bottom:auto;width:104vw;margin-top:-22vw}
-  .line{position:relative;right:auto;top:auto;writing-mode:horizontal-tb;padding:20px var(--pad) 0}
-  .join{position:relative;left:auto;top:auto;width:auto;padding:28px var(--pad) 0}
-  .soon{font-size:34px}
+  .hold main{height:100svh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  .collage{order:1;position:relative;flex:1 1 auto;min-height:0;margin-top:44px;container-type:size}
+  .look.a{left:auto;right:-14vw;top:4%;height:52%;width:auto;aspect-ratio:3/4;transform:rotate(5deg)}
+  .look.film{left:4vw;top:0;height:min(94cqh,105vw);width:auto;transform:rotate(-2deg)}
+  .look.b{right:auto;left:-12vw;top:auto;bottom:-6%;height:34%;width:auto;aspect-ratio:3/4;transform:rotate(-6deg)}
+  .seal{left:auto;right:6vw;top:auto;bottom:6%;width:min(28vw,30%);transform:rotate(-9deg)}
+  .line{position:absolute;z-index:5;right:calc(var(--pad) * .5);top:62px;font-size:11px;padding:8px 5px}
+  .name{order:2;position:relative;left:-2vw;bottom:auto;width:104vw;flex:none;margin-top:-9vw}
+  .join{order:3;position:relative;left:auto;top:auto;width:auto;flex:none;padding:14px var(--pad) calc(18px + env(safe-area-inset-bottom))}
+  .soon{font-size:28px;margin-bottom:12px}
+  .signup input[type=email],.signup button{height:48px}
+  .top span a+a{margin-left:14px}
 }
 
 /* ---------- plain pages: privacy, thanks, confirmed ---------- */
