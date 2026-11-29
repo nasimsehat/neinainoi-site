@@ -123,68 +123,46 @@
       ]
     }
   ],
-  "worlds": [
-    [
-      "loud",
-      "colour, noise, more."
-    ],
-    [
-      "bare",
-      "skin, black, less."
-    ],
-    [
-      "play",
-      "bright, toy-like, fun."
-    ],
-    [
-      "fog",
-      "soft, hidden, quiet."
-    ],
-    [
-      "glitch",
-      "turned, mirrored, wrong."
-    ]
-  ],
   "wall": [
     {
       "no": "011",
       "img": "img/001-harness.jpg",
       "by": "made by @[name]",
-      "world": "loud",
-      "build": "harness"
+      "build": "harness",
+      "way": "over your clothes"
     },
     {
       "no": "012",
       "img": "img/004-terrace.jpg",
       "by": "made by @[name]",
-      "world": "bare",
-      "build": "structure"
+      "build": "structure",
+      "way": "on skin"
     },
     {
       "no": "013",
       "img": "img/003-pair.jpg",
       "by": "made by @[name]",
-      "world": "play"
+      "way": "covered"
     },
     {
       "no": "014",
       "img": "img/002-column.jpg",
       "by": "made by @[name]",
-      "world": "fog",
-      "build": "column"
+      "build": "column",
+      "way": "bold"
     },
     {
       "no": "015",
       "img": "img/001-harness.jpg",
       "by": "made by @[name]",
-      "world": "glitch",
-      "build": "harness"
+      "build": "harness",
+      "way": "playful"
     },
     {
       "no": "016",
       "img": "img/004-terrace.jpg",
       "by": "made by @[name]",
-      "world": "loud"
+      "way": "after dark"
     }
   ],
   "collectibles": [

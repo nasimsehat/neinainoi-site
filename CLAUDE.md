@@ -182,8 +182,9 @@ places not immediately obvious. Two things make that safe:
 4. **Parts.** More parts, sold only in kits. DECIDED for now: a kit is a set of all three
    parts in equal numbers, in sizes 4, 8, 12, 20 and 40 (a kit of 8 is 8 nei + 8 nai + 8 noi).
    No single parts. Kits by part type may come later, so keep the kit definition in data.
-5. **Worn.** Photos and videos from Instagram and TikTok posts that tag neinainoi,
-   selected by the team before they appear. No public upload feature.
+5. **The wall** (was Worn; worlds merged into it, 29 Nov). Photos and videos from posts that tag
+   neinainoi, selected by the team. Filtered by how a look is worn: over your clothes, on skin,
+   covered, bold, playful, after dark. How posts get tagged is to be developed. No public upload.
 6. **Index.** The plain text view described above.
 7. **Collectibles (DECIDED name, 29 Nov).** Pieces made by brands, artists, architects and
    designers: colourways of the parts, objects for the snap, drawn parts. Each is a numbered,
@@ -239,7 +240,8 @@ never names a city or country as origin.
   in Chinese and Japanese on key headings (app/build.py CJK). They must be checked by native
   speakers before launch.
 - Prices shown to consumers include VAT and import duty (EU and UK law require tax-inclusive
-  display). Shipping is paid by the customer and added at checkout. Goods ship from China.
+  display). Shipping: OPEN. Recommended: free shipping built into the price; until decided the
+  site says shipping is added at checkout. Goods ship from China.
   Rates are placeholders until a customs broker confirms the duty code.
 - Email signup (DECIDED): no third party visible anywhere. The form posts to our own
   `/api/subscribe` (Cloudflare Pages Function, `lib/signup.js`). The list is stored in

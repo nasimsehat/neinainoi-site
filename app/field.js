@@ -68,7 +68,11 @@
         g.setAttribute('class', 'fp' + (i === sel ? ' on' : '')); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
         g.setAttribute('aria-label', `${q.p}, turned ${q.r} degrees`); g.setAttribute('transform', `translate(${q.x} ${q.y}) rotate(${q.r})`);
         const s = document.createElementNS(NS, 'path'); s.setAttribute('d', PARTS[q.p]); s.setAttribute('class', 'part');
-        g.append(s); g.dataset.i = i; layer.append(g);
+        // an invisible grab area around the whole part: a straight nei has no width of its own to catch
+        const hit = document.createElementNS(NS, 'rect'); hit.setAttribute('class', 'hit');
+        g.append(hit, s); g.dataset.i = i; layer.append(g);
+        const bb = s.getBBox();
+        hit.setAttribute('x', bb.x - 0.8); hit.setAttribute('y', bb.y - 0.3); hit.setAttribute('width', bb.width + 1.6); hit.setAttribute('height', bb.height + 0.6);
       });
       // every button, and the ones that meet another part's button
       const all = build.map(buttonsOf); let met = 0;

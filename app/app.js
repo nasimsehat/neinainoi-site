@@ -81,12 +81,15 @@
     press(wl, b);
   }));
 
-  // the wall: filter by world
+  // the wall: filter by how it is worn; the address can carry one way (#on-skin)
   const filters = [...document.querySelectorAll('[data-filter]')];
-  filters.forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('.wall figure').forEach((f) => { f.hidden = b.dataset.filter !== 'all' && f.dataset.world !== b.dataset.filter; });
+  const filterBy = (b) => {
+    document.querySelectorAll('.wall figure').forEach((f) => { f.hidden = b.dataset.filter !== 'all' && f.dataset.way !== b.dataset.filter; });
     press(filters, b);
-  }));
+  };
+  filters.forEach((b) => b.addEventListener('click', () => filterBy(b)));
+  const wayHash = filters.find((b) => '#' + b.dataset.filter === location.hash);
+  if (wayHash) filterBy(wayHash);
 
   // shop: kit sizes
   const sizes = [...document.querySelectorAll('[data-size]')];

@@ -237,7 +237,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .field-stage{background:var(--white);outline:var(--line);outline-offset:-1.5px;touch-action:none}
 .field-svg{width:100%;height:auto;display:block;user-select:none}
 .field-grid circle{fill:var(--ink);opacity:.35}
-.fp{cursor:grab;color:var(--ink);pointer-events:bounding-box}
+.fp{cursor:grab;color:var(--ink)}
+.fp:active{cursor:grabbing}
+.fp .hit{fill:transparent;pointer-events:all}
+.fp .part{pointer-events:none}
 .fp:focus{outline:none}
 .fp.on,.fp:focus-visible{color:var(--loud)}
 .field-buttons circle{fill:var(--white);pointer-events:none}
@@ -352,3 +355,37 @@ button{font:inherit;color:inherit;cursor:pointer}
 .vhead{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .cjk.vt{writing-mode:vertical-rl;margin:0}
 @media (max-width:760px){.vhead{flex-direction:row;align-items:baseline}.cjk.vt{writing-mode:horizontal-tb}}
+
+/* ---------- proportions: one control height, one border, everywhere ---------- */
+:root{--ctl:40px}
+.btn{box-sizing:border-box;height:var(--ctl);padding:0 14px;border:1.5px solid var(--ink);outline:0 !important;
+  font:400 14px/1 var(--mono);display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;vertical-align:top}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn[disabled]{background:var(--chrome);border-color:var(--chrome);color:var(--grey);opacity:1;cursor:not-allowed}
+.chip{box-sizing:border-box;min-height:0;height:var(--ctl);padding:0 12px;border:1.5px solid var(--ink);
+  font:400 14px/1 var(--mono);display:inline-flex;align-items:center;gap:8px}
+.signup{box-sizing:border-box;height:var(--ctl);border:1.5px solid var(--ink)}
+.signup input[type=email]{height:100%;padding:0 12px;font-size:14px}
+.signup .btn{height:100%;border:0;border-left:1.5px solid var(--ink)}
+.done{min-height:var(--ctl)}
+.kitpick .size{width:56px;height:56px;font-size:28px}
+.pd-buy .price{font-size:22px}
+
+/* footer: one height on every page, always at the bottom */
+body{display:flex;flex-direction:column;min-height:100svh}
+body > main{flex:1 0 auto}
+.foot{margin-top:96px;padding:18px var(--pad);display:flex;flex-wrap:nowrap;align-items:center;gap:22px;font:400 13px/1 var(--mono);
+  overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.foot::-webkit-scrollbar{display:none}
+.foot .preview{margin-left:auto}
+
+/* wall labels: one height */
+.wall figcaption,.wall figure .recipe{box-sizing:border-box;height:24px;padding:0 8px;display:flex;align-items:center;font:400 12px/1 var(--mono);bottom:8px}
+.wall figure .recipe{right:8px}
+
+@media (max-width:760px){
+  .foot{gap:16px}
+  .foot .preview{margin-left:0}
+}
+
+.wall.big figure{transform:none !important}

@@ -3,9 +3,9 @@
 - **looks**: data.json, looks: number, name, photo in app/img, alt text, price, kit. each look gets its page by itself.
 - **kits**: data.json, kits: what each size makes, how many nei, nai and noi, price, and what it becomes (photos or drawings).
 - **collectibles**: data.json, collectibles: number, title, maker, what it is, edition, how many left, price. drop number and date under drop.
-- **the wall**: data.json, wall: number, photo, the maker's handle, world, and a drawing name if the build can open in the field.
+- **the wall**: data.json, wall: number, photo, the maker's handle, how it is worn (one of the ways), and a drawing name if the build can open in the field.
 - **challenge**: data.json, challenge: the line, the hashtag, until when.
-- **worlds**: data.json, ways: the six ways of wearing. photos per look and way come from the shoot.
+- **the wall tags**: data.json, ways: the six ways of wearing, used to tag and filter the wall. tagging to be developed.
 - **chinese and japanese**: build.py, CJK: one line per title. to be checked by native speakers before launch.
 - **parts**: build.py, PARTS and BUTTONS: replaced from the locked PDF in one commit.
 - **rule**: anything written [like this] on the site is a note for us, never copy. the site goes public only when none are left.
@@ -212,14 +212,4 @@
 - [date]
 - [legal]
 - [name]
-- [xiaohongshu]
-
-### worlds.html
-- [legal]
-- [photo:  harness , after dark]
-- [photo:  harness , bold]
-- [photo:  harness , covered]
-- [photo:  harness , on skin]
-- [photo:  harness , over your clothes]
-- [photo:  harness , playful]
 - [xiaohongshu]

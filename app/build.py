@@ -41,7 +41,7 @@ DRAWINGS = {
     'structure': ('-5.5 -15 11 16', [('noi', -2, 0, 0), ('noi', 2, 0, 0), ('nei', -4.5, -8.5, 90), ('nai', 0, -8, 0)]),
 }
 
-NAV = [('shop', 'shop.html'), ('collectibles', 'collectibles.html'), ('worlds', 'worlds.html'), ('the wall', 'wall.html'), ('bag', 'bag.html')]
+NAV = [('shop', 'shop.html'), ('collectibles', 'collectibles.html'), ('the wall', 'wall.html'), ('bag', 'bag.html')]
 
 # Secondary lines for an Asia-first audience. To be checked by native speakers before launch.
 CJK = {
@@ -220,7 +220,7 @@ def collectible(c):
 
 YOU = '<a class="cb you" href="mailto:hello@neinainoi.com"><span class="big">+ you</span><span class="mono">make one with us. hello@neinainoi.com</span></a>'
 
-L, K, W = DATA['looks'], DATA['kits'], DATA['worlds']
+L, K = DATA['looks'], DATA['kits']
 CH, DROP = DATA['challenge'], DATA['drop']
 NAME = WORDMARK.replace('class="name" ', '')
 
@@ -246,11 +246,11 @@ def wall_item(x, big=False):
     code = build_code(x['build']) if x.get('build') else None
     recipe = f'<a class="mono recipe" href="build.html#{code}">open the build</a>' if code else ''
     by = f'  {e(x["by"])}' if big else ''
-    return (f'<figure data-world="{x["world"]}"><img src="{x["img"]}" alt="a look made by someone else, {x["no"]}" loading="lazy">'
+    return (f'<figure data-way="{e(x["way"]).replace(" ", "-")}"><img src="{x["img"]}" alt="a look made by someone else, {x["no"]}" loading="lazy">'
             f'<figcaption>no. {x["no"]}{by}</figcaption>{recipe if big else ""}</figure>')
 
 
-WAYS = ''.join(f'<li><a href="worlds.html#{e(w).replace(" ", "-")}">{e(w)}</a></li>' for w, _ in DATA['ways'])
+WAYS = ''.join(f'<li><a href="wall.html#{e(w).replace(" ", "-")}">{e(w)}</a></li>' for w, _ in DATA['ways'])
 HARNESS = build_code('harness')
 
 # home: the project first, the shop as its end. each section has its own composition.
@@ -292,7 +292,7 @@ page('index.html', 'neinainoi', f'''
 
 <section class="sec worlds-sec">
   <h2 class="huge q">which one are you?</h2>{cjk("which")}
-  <p class="lead">the same look, worn by different people, says different things. add it to your clothes or wear it alone. <a href="worlds.html">see how</a></p>
+  <p class="lead">the same look, worn by different people, says different things. add it to your clothes or wear it alone. <a href="wall.html">see how people wear it</a></p>
   <ul class="ways">{WAYS}</ul>
 </section>
 
@@ -377,7 +377,7 @@ page('shop.html', 'shop, neinainoi', f'''
     <div>{"".join(f"""<div class="detail" id="kit-{k['size']}" data-kit="{k['size']}" {'' if k['size'] == 'm' else 'hidden'}>
       <div class="drawing" style="outline:var(--line);outline-offset:-1.5px;display:grid;place-items:center;aspect-ratio:1">{drawing(k['becomes'][1][1])}</div>
       <div style="display:flex;flex-direction:column;gap:14px">
-        <p class="huge long">{SIZE_WORD[k['size']]}</p>
+        <p class="big">{SIZE_WORD[k['size']]}</p>
         <p class="mono">{e(k['says'].split('. ', 1)[1])}</p>
         <ul class="kc-parts">{''.join(f'<li>{glyph(p, "glyph sm")}<span>{p}</span><span class="n">[_]</span></li>' for p in GLYPH)}</ul>
         <p class="mono">kit {k['size']}  {e(k['price'])}</p>
@@ -397,25 +397,6 @@ page('collectibles.html', 'collectibles, neinainoi', f'''
 </section>
 </main>''', cls='acid', current='collectibles')
 
-def way_card(w, say):
-    anchor = e(w).replace(' ', '-')
-    return (f'<figure id="{anchor}"><div class="frame mono"><span>[photo: <b data-wl>{e(L[0]["name"])}</b>, {e(w)}]</span></div>'
-            f'<figcaption><span class="big">{e(w)}</span><span class="mono">{e(say)}</span></figcaption></figure>')
-
-
-WAYGRID = ''.join(way_card(w, say) for w, say in DATA['ways'])
-
-# worlds: people are different. one look, worn their way
-page('worlds.html', 'worlds, neinainoi', f'''
-<main>
-<section class="sec" style="padding-top:40px">
-  <h1 class="huge q">which one are you?</h1>{cjk("which")}
-  <p class="lead">one look. worn by everyone differently. over your clothes or on skin, bold or covered, for fun or after dark.</p>
-  <div class="chips" role="group" aria-label="look" style="margin:24px 0">{"".join(f'<button class="chip" data-waylook="{e(l["name"])}" aria-pressed="{"true" if i == 0 else "false"}">no. {l["no"]} {l["name"]}</button>' for i, l in enumerate(L))}</div>
-  <div class="waygrid">{WAYGRID}</div>
-</section>
-</main>''', current='worlds')
-
 # the wall
 page('wall.html', 'the wall, neinainoi', f'''
 <main>
@@ -423,7 +404,8 @@ page('wall.html', 'the wall, neinainoi', f'''
   <h1 class="huge">the wall</h1>{cjk("wall")}
   <p class="mono" style="margin:12px 0 28px">made by you. numbered by us. tag @nei.nai.noi or post on [xiaohongshu].</p>
   <div class="challenge wide"><span class="mono">this week</span><p class="big">{e(CH["title"])}</p><span class="mono">{e(CH["tag"])}  until {e(CH["until"])}</span></div>
-  <div class="chips" role="group" aria-label="filter" style="margin:28px 0"><button class="chip" data-filter="all" aria-pressed="true">all</button>{"".join(f'<button class="chip" data-filter="{w}" aria-pressed="false">{w}</button>' for w, _ in W)}</div>
+  <p class="lead" style="margin:28px 0 0">which one are you?</p>
+  <div class="chips" role="group" aria-label="how it is worn" style="margin:16px 0 28px"><button class="chip" data-filter="all" aria-pressed="true">all</button>{"".join(f'<button class="chip" data-filter="{e(w).replace(" ", "-")}" aria-pressed="false">{e(w)}</button>' for w, _ in DATA["ways"])}</div>
   <div class="wall big">{"".join(wall_item(x, True) for x in DATA["wall"])}</div>
 </section>
 </main>''', cls='cobalt', current='the wall')
@@ -455,7 +437,7 @@ page('all.html', 'index, neinainoi', f'''
   <h2>looks</h2><ul>{"".join(f'<li><a href="{look_url(l)}">no. {l["no"]} {e(l["name"])}</a><span>{e(l["price"])}</span></li>' for l in L)}</ul>
   <h2>kits</h2><ul>{"".join(f'<li><a href="shop.html#kit-{k["size"]}">kit {k["size"]}, {SIZE_WORD[k["size"]]}</a><span>{e(k["parts"])}  {e(k["price"])}</span></li>' for k in K)}</ul>
   <h2>collectibles</h2><ul>{"".join(f'<li><a href="{c_url(c)}">{e(c["no"])} {e(c["title"])} by {e(c["by"])}</a><span>{e(c["price"])}</span></li>' for c in DATA["collectibles"])}<li><a href="mailto:hello@neinainoi.com">make one with us</a></li></ul>
-  <h2>pages</h2><ul><li><a href="index.html">home</a></li><li><a href="shop.html">shop</a></li><li><a href="collectibles.html">collectibles</a></li><li><a href="worlds.html">worlds</a></li><li><a href="wall.html">the wall</a></li><li><a href="build.html">build</a></li><li><a href="bag.html">bag</a></li></ul>
+  <h2>pages</h2><ul><li><a href="index.html">home</a></li><li><a href="shop.html">shop</a></li><li><a href="collectibles.html">collectibles</a></li><li><a href="wall.html">the wall</a></li><li><a href="build.html">build</a></li><li><a href="bag.html">bag</a></li></ul>
   <h2 id="shipping">shipping</h2><ul><li><span>europe and the uk. prices include vat and import duty. shipping is added at checkout.</span></li><li><span>[times and costs]</span></li></ul>
   <h2>contact</h2><ul><li><a href="mailto:hello@neinainoi.com">hello@neinainoi.com</a></li><li><a href="https://www.instagram.com/nei.nai.noi/">instagram @nei.nai.noi</a></li><li id="xiaohongshu"><span>xiaohongshu [account to come]</span></li></ul>
   <h2 id="legal">legal</h2><ul><li><span>[legal notice, from the founder]</span></li></ul>
@@ -467,9 +449,9 @@ GUIDE_HOW = [
     ('looks', 'data.json, looks: number, name, photo in app/img, alt text, price, kit. each look gets its page by itself.'),
     ('kits', 'data.json, kits: what each size makes, how many nei, nai and noi, price, and what it becomes (photos or drawings).'),
     ('collectibles', 'data.json, collectibles: number, title, maker, what it is, edition, how many left, price. drop number and date under drop.'),
-    ('the wall', 'data.json, wall: number, photo, the maker\'s handle, world, and a drawing name if the build can open in the field.'),
+    ('the wall', 'data.json, wall: number, photo, the maker\'s handle, how it is worn (one of the ways), and a drawing name if the build can open in the field.'),
     ('challenge', 'data.json, challenge: the line, the hashtag, until when.'),
-    ('worlds', 'data.json, ways: the six ways of wearing. photos per look and way come from the shoot.'),
+    ('the wall tags', 'data.json, ways: the six ways of wearing, used to tag and filter the wall. tagging to be developed.'),
     ('chinese and japanese', 'build.py, CJK: one line per title. to be checked by native speakers before launch.'),
     ('parts', 'build.py, PARTS and BUTTONS: replaced from the locked PDF in one commit.'),
     ('rule', 'anything written [like this] on the site is a note for us, never copy. the site goes public only when none are left.'),
