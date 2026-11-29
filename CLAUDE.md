@@ -30,23 +30,20 @@ The pieces are worn on their own or over other clothes.
 - The collective noun is always "parts". Never "modules", "units" or "pieces" in copy.
 - Parts carry snap connection points along their length at a fixed pitch.
 
-### Geometry rules
+### Geometry rules (measured 29 Nov 2026 from the founder's final drawing)
 
-- Every dimension resolves to one base unit: `w = 43.671 mm`, the width of a limb.
-- Height of nei and noi is `6w`. The nai arch has its centreline apex at half that height.
-- Snap pitch equals `w`. Snaps are inset `w/2` from each end.
-- The real outlines exist as locked vector paths in a PDF held by the founder. Those paths
-  are the single source of truth. Never redraw or approximate them by eye.
-- Until that PDF is in `/assets/source/`, use the stand-in paths below and keep them in
-  one file so they can be swapped in a single commit.
-
-Stand-in centrelines, in units of `w`, y pointing down, stroke width 1, butt caps:
-
-```
-nei  M0 6 V0
-nai  M-1.5 6 C-1.5 4.1 -0.9 3 0 3 C0.9 3 1.5 4.1 1.5 6
-noi  M-1.5 6 C-1.5 3.8 0 2.6 0 0 M1.5 6 C1.5 3.8 0 2.6 0 0
-```
+- Every dimension resolves to one base unit: `w = 43.671 mm`, the width of a limb. Every part
+  is one limb wide everywhere.
+- nei: a bar, 9w tall. nai: an arch, 5w tall outside, legs 13/3 w apart outside (2.17w from
+  centre), inner arch 3.95w high and round. noi: a stem 9w tall that splits into two legs with
+  the same spread as nai; the crotch is a sharp point 5.48w above the floor.
+- Buttons: inset w/2 from the floor, then every 2w (rows at 0.5, 2.5, 4.5, 6.5, 8.5 w). The rows
+  are the same on all three parts: nei 5 buttons, nai 5, noi 8. Leg buttons of nai and noi sit at
+  5/3 w from centre.
+- Outlines and buttons live in app/build.py (PARTS, BUTTONS), measured from the drawing to
+  within about 0.05 w. The locked PDF replaces them in one commit when it arrives; never redraw
+  by eye.
+- Do not name the joining mechanism in public copy before launch. Copy says the parts "join".
 
 ## 3. Identity
 

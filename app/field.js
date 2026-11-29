@@ -1,136 +1,173 @@
-// The Field: drag nei, nai and noi onto a grid and join them.
-// A build is a list of placed parts {p, x, y, r}: part, position in units of w, rotation in degrees.
-// Snapping is geometric: positions land on a half-unit grid, and two snap points join where they coincide.
-// The same build serialises to the address (#b-...) so it can be shared and reopened.
+// The Field: drag nei, nai and noi and join them where their buttons meet.
+// A build is a list of placed parts {p, x, y, r}: part, foot position in units of w, rotation in 90 degree steps.
+// Buttons sit on rows 2w apart, starting w/2 above the foot. A dragged part locks onto another part's button
+// when one of its own buttons comes close; otherwise it settles so its buttons stay on the rows.
+// The build serialises to a code (#b-...) so it can be shared and reopened.
 (() => {
-  const PARTS = window.NNN_PARTS; // stand-in centrelines, written by build.py from the one source
-  const LETTER = { nei: 'i', nai: 'u', noi: 'y' };
-  const FROM_LETTER = { i: 'nei', u: 'nai', y: 'noi' };
+  const PARTS = window.NNN_PARTS, BUTTONS = window.NNN_BUTTONS; // written by build.py from the one source
+  const LETTER = { nei: 'i', nai: 'u', noi: 'y' }, FROM = { i: 'nei', u: 'nai', y: 'noi' };
   const NS = 'http://www.w3.org/2000/svg';
+  const LOCK = 0.7; // how close (in w) a button must come to lock onto another
 
-  // build <-> code. each part: letter, quarter turns, x and y as two base-36 digits on the half-unit grid
-  const enc = (n) => (n * 2 + 600).toString(36).padStart(2, '0');
-  const dec = (s) => (parseInt(s, 36) - 600) / 2;
-  const toCode = (build) => 'b-' + build.map((q) => LETTER[q.p] + ((q.r / 90) & 3) + enc(q.x) + enc(q.y)).join('');
+  // code: per part a letter, quarter turns, then x and y in sixtieths of w as three base-36 digits each
+  const enc = (n) => (Math.round(n * 60) + 23328).toString(36).padStart(3, '0');
+  const dec = (s) => (parseInt(s, 36) - 23328) / 60;
+  const toCode = (b) => 'b-' + b.map((q) => LETTER[q.p] + ((q.r / 90) & 3) + enc(q.x) + enc(q.y)).join('');
   const fromCode = (code) => {
-    const m = /^b-((?:[iuy][0-3][0-9a-z]{4})+)$/.exec(code || '');
-    if (!m) return null;
-    return m[1].match(/.{6}/g).map((s) => ({ p: FROM_LETTER[s[0]], r: +s[1] * 90, x: dec(s.slice(2, 4)), y: dec(s.slice(4, 6)) }));
+    const m = /^b-((?:[iuy][0-3][0-9a-z]{6})+)$/.exec(code || '');
+    return m ? m[1].match(/.{8}/g).map((s) => ({ p: FROM[s[0]], r: +s[1] * 90, x: dec(s.slice(2, 5)), y: dec(s.slice(5, 8)) })) : null;
   };
-  window.NNN_CODE = { toCode, fromCode };
 
-  // snap points of a part in its own frame: along the centreline at pitch w, inset w/2 from each end
-  const snapCache = {};
-  const localSnaps = (p) => {
-    if (snapCache[p]) return snapCache[p];
-    const pts = [];
-    PARTS[p].split(/(?=M)/).forEach((d) => {
-      const el = document.createElementNS(NS, 'path'); el.setAttribute('d', d);
-      const svg = document.createElementNS(NS, 'svg'); svg.style.cssText = 'position:absolute;width:0;height:0'; svg.append(el); document.body.append(svg);
-      const L = el.getTotalLength();
-      for (let s = 0.5; s <= L - 0.49; s += 1) { const q = el.getPointAtLength(s); pts.push([q.x, q.y - 3]); }
-      svg.remove();
-    });
-    return (snapCache[p] = pts);
+  const buttonsOf = (q) => {
+    const a = (q.r * Math.PI) / 180, c = Math.round(Math.cos(a)), s = Math.round(Math.sin(a));
+    return BUTTONS[q.p].map(([x, y]) => [q.x + x * c - y * s, q.y + x * s + y * c]);
   };
-  const worldSnaps = (q) => {
-    const a = (q.r * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
-    return localSnaps(q.p).map(([x, y]) => [q.x + x * c - y * s, q.y + x * s + y * c]);
+  const r2 = (v) => Math.round(v * 60) / 60;
+
+  // where a dragged part comes to rest: on another part's button if one is near, else on the rows
+  const settle = (build, i, x, y) => {
+    const q = build[i]; const mine = buttonsOf({ ...q, x, y });
+    let best = null;
+    build.forEach((o, j) => { if (j === i) return; buttonsOf(o).forEach(([u, v]) => mine.forEach(([a, b]) => {
+      const d = Math.hypot(u - a, v - b); if (d < LOCK && (!best || d < best.d)) best = { d, dx: u - a, dy: v - b };
+    })); });
+    if (best) return { x: r2(x + best.dx), y: r2(y + best.dy) };
+    // rows run across for an upright part (buttons at y = -0.5 - 2k), down for a turned one
+    const [bx, by] = mine[0];
+    if (q.r % 180 === 0) { const off = by - (Math.round((by + 0.5) / 2) * 2 - 0.5); return { x: Math.round(x * 2) / 2, y: r2(y - off) }; }
+    const off = bx - (Math.round((bx + 0.5) / 2) * 2 - 0.5); return { x: r2(x - off), y: Math.round(y * 2) / 2 };
   };
 
   function mount(root) {
-    const mini = root.hasAttribute('data-mini');
-    const W = mini ? 22 : 26, H = mini ? 13 : 16;
+    const W = 28, H = 18, TOP = -15; // the view, in w; the floor sits near the bottom
     const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', `${-W / 2} ${-H / 2} ${W} ${H}`);
+    svg.setAttribute('viewBox', `${-W / 2} ${TOP} ${W} ${H}`);
     svg.setAttribute('class', 'field-svg'); svg.setAttribute('role', 'application');
     svg.setAttribute('aria-label', 'the field. drag parts to join them. arrow keys move, r turns, delete removes.');
+    const photo = document.createElementNS(NS, 'image');
+    photo.setAttribute('x', -W / 2); photo.setAttribute('y', TOP); photo.setAttribute('width', W); photo.setAttribute('height', H);
+    photo.setAttribute('preserveAspectRatio', 'xMidYMid slice'); photo.setAttribute('class', 'field-photo');
     const grid = document.createElementNS(NS, 'g'); grid.setAttribute('class', 'field-grid');
-    for (let x = Math.ceil(-W / 2); x <= W / 2; x++) for (let y = Math.ceil(-H / 2); y <= H / 2; y++) {
-      const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 0.05); grid.append(c);
+    for (let y = -0.5; y > TOP; y -= 2) for (let x = Math.ceil(-W / 2); x <= W / 2; x++) {
+      const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 0.06); grid.append(c);
     }
-    const layer = document.createElementNS(NS, 'g');
-    const joins = document.createElementNS(NS, 'g'); joins.setAttribute('class', 'field-joins');
-    svg.append(grid, layer, joins);
-    root.querySelector('.field-stage').append(svg);
+    const layer = document.createElementNS(NS, 'g'), dots = document.createElementNS(NS, 'g');
+    dots.setAttribute('class', 'field-buttons');
+    svg.append(photo, grid, layer, dots);
+    root.querySelector('.field-stage').prepend(svg);
 
-    let build = fromCode(root.dataset.start) || [];
-    if (mini && build.length) { // centre the starting build in the small field
-      const ys = build.flatMap((q) => [q.y - 3, q.y + 3]); const dy = -Math.round((Math.min(...ys) + Math.max(...ys)) / 2);
-      build.forEach((q) => { q.y += dy; });
-    }
-    if (!mini) build = fromCode(location.hash.slice(1)) || build;
+    const home = root.hasAttribute('data-nohash');
+    let build = (!home && fromCode(location.hash.slice(1))) || fromCode(root.dataset.start) || [];
     let sel = -1;
     const out = (k) => root.querySelector(`[data-out="${k}"]`);
 
     const draw = () => {
-      layer.replaceChildren(); joins.replaceChildren();
+      layer.replaceChildren(); dots.replaceChildren();
       build.forEach((q, i) => {
         const g = document.createElementNS(NS, 'g');
-        g.setAttribute('class', 'fp' + (i === sel ? ' on' : '')); g.setAttribute('tabindex', '0');
-        g.setAttribute('role', 'button'); g.setAttribute('aria-label', `${q.p} at ${q.x}, ${q.y}, turned ${q.r}`);
-        g.setAttribute('transform', `translate(${q.x} ${q.y}) rotate(${q.r}) translate(0 -3)`);
-        const hit = document.createElementNS(NS, 'path'); hit.setAttribute('d', PARTS[q.p]); hit.setAttribute('class', 'hit');
-        const line = document.createElementNS(NS, 'path'); line.setAttribute('d', PARTS[q.p]); line.setAttribute('class', 'part');
-        g.append(hit, line); g.dataset.i = i; layer.append(g);
+        g.setAttribute('class', 'fp' + (i === sel ? ' on' : '')); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+        g.setAttribute('aria-label', `${q.p}, turned ${q.r} degrees`); g.setAttribute('transform', `translate(${q.x} ${q.y}) rotate(${q.r})`);
+        const s = document.createElementNS(NS, 'path'); s.setAttribute('d', PARTS[q.p]); s.setAttribute('class', 'shape');
+        g.append(s); g.dataset.i = i; layer.append(g);
       });
-      // a join is two snap points from different parts in the same place
-      const pts = build.map(worldSnaps); let n = 0;
-      pts.forEach((a, i) => a.forEach(([x, y]) => pts.forEach((b, j) => {
-        if (j <= i) return;
-        if (b.some(([u, v]) => Math.hypot(u - x, v - y) < 0.3)) {
-          const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 0.16); joins.append(c); n++;
-        }
-      })));
-      const count = (p) => build.filter((q) => q.p === p).length;
-      ['nei', 'nai', 'noi'].forEach((p) => { const o = out(p); if (o) o.textContent = count(p); });
-      if (out('total')) out('total').textContent = build.length;
-      if (out('joins')) out('joins').textContent = n;
+      // every button, and the ones that meet another part's button
+      const all = build.map(buttonsOf); let met = 0;
+      all.forEach((bs, i) => bs.forEach(([x, y]) => {
+        const hit = all.some((o, j) => j !== i && o.some(([u, v]) => Math.hypot(u - x, v - y) < 0.05));
+        const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y);
+        c.setAttribute('r', hit ? 0.2 : 0.12); if (hit) { c.setAttribute('class', 'met'); met++; } dots.append(c);
+      }));
+      ['nei', 'nai', 'noi'].forEach((p) => { const o = out(p); if (o) o.textContent = build.filter((q) => q.p === p).length; });
+      if (out('joins')) out('joins').textContent = Math.round(met / 2);
       const code = toCode(build);
-      if (out('code')) out('code').textContent = build.length ? code : 'empty';
-      if (!mini && build.length) history.replaceState(null, '', '#' + code);
-      if (!mini && !build.length) history.replaceState(null, '', location.pathname);
+      if (!home) history.replaceState(null, '', build.length ? '#' + code : location.pathname);
+      root.dataset.code = code;
     };
 
     const toWorld = (ev) => { const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
-    const snap = (v) => Math.round(v * 2) / 2;
     let drag = null;
     layer.addEventListener('pointerdown', (ev) => {
       const g = ev.target.closest('.fp'); if (!g) return;
-      const was = sel === +g.dataset.i; // tapping a part that is already selected turns it
-      sel = +g.dataset.i; const q = build[sel]; const w = toWorld(ev);
+      const was = sel === +g.dataset.i; sel = +g.dataset.i; const q = build[sel]; const w = toWorld(ev);
       drag = { dx: q.x - w.x, dy: q.y - w.y, moved: false, was }; svg.setPointerCapture(ev.pointerId); draw();
     });
     svg.addEventListener('pointermove', (ev) => {
       if (!drag || sel < 0) return; const w = toWorld(ev); const q = build[sel];
-      const nx = snap(w.x + drag.dx), ny = snap(w.y + drag.dy);
-      if (nx !== q.x || ny !== q.y) { q.x = Math.max(-W / 2, Math.min(W / 2, nx)); q.y = Math.max(-H / 2, Math.min(H / 2, ny)); drag.moved = true; draw(); }
+      const nx = w.x + drag.dx, ny = w.y + drag.dy;
+      if (Math.hypot(nx - q.x, ny - q.y) > 0.15) { q.x = Math.max(-W / 2, Math.min(W / 2, nx)); q.y = Math.max(TOP + 1, Math.min(H + TOP, ny)); drag.moved = true; draw(); }
     });
-    svg.addEventListener('pointerup', () => { if (drag && !drag.moved && drag.was && sel >= 0) { build[sel].r = (build[sel].r + 90) % 360; draw(); } drag = null; });
+    svg.addEventListener('pointerup', () => {
+      if (drag && sel >= 0) {
+        const q = build[sel];
+        if (drag.moved) Object.assign(q, settle(build, sel, q.x, q.y));
+        else if (drag.was) { q.r = (q.r + 90) % 360; Object.assign(q, settle(build, sel, q.x, q.y)); }
+        draw();
+      }
+      drag = null;
+    });
     svg.addEventListener('pointerdown', (ev) => { if (!ev.target.closest('.fp')) { sel = -1; draw(); } });
     root.addEventListener('keydown', (ev) => {
-      const g = ev.target.closest('.fp'); if (!g) return; sel = +g.dataset.i; const q = build[sel];
-      const k = ev.key; const step = ev.shiftKey ? 1 : 0.5;
-      if (k === 'ArrowLeft') q.x -= step; else if (k === 'ArrowRight') q.x += step;
-      else if (k === 'ArrowUp') q.y -= step; else if (k === 'ArrowDown') q.y += step;
-      else if (k === 'r' || k === 'R') q.r = (q.r + 90) % 360;
+      const g = ev.target.closest('.fp'); if (!g) return; sel = +g.dataset.i; const q = build[sel]; const k = ev.key;
+      if (k === 'ArrowLeft') q.x -= 0.5; else if (k === 'ArrowRight') q.x += 0.5;
+      else if (k === 'ArrowUp') q.y -= 2; else if (k === 'ArrowDown') q.y += 2;
+      else if (k === 'r' || k === 'R') { q.r = (q.r + 90) % 360; Object.assign(q, settle(build, sel, q.x, q.y)); }
       else if (k === 'Delete' || k === 'Backspace') { build.splice(sel, 1); sel = -1; }
       else return;
       ev.preventDefault(); draw(); layer.querySelector(`.fp[data-i="${sel}"]`)?.focus();
     });
     root.querySelectorAll('[data-addpart]').forEach((b) => b.addEventListener('click', () => {
-      const k = build.length; build.push({ p: b.dataset.addpart, x: snap(((k % 5) - 2) * 3), y: snap(Math.floor(k / 5) * 2 - 2), r: 0 }); sel = build.length - 1; draw();
+      // a new part arrives beside the build, never on top of it
+      const right = build.length ? Math.max(...build.flatMap((q) => buttonsOf(q).map(([x]) => x))) : -6;
+      const n = build.length; const x = right + 3.5 <= W / 2 - 2.5 ? right + 3.5 : -W / 2 + 2.5 + (n % 5) * 5;
+      build.push({ p: b.dataset.addpart, x, y: n % 2 ? -2 : 0, r: 0 });
+      sel = build.length - 1; Object.assign(build[sel], settle(build, sel, build[sel].x, build[sel].y)); draw();
     }));
-    root.querySelector('[data-turn]')?.addEventListener('click', () => { if (sel >= 0) { build[sel].r = (build[sel].r + 90) % 360; draw(); } });
+    root.querySelector('[data-turn]')?.addEventListener('click', () => { if (sel >= 0) { const q = build[sel]; q.r = (q.r + 90) % 360; Object.assign(q, settle(build, sel, q.x, q.y)); draw(); } });
     root.querySelector('[data-remove]')?.addEventListener('click', () => { if (sel >= 0) { build.splice(sel, 1); sel = -1; draw(); } });
     root.querySelector('[data-clear]')?.addEventListener('click', () => { build = []; sel = -1; draw(); });
-    root.querySelector('[data-copy]')?.addEventListener('click', async (ev) => {
-      const url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'build.html#' + toCode(build);
-      try { await navigator.clipboard.writeText(url); ev.target.textContent = 'link copied'; } catch { ev.target.textContent = 'copy from the address bar'; }
-      setTimeout(() => { ev.target.textContent = 'copy link'; }, 1600);
+
+    // your photo behind the build. it stays in this browser: nothing is uploaded
+    const input = root.querySelector('[data-photo-in]'), off = root.querySelector('[data-photo-off]');
+    let photoData = '';
+    input?.addEventListener('change', () => {
+      const f = input.files[0]; if (!f) return; const rd = new FileReader();
+      rd.onload = () => { photoData = rd.result; photo.setAttribute('href', photoData); root.classList.add('has-photo'); if (off) off.hidden = false; };
+      rd.readAsDataURL(f);
     });
-    if (!mini) addEventListener('hashchange', () => { const b = fromCode(location.hash.slice(1)); if (b) { build = b; sel = -1; draw(); } });
+    off?.addEventListener('click', () => { photoData = ''; photo.removeAttribute('href'); root.classList.remove('has-photo'); off.hidden = true; input.value = ''; });
+
+    // save the build, with the photo if there is one, as a picture
+    root.querySelector('[data-save]')?.addEventListener('click', (ev) => {
+      const btn = ev.currentTarget; const copy = svg.cloneNode(true);
+      copy.setAttribute('width', 1680); copy.setAttribute('height', 1080);
+      const style = document.createElementNS(NS, 'style');
+      style.textContent = `.shape{fill:#0A0A0B}.field-grid circle{fill:#0A0A0B;opacity:${photoData ? 0 : 0.3}}.field-buttons circle{fill:#EEF0F2}.field-buttons .met{fill:#2238D6}`;
+      copy.prepend(style);
+      const bg = document.createElementNS(NS, 'rect'); bg.setAttribute('x', -W / 2); bg.setAttribute('y', TOP); bg.setAttribute('width', W); bg.setAttribute('height', H); bg.setAttribute('fill', '#EEF0F2');
+      copy.insertBefore(bg, copy.querySelector('image'));
+      const img = new Image();
+      img.onload = () => {
+        const cv = document.createElement('canvas'); cv.width = 1680; cv.height = 1080; cv.getContext('2d').drawImage(img, 0, 0);
+        cv.toBlob((blob) => {
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'neinainoi-' + toCode(build) + '.png'; a.click();
+          btn.textContent = 'saved'; setTimeout(() => { btn.textContent = 'save image'; }, 1600);
+        });
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(copy));
+    });
+    root.querySelector('[data-print]')?.addEventListener('click', () => {
+      root.classList.add('print-me'); document.body.classList.add('printing-field');
+      try { print(); } catch { /* some viewers block printing */ }
+      setTimeout(() => { root.classList.remove('print-me'); document.body.classList.remove('printing-field'); }, 500);
+    });
+    root.querySelector('[data-copy]')?.addEventListener('click', async (ev) => {
+      const btn = ev.currentTarget; const url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'build.html#' + toCode(build);
+      try { await navigator.clipboard.writeText(url); btn.textContent = 'link copied'; } catch { btn.textContent = 'copy failed'; }
+      setTimeout(() => { btn.textContent = 'copy link'; }, 1600);
+    });
+    if (!home) addEventListener('hashchange', () => { const b = fromCode(location.hash.slice(1)); if (b) { build = b; sel = -1; draw(); } });
     draw();
   }
+  window.NNN_FIELD = { toCode, fromCode, buttonsOf, settle };
   document.querySelectorAll('[data-field]').forEach(mount);
 })();

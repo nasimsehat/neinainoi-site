@@ -74,6 +74,13 @@
     if (start) setWorld(start);
   }
 
+  // worlds: pick a look, the six ways relabel for it
+  const wl = [...document.querySelectorAll('[data-waylook]')];
+  wl.forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-wl]').forEach((n) => { n.textContent = b.dataset.waylook; });
+    press(wl, b);
+  }));
+
   // the wall: filter by world
   const filters = [...document.querySelectorAll('[data-filter]')];
   filters.forEach((b) => b.addEventListener('click', () => {

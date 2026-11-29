@@ -237,5 +237,31 @@
   "drop": {
     "no": "01",
     "date": "[drop date]"
-  }
+  },
+  "ways": [
+    [
+      "over your clothes",
+      "on a shirt, a coat, a dress. it adds."
+    ],
+    [
+      "on skin",
+      "the piece alone."
+    ],
+    [
+      "covered",
+      "it covers what you choose."
+    ],
+    [
+      "bold",
+      "big. seen from across the street."
+    ],
+    [
+      "playful",
+      "turned, swapped, worn upside down."
+    ],
+    [
+      "after dark",
+      "closer. tighter. yours."
+    ]
+  ]
 }

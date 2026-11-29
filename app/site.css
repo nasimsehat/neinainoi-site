@@ -30,6 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .huge{font:500 clamp(96px,16vw,260px)/.8 var(--display);letter-spacing:-.05em;margin:0}
 .huge.long{font-size:clamp(44px,9.4vw,150px)}
 .part{fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:butt;stroke-linejoin:round}
+.shape{fill:currentColor}
 
 /* header */
 .bar{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;padding:18px var(--pad)}
@@ -54,7 +55,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero .p4{left:75%;top:26%;width:30%;height:60%;transform:rotate(-2deg)}
 .hero .creature{position:absolute;z-index:3}
 .hero .creature .part{stroke-width:1.1}
-.hero .creature{--u:2.6vw}
+.hero .creature{--u:1.7vw}
 .hero .c1{left:84%;top:-12%;width:22%;transform:rotate(14deg);color:var(--loud)}
 .hero .seal{position:absolute;left:44%;top:54%;width:min(15vw,220px);transform:rotate(-10deg);z-index:3}
 .hero .name{position:absolute;z-index:4;left:-1%;bottom:-2.4%;width:102%;color:var(--ink)}
@@ -73,7 +74,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* the three parts, as letters */
 .glyph{color:var(--ink);overflow:visible}
-.trio{--u:clamp(18px,3.2vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:end}
+.trio{--u:clamp(12px,2.1vw,32px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:end}
 .trio figure{margin:0;display:flex;flex-direction:column;gap:18px}
 .trio .xl{align-self:flex-start}
 .trio figure:nth-child(2) .xl{color:var(--loud)}
@@ -102,7 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bk.you .frame{background:var(--ink);color:var(--white);display:grid;place-items:center;font:500 22px/1 var(--display)}
 .kc-parts{list-style:none;margin:0;padding:0;border-top:1px solid var(--chrome)}
 .kc-parts li{display:grid;grid-template-columns:28px 1fr 36px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--chrome);font:400 14px/1 var(--mono)}
-.kc-parts{--u:4px}
+.kc-parts{--u:2.7px}
 .kc-parts .n{text-align:right}
 .kc-foot{display:flex;justify-content:space-between;margin-top:auto}
 .kc .btn{justify-content:center}
@@ -206,14 +207,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   .wall.big{grid-template-columns:repeat(2,1fr)}
   .split{grid-template-columns:1fr}
   .made-in{grid-template-columns:1fr}
-  .trio{--u:4.4vw;gap:10px;align-items:end}.trio figcaption{flex-direction:column;gap:4px;min-height:84px}.trio .big{font-size:26px}
+  .trio{--u:2.9vw;gap:10px;align-items:end}.trio figcaption{flex-direction:column;gap:4px;min-height:84px}.trio .big{font-size:26px}
   .compare{grid-template-columns:repeat(3,minmax(0,1fr))}
   .kc{padding:12px 8px;gap:12px}.kc:first-child{padding-left:0}
   .kc-head .mono,.kc .btn{display:none}
   .bk{width:104px}.bk .frame{height:140px}.bk .draw{padding:10px}.bk .mono{font-size:11px}.kc-book{margin-right:-8px}
   .kc-head .letter{font-size:19px}
   .kc-parts li{grid-template-columns:18px 1fr 26px;gap:6px;font-size:12px}
-  .kc-parts{--u:3px}.kc-foot{flex-direction:column;gap:4px;font-size:12px}
+  .kc-parts{--u:2px}.kc-foot{flex-direction:column;gap:4px;font-size:12px}
   .hero .c1{width:30%;left:72%}
   .cb.tall .frame,.cb.you{width:230px;height:320px}.cb.wide .frame{width:320px;height:220px}.cb.small .frame{width:170px;height:210px}
   .stage{grid-template-columns:1fr}
@@ -239,17 +240,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fp{cursor:grab;color:var(--ink);pointer-events:bounding-box}
 .fp:focus{outline:none}
 .fp.on,.fp:focus-visible{color:var(--loud)}
-.fp .hit{fill:none;stroke:transparent;stroke-width:1.6;pointer-events:stroke}
-.field-joins circle{fill:var(--white);stroke:var(--ink);stroke-width:.06}
+.field-buttons circle{fill:var(--white);pointer-events:none}
+.field-buttons .met{fill:var(--loud)}
+.field-photo{pointer-events:none}
+.has-photo .field-grid circle{opacity:0}
+.field-side .chips label.chip{cursor:pointer;display:inline-flex;align-items:center}
 .field .adders{grid-column:1;margin-top:-8px}
-.field .add{display:inline-flex;align-items:center;gap:10px;--u:3.4px}
+.field .add{display:inline-flex;align-items:center;gap:10px;--u:2.3px}
 .field-side{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;gap:16px}
-.field .counts{display:flex;flex-direction:column;gap:8px;--u:3.4px}
+.field .counts{display:flex;flex-direction:column;gap:8px;--u:2.3px}
 .field .counts span{display:flex;align-items:center;gap:10px}
 .field .code b{word-break:break-all;font-weight:400}
 .field .hint{color:var(--grey)}
-.field.mini{grid-template-columns:1fr}
-.play{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.play{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:40px;align-items:start}
 .play-title{font-size:clamp(56px,7.4vw,120px)}
 
 /* three parts: one line, letters, chinese and japanese standing beside */
@@ -317,3 +320,27 @@ button{font:inherit;color:inherit;cursor:pointer}
   .pd{grid-template-columns:minmax(0,1fr)}
   .pd-info{position:static}
 }
+
+/* what is neinainoi: one plain sentence */
+.lead{font:400 clamp(18px,1.7vw,24px)/1.4 var(--text);max-width:720px;margin:18px 0 0}
+
+/* worlds: ways of wearing it */
+.ways{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 3vw}
+.ways a{font:500 clamp(26px,3.6vw,56px)/1.1 var(--display);letter-spacing:-.03em;text-decoration:none}
+.ways a:hover{color:var(--loud)}
+.waygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 18px}
+.waygrid figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.waygrid .frame{aspect-ratio:3/4;background:var(--chrome);display:grid;place-items:center;color:var(--grey);text-align:center;padding:12px}
+.waygrid .frame b{font-weight:400}
+.waygrid figcaption{display:flex;flex-direction:column;gap:4px}
+.waygrid .big{font-size:clamp(24px,2.4vw,36px)}
+
+/* print: only the build */
+@media print{
+  body.printing-field > *:not(main){display:none !important}
+  body.printing-field main > *:not(:has(.print-me)){display:none !important}
+  body.printing-field .print-me .chips,body.printing-field .print-me .field-side,body.printing-field .play-text{display:none !important}
+  body.printing-field .print-me{grid-template-columns:1fr}
+  .field-stage{outline:0}
+}
+@media (max-width:760px){.waygrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
