@@ -99,6 +99,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wall figcaption{position:absolute;left:8px;bottom:8px;background:var(--white);padding:4px 6px;font:400 12px/1 var(--mono)}
 .wall.big{grid-template-columns:repeat(4,1fr)}
 
+/* collabs: pieces made with others, running sideways. empty frames carry the seal until a partner fills them */
+.collabs{display:flex;align-items:flex-end;gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.cb{flex:none;margin:0;display:flex;flex-direction:column;gap:10px;scroll-snap-align:start;text-decoration:none}
+.cb .frame{background:var(--chrome);display:grid;place-items:center}
+.cb .frame img{width:34%;opacity:.18}
+.cb.tall .frame{width:300px;height:420px}.cb.wide .frame{width:460px;height:300px}.cb.small .frame{width:220px;height:260px}
+.cb figcaption{display:flex;flex-direction:column;gap:2px;font:400 14px/1.35 var(--mono);max-width:300px}
+.cb figcaption span:nth-child(2){font:500 18px/1.2 var(--display)}
+.cb.you{width:300px;height:420px;justify-content:space-between;padding:20px;background:var(--ink);color:var(--white)}
+.cb.you .big{color:var(--white)}
+
 /* collabs and join */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
 .signup{display:flex;border:var(--line);max-width:520px}
@@ -175,6 +186,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .wall{grid-template-columns:repeat(3,1fr)}
   .wall.big{grid-template-columns:repeat(2,1fr)}
   .split{grid-template-columns:1fr}
+  .cb.tall .frame,.cb.you{width:230px;height:320px}.cb.wide .frame{width:320px;height:220px}.cb.small .frame{width:170px;height:210px}
   .stage{grid-template-columns:1fr}
   .stage .canvas{height:110vw}
   .kitpick{grid-template-columns:1fr}

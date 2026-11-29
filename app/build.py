@@ -138,9 +138,13 @@ page('index.html', 'neinainoi', f'''
   <div class="wall">{"".join(f'<figure><img src="{x["img"]}" alt="a look made by someone else, {x["no"]}" loading="lazy"><figcaption>no. {x["no"]}</figcaption></figure>' for x in DATA["wall"])}</div>
 </section>
 
-<section class="sec split">
-  <div><h2 class="big">collabs</h2><p class="mono" style="max-width:440px">brands change colour, pattern and material. artists, architects and designers make objects for the snap. [first partner]</p></div>
-  <div><p class="big" style="font-size:clamp(28px,3vw,44px);margin-bottom:20px">get each drop early.</p>{signup()}</div>
+<section class="sec" style="padding-right:0">
+  <div class="sec-head" style="padding-right:var(--pad)"><h2 class="big">collabs</h2><span class="mono">built with others.</span></div>
+  <div class="collabs">{"".join(f'<figure class="cb {c["size"]}"><div class="frame"><img src="img/seal-ink.svg" alt=""></div><figcaption><span>{e(c["no"])}</span><span>{e(c["who"])}</span><span>{e(c["what"])}</span></figcaption></figure>' for c in DATA["collabs"])}<a class="cb you" href="mailto:hello@neinainoi.com"><span class="big">+ you</span><span class="mono">build with us. hello@neinainoi.com</span></a></div>
+</section>
+
+<section class="sec">
+  <p class="big" style="font-size:clamp(28px,3vw,44px);margin-bottom:20px">get each drop early.</p>{signup()}
 </section>
 </main>''', current='')
 
@@ -228,6 +232,7 @@ page('all.html', 'index, neinainoi', f'''
   <h2>kits</h2><ul>{"".join(f'<li><a href="shop.html#kit-{k["size"]}">kit {k["size"]}</a><span>{e(k["parts"])}  {e(k["price"])}</span></li>' for k in K)}</ul>
   <h2>pages</h2><ul><li><a href="index.html">home</a></li><li><a href="shop.html">shop</a></li><li><a href="worlds.html">worlds</a></li><li><a href="wall.html">the wall</a></li><li><a href="build.html">build</a></li><li><a href="bag.html">bag</a></li></ul>
   <h2 id="shipping">shipping</h2><ul><li><span>europe and the uk. prices include vat and import duty. shipping is added at checkout.</span></li><li><span>[times and costs]</span></li></ul>
+  <h2>collabs</h2><ul>{"".join(f'<li><span>{e(c["no"])} {e(c["who"])}</span><span>{e(c["what"])}</span></li>' for c in DATA["collabs"])}<li><a href="mailto:hello@neinainoi.com">build with us</a></li></ul>
   <h2>contact</h2><ul><li><a href="mailto:hello@neinainoi.com">hello@neinainoi.com</a></li><li><a href="https://www.instagram.com/nei.nai.noi/">instagram @nei.nai.noi</a></li></ul>
   <h2 id="legal">legal</h2><ul><li><span>[legal notice, from the founder]</span></li></ul>
 </main>''', current='')
