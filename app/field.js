@@ -67,7 +67,7 @@
         const g = document.createElementNS(NS, 'g');
         g.setAttribute('class', 'fp' + (i === sel ? ' on' : '')); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
         g.setAttribute('aria-label', `${q.p}, turned ${q.r} degrees`); g.setAttribute('transform', `translate(${q.x} ${q.y}) rotate(${q.r})`);
-        const s = document.createElementNS(NS, 'path'); s.setAttribute('d', PARTS[q.p]); s.setAttribute('class', 'shape');
+        const s = document.createElementNS(NS, 'path'); s.setAttribute('d', PARTS[q.p]); s.setAttribute('class', 'part');
         g.append(s); g.dataset.i = i; layer.append(g);
       });
       // every button, and the ones that meet another part's button
@@ -141,7 +141,7 @@
       const btn = ev.currentTarget; const copy = svg.cloneNode(true);
       copy.setAttribute('width', 1680); copy.setAttribute('height', 1080);
       const style = document.createElementNS(NS, 'style');
-      style.textContent = `.shape{fill:#0A0A0B}.field-grid circle{fill:#0A0A0B;opacity:${photoData ? 0 : 0.3}}.field-buttons circle{fill:#EEF0F2}.field-buttons .met{fill:#2238D6}`;
+      style.textContent = `.part{fill:none;stroke:#0A0A0B;stroke-width:1;stroke-linecap:butt}.field-grid circle{fill:#0A0A0B;opacity:${photoData ? 0 : 0.3}}.field-buttons circle{fill:#EEF0F2}.field-buttons .met{fill:#2238D6}`;
       copy.prepend(style);
       const bg = document.createElementNS(NS, 'rect'); bg.setAttribute('x', -W / 2); bg.setAttribute('y', TOP); bg.setAttribute('width', W); bg.setAttribute('height', H); bg.setAttribute('fill', '#EEF0F2');
       copy.insertBefore(bg, copy.querySelector('image'));

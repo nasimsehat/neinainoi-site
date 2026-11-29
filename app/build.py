@@ -12,33 +12,33 @@ DATA = json.loads((HERE / 'data.json').read_text())
 WORDMARK = (HERE / 'wordmark.svg').read_text().strip()
 e = html.escape
 
-# The three parts, measured from the founder's final drawing (Rhino screenshot, 29 Nov 2026):
-# outlines in units of w (one limb width), origin at the foot centre, y up is negative.
-# Checked against the drawing: 95% of its outline within 0.05 w of these. The PDF replaces them.
+# The three parts as centrelines, drawn one limb (w) wide: units of w, origin at the foot centre, y up negative.
+# Heights, curves and button rows measured from the founder's final drawing (29 Nov 2026). The leg spread of
+# nai and noi follows her rule: legs 4w apart, the distance from button 1 to button 3 on nei, so the legs
+# snap on every second button. (Her screenshot showed 3.33w; the rule wins.) The PDF replaces these.
 PARTS = {
-    'nei': 'M-0.5 0H0.5V-9H-0.5Z',
-    'nai': 'M-2.17 0C-2.170 -0.065 -2.169 -0.299 -2.169 -0.390C-2.169 -0.481 -2.169 -0.494 -2.169 -0.545C-2.169 -0.597 -2.170 -0.649 -2.169 -0.701C-2.168 -0.753 -2.163 -0.805 -2.162 -0.857C-2.161 -0.909 -2.165 -0.961 -2.162 -1.013C-2.160 -1.065 -2.155 -1.117 -2.149 -1.169C-2.144 -1.221 -2.134 -1.273 -2.130 -1.325C-2.126 -1.377 -2.126 -1.429 -2.123 -1.481C-2.121 -1.532 -2.122 -1.584 -2.117 -1.636C-2.111 -1.688 -2.100 -1.740 -2.091 -1.792C-2.082 -1.844 -2.069 -1.896 -2.065 -1.948C-2.061 -2.000 -2.073 -2.052 -2.065 -2.104C-2.057 -2.156 -2.029 -2.208 -2.019 -2.260C-2.010 -2.312 -2.016 -2.364 -2.006 -2.416C-1.997 -2.468 -1.976 -2.519 -1.961 -2.571C-1.946 -2.623 -1.929 -2.675 -1.916 -2.727C-1.903 -2.779 -1.895 -2.831 -1.883 -2.883C-1.871 -2.935 -1.858 -2.987 -1.844 -3.039C-1.830 -3.091 -1.816 -3.143 -1.799 -3.195C-1.781 -3.247 -1.760 -3.299 -1.740 -3.351C-1.721 -3.403 -1.696 -3.472 -1.682 -3.506C-1.668 -3.541 -1.663 -3.541 -1.656 -3.558C-1.648 -3.576 -1.646 -3.593 -1.636 -3.610C-1.627 -3.628 -1.604 -3.645 -1.597 -3.662C-1.591 -3.680 -1.604 -3.697 -1.597 -3.714C-1.591 -3.732 -1.570 -3.749 -1.558 -3.766C-1.547 -3.784 -1.537 -3.801 -1.526 -3.818C-1.515 -3.835 -1.502 -3.853 -1.494 -3.870C-1.485 -3.887 -1.482 -3.905 -1.474 -3.922C-1.466 -3.939 -1.458 -3.957 -1.448 -3.974C-1.438 -3.991 -1.425 -4.009 -1.416 -4.026C-1.406 -4.043 -1.399 -4.061 -1.390 -4.078C-1.380 -4.095 -1.369 -4.113 -1.357 -4.130C-1.345 -4.147 -1.330 -4.165 -1.318 -4.182C-1.306 -4.199 -1.299 -4.216 -1.286 -4.234C-1.273 -4.251 -1.253 -4.268 -1.240 -4.286C-1.227 -4.303 -1.222 -4.320 -1.208 -4.338C-1.194 -4.355 -1.172 -4.372 -1.156 -4.390C-1.140 -4.407 -1.126 -4.424 -1.110 -4.442C-1.095 -4.459 -1.082 -4.476 -1.065 -4.494C-1.048 -4.511 -1.026 -4.528 -1.006 -4.545C-0.987 -4.563 -0.970 -4.580 -0.948 -4.597C-0.926 -4.615 -0.899 -4.632 -0.877 -4.649C-0.854 -4.667 -0.835 -4.684 -0.812 -4.701C-0.788 -4.719 -0.763 -4.736 -0.734 -4.753C-0.705 -4.771 -0.668 -4.788 -0.636 -4.805C-0.605 -4.823 -0.652 -4.825 -0.545 -4.857C-0.439 -4.890 -0.091 -4.976 0.000 -5.000C0.091 -4.976 0.439 -4.890 0.545 -4.857C0.652 -4.825 0.605 -4.823 0.636 -4.805C0.668 -4.788 0.705 -4.771 0.734 -4.753C0.763 -4.736 0.788 -4.719 0.812 -4.701C0.835 -4.684 0.854 -4.667 0.877 -4.649C0.899 -4.632 0.926 -4.615 0.948 -4.597C0.970 -4.580 0.987 -4.563 1.006 -4.545C1.026 -4.528 1.048 -4.511 1.065 -4.494C1.082 -4.476 1.095 -4.459 1.110 -4.442C1.126 -4.424 1.140 -4.407 1.156 -4.390C1.172 -4.372 1.194 -4.355 1.208 -4.338C1.222 -4.320 1.227 -4.303 1.240 -4.286C1.253 -4.268 1.273 -4.251 1.286 -4.234C1.299 -4.216 1.306 -4.199 1.318 -4.182C1.330 -4.165 1.345 -4.147 1.357 -4.130C1.369 -4.113 1.380 -4.095 1.390 -4.078C1.399 -4.061 1.406 -4.043 1.416 -4.026C1.425 -4.009 1.438 -3.991 1.448 -3.974C1.458 -3.957 1.466 -3.939 1.474 -3.922C1.482 -3.905 1.485 -3.887 1.494 -3.870C1.502 -3.853 1.515 -3.835 1.526 -3.818C1.537 -3.801 1.547 -3.784 1.558 -3.766C1.570 -3.749 1.591 -3.732 1.597 -3.714C1.604 -3.697 1.591 -3.680 1.597 -3.662C1.604 -3.645 1.627 -3.628 1.636 -3.610C1.646 -3.593 1.648 -3.576 1.656 -3.558C1.663 -3.541 1.668 -3.541 1.682 -3.506C1.696 -3.472 1.721 -3.403 1.740 -3.351C1.760 -3.299 1.781 -3.247 1.799 -3.195C1.816 -3.143 1.830 -3.091 1.844 -3.039C1.858 -2.987 1.871 -2.935 1.883 -2.883C1.895 -2.831 1.903 -2.779 1.916 -2.727C1.929 -2.675 1.946 -2.623 1.961 -2.571C1.976 -2.519 1.997 -2.468 2.006 -2.416C2.016 -2.364 2.010 -2.312 2.019 -2.260C2.029 -2.208 2.057 -2.156 2.065 -2.104C2.073 -2.052 2.061 -2.000 2.065 -1.948C2.069 -1.896 2.082 -1.844 2.091 -1.792C2.100 -1.740 2.111 -1.688 2.117 -1.636C2.122 -1.584 2.121 -1.532 2.123 -1.481C2.126 -1.429 2.126 -1.377 2.130 -1.325C2.134 -1.273 2.144 -1.221 2.149 -1.169C2.155 -1.117 2.160 -1.065 2.162 -1.013C2.165 -0.961 2.161 -0.909 2.162 -0.857C2.163 -0.805 2.168 -0.753 2.169 -0.701C2.170 -0.649 2.169 -0.597 2.169 -0.545C2.169 -0.494 2.169 -0.481 2.169 -0.390C2.169 -0.299 2.170 -0.065 2.170 0.000H1.17C1.171 -0.065 1.173 -0.299 1.175 -0.390C1.177 -0.481 1.182 -0.494 1.182 -0.545C1.182 -0.597 1.177 -0.649 1.175 -0.701C1.173 -0.753 1.172 -0.805 1.169 -0.857C1.166 -0.909 1.162 -0.961 1.156 -1.013C1.149 -1.065 1.134 -1.117 1.130 -1.169C1.126 -1.221 1.130 -1.273 1.130 -1.325C1.130 -1.377 1.133 -1.429 1.130 -1.481C1.127 -1.532 1.120 -1.584 1.110 -1.636C1.101 -1.688 1.077 -1.740 1.071 -1.792C1.066 -1.844 1.085 -1.896 1.078 -1.948C1.070 -2.000 1.036 -2.052 1.026 -2.104C1.016 -2.156 1.029 -2.208 1.019 -2.260C1.010 -2.312 0.981 -2.364 0.968 -2.416C0.955 -2.468 0.952 -2.519 0.942 -2.571C0.931 -2.623 0.919 -2.675 0.903 -2.727C0.886 -2.779 0.863 -2.831 0.844 -2.883C0.826 -2.935 0.805 -3.004 0.792 -3.039C0.779 -3.074 0.774 -3.074 0.766 -3.091C0.759 -3.108 0.754 -3.126 0.747 -3.143C0.739 -3.160 0.728 -3.177 0.721 -3.195C0.713 -3.212 0.709 -3.229 0.701 -3.247C0.694 -3.264 0.683 -3.281 0.675 -3.299C0.668 -3.316 0.663 -3.333 0.656 -3.351C0.648 -3.368 0.640 -3.385 0.630 -3.403C0.620 -3.420 0.608 -3.437 0.597 -3.455C0.587 -3.472 0.577 -3.489 0.565 -3.506C0.553 -3.524 0.537 -3.541 0.526 -3.558C0.515 -3.576 0.511 -3.593 0.500 -3.610C0.489 -3.628 0.475 -3.645 0.461 -3.662C0.447 -3.680 0.431 -3.697 0.416 -3.714C0.400 -3.732 0.386 -3.749 0.370 -3.766C0.354 -3.784 0.337 -3.801 0.318 -3.818C0.300 -3.835 0.313 -3.848 0.260 -3.870C0.207 -3.892 0.043 -3.937 0.000 -3.950C-0.043 -3.937 -0.207 -3.892 -0.260 -3.870C-0.313 -3.848 -0.300 -3.835 -0.318 -3.818C-0.337 -3.801 -0.354 -3.784 -0.370 -3.766C-0.386 -3.749 -0.400 -3.732 -0.416 -3.714C-0.431 -3.697 -0.447 -3.680 -0.461 -3.662C-0.475 -3.645 -0.489 -3.628 -0.500 -3.610C-0.511 -3.593 -0.515 -3.576 -0.526 -3.558C-0.537 -3.541 -0.553 -3.524 -0.565 -3.506C-0.577 -3.489 -0.587 -3.472 -0.597 -3.455C-0.608 -3.437 -0.620 -3.420 -0.630 -3.403C-0.640 -3.385 -0.648 -3.368 -0.656 -3.351C-0.663 -3.333 -0.668 -3.316 -0.675 -3.299C-0.683 -3.281 -0.694 -3.264 -0.701 -3.247C-0.709 -3.229 -0.713 -3.212 -0.721 -3.195C-0.728 -3.177 -0.739 -3.160 -0.747 -3.143C-0.754 -3.126 -0.759 -3.108 -0.766 -3.091C-0.774 -3.074 -0.779 -3.074 -0.792 -3.039C-0.805 -3.004 -0.826 -2.935 -0.844 -2.883C-0.863 -2.831 -0.886 -2.779 -0.903 -2.727C-0.919 -2.675 -0.931 -2.623 -0.942 -2.571C-0.952 -2.519 -0.955 -2.468 -0.968 -2.416C-0.981 -2.364 -1.010 -2.312 -1.019 -2.260C-1.029 -2.208 -1.016 -2.156 -1.026 -2.104C-1.036 -2.052 -1.070 -2.000 -1.078 -1.948C-1.085 -1.896 -1.066 -1.844 -1.071 -1.792C-1.077 -1.740 -1.101 -1.688 -1.110 -1.636C-1.120 -1.584 -1.127 -1.532 -1.130 -1.481C-1.133 -1.429 -1.130 -1.377 -1.130 -1.325C-1.130 -1.273 -1.126 -1.221 -1.130 -1.169C-1.134 -1.117 -1.149 -1.065 -1.156 -1.013C-1.162 -0.961 -1.166 -0.909 -1.169 -0.857C-1.172 -0.805 -1.173 -0.753 -1.175 -0.701C-1.177 -0.649 -1.182 -0.597 -1.182 -0.545C-1.182 -0.494 -1.177 -0.481 -1.175 -0.390C-1.173 -0.299 -1.171 -0.065 -1.170 0.000Z',
-    'noi': 'M-2.17 0C-2.171 -0.052 -2.174 -0.242 -2.175 -0.312C-2.176 -0.381 -2.176 -0.381 -2.175 -0.416C-2.174 -0.450 -2.169 -0.485 -2.169 -0.519C-2.169 -0.554 -2.174 -0.589 -2.175 -0.623C-2.176 -0.658 -2.175 -0.693 -2.175 -0.727C-2.175 -0.762 -2.180 -0.797 -2.175 -0.831C-2.171 -0.866 -2.154 -0.900 -2.149 -0.935C-2.145 -0.970 -2.149 -1.004 -2.149 -1.039C-2.149 -1.074 -2.150 -1.108 -2.149 -1.143C-2.148 -1.177 -2.144 -1.212 -2.143 -1.247C-2.142 -1.281 -2.144 -1.316 -2.143 -1.351C-2.142 -1.385 -2.139 -1.420 -2.136 -1.455C-2.134 -1.489 -2.132 -1.524 -2.130 -1.558C-2.128 -1.593 -2.126 -1.628 -2.123 -1.662C-2.121 -1.697 -2.122 -1.732 -2.117 -1.766C-2.111 -1.801 -2.095 -1.835 -2.091 -1.870C-2.087 -1.905 -2.092 -1.939 -2.091 -1.974C-2.090 -2.009 -2.088 -2.043 -2.084 -2.078C-2.081 -2.113 -2.076 -2.147 -2.071 -2.182C-2.067 -2.216 -2.064 -2.251 -2.058 -2.286C-2.053 -2.320 -2.044 -2.355 -2.039 -2.390C-2.034 -2.424 -2.031 -2.459 -2.026 -2.494C-2.021 -2.528 -2.013 -2.563 -2.006 -2.597C-2.000 -2.632 -1.992 -2.667 -1.987 -2.701C-1.982 -2.736 -1.981 -2.771 -1.974 -2.805C-1.968 -2.840 -1.955 -2.874 -1.948 -2.909C-1.942 -2.944 -1.942 -2.978 -1.935 -3.013C-1.929 -3.048 -1.918 -3.082 -1.909 -3.117C-1.900 -3.152 -1.891 -3.186 -1.883 -3.221C-1.876 -3.255 -1.872 -3.290 -1.864 -3.325C-1.855 -3.359 -1.840 -3.394 -1.831 -3.429C-1.823 -3.463 -1.821 -3.498 -1.812 -3.532C-1.802 -3.567 -1.785 -3.602 -1.773 -3.636C-1.761 -3.671 -1.751 -3.706 -1.740 -3.740C-1.729 -3.775 -1.720 -3.810 -1.708 -3.844C-1.696 -3.879 -1.680 -3.913 -1.669 -3.948C-1.658 -3.983 -1.653 -4.017 -1.643 -4.052C-1.633 -4.087 -1.624 -4.121 -1.610 -4.156C-1.596 -4.190 -1.575 -4.225 -1.558 -4.260C-1.542 -4.294 -1.526 -4.329 -1.513 -4.364C-1.500 -4.398 -1.495 -4.433 -1.481 -4.468C-1.466 -4.502 -1.442 -4.537 -1.429 -4.571C-1.416 -4.606 -1.416 -4.641 -1.403 -4.675C-1.390 -4.710 -1.367 -4.745 -1.351 -4.779C-1.334 -4.814 -1.319 -4.848 -1.305 -4.883C-1.291 -4.918 -1.279 -4.952 -1.266 -4.987C-1.253 -5.022 -1.240 -5.056 -1.227 -5.091C-1.214 -5.126 -1.202 -5.160 -1.188 -5.195C-1.174 -5.229 -1.158 -5.264 -1.143 -5.299C-1.128 -5.333 -1.113 -5.368 -1.097 -5.403C-1.082 -5.437 -1.064 -5.472 -1.052 -5.506C-1.040 -5.541 -1.037 -5.576 -1.026 -5.610C-1.015 -5.645 -1.000 -5.680 -0.987 -5.714C-0.974 -5.749 -0.960 -5.784 -0.948 -5.818C-0.936 -5.853 -0.926 -5.887 -0.916 -5.922C-0.905 -5.957 -0.894 -5.991 -0.883 -6.026C-0.872 -6.061 -0.860 -6.095 -0.851 -6.130C-0.841 -6.165 -0.834 -6.199 -0.825 -6.234C-0.815 -6.268 -0.802 -6.303 -0.792 -6.338C-0.782 -6.372 -0.775 -6.407 -0.766 -6.442C-0.758 -6.476 -0.748 -6.511 -0.740 -6.545C-0.733 -6.580 -0.729 -6.615 -0.721 -6.649C-0.712 -6.684 -0.697 -6.719 -0.688 -6.753C-0.680 -6.788 -0.675 -6.823 -0.669 -6.857C-0.662 -6.892 -0.655 -6.926 -0.649 -6.961C-0.644 -6.996 -0.641 -7.030 -0.636 -7.065C-0.632 -7.100 -0.629 -7.134 -0.623 -7.169C-0.618 -7.203 -0.610 -7.238 -0.604 -7.273C-0.597 -7.307 -0.590 -7.342 -0.584 -7.377C-0.579 -7.411 -0.576 -7.446 -0.571 -7.481C-0.567 -7.515 -0.561 -7.550 -0.558 -7.584C-0.556 -7.619 -0.560 -7.654 -0.558 -7.688C-0.557 -7.723 -0.556 -7.758 -0.552 -7.792C-0.548 -7.827 -0.537 -7.861 -0.532 -7.896C-0.528 -7.931 -0.527 -7.965 -0.526 -8.000C-0.525 -8.035 -0.526 -8.069 -0.526 -8.104C-0.526 -8.139 -0.527 -8.173 -0.526 -8.208C-0.525 -8.242 -0.522 -8.277 -0.519 -8.312C-0.517 -8.346 -0.515 -8.381 -0.513 -8.416C-0.511 -8.450 -0.509 -8.422 -0.506 -8.519C-0.504 -8.617 -0.501 -8.920 -0.500 -9.000H0.5C0.501 -8.920 0.504 -8.617 0.506 -8.519C0.509 -8.422 0.511 -8.450 0.513 -8.416C0.515 -8.381 0.517 -8.346 0.519 -8.312C0.522 -8.277 0.525 -8.242 0.526 -8.208C0.527 -8.173 0.526 -8.139 0.526 -8.104C0.526 -8.069 0.525 -8.035 0.526 -8.000C0.527 -7.965 0.528 -7.931 0.532 -7.896C0.537 -7.861 0.548 -7.827 0.552 -7.792C0.556 -7.758 0.557 -7.723 0.558 -7.688C0.560 -7.654 0.556 -7.619 0.558 -7.584C0.561 -7.550 0.567 -7.515 0.571 -7.481C0.576 -7.446 0.579 -7.411 0.584 -7.377C0.590 -7.342 0.597 -7.307 0.604 -7.273C0.610 -7.238 0.618 -7.203 0.623 -7.169C0.629 -7.134 0.632 -7.100 0.636 -7.065C0.641 -7.030 0.644 -6.996 0.649 -6.961C0.655 -6.926 0.662 -6.892 0.669 -6.857C0.675 -6.823 0.680 -6.788 0.688 -6.753C0.697 -6.719 0.712 -6.684 0.721 -6.649C0.729 -6.615 0.733 -6.580 0.740 -6.545C0.748 -6.511 0.758 -6.476 0.766 -6.442C0.775 -6.407 0.782 -6.372 0.792 -6.338C0.802 -6.303 0.815 -6.268 0.825 -6.234C0.834 -6.199 0.841 -6.165 0.851 -6.130C0.860 -6.095 0.872 -6.061 0.883 -6.026C0.894 -5.991 0.905 -5.957 0.916 -5.922C0.926 -5.887 0.936 -5.853 0.948 -5.818C0.960 -5.784 0.974 -5.749 0.987 -5.714C1.000 -5.680 1.015 -5.645 1.026 -5.610C1.037 -5.576 1.040 -5.541 1.052 -5.506C1.064 -5.472 1.082 -5.437 1.097 -5.403C1.113 -5.368 1.128 -5.333 1.143 -5.299C1.158 -5.264 1.174 -5.229 1.188 -5.195C1.202 -5.160 1.214 -5.126 1.227 -5.091C1.240 -5.056 1.253 -5.022 1.266 -4.987C1.279 -4.952 1.291 -4.918 1.305 -4.883C1.319 -4.848 1.334 -4.814 1.351 -4.779C1.367 -4.745 1.390 -4.710 1.403 -4.675C1.416 -4.641 1.416 -4.606 1.429 -4.571C1.442 -4.537 1.466 -4.502 1.481 -4.468C1.495 -4.433 1.500 -4.398 1.513 -4.364C1.526 -4.329 1.542 -4.294 1.558 -4.260C1.575 -4.225 1.596 -4.190 1.610 -4.156C1.624 -4.121 1.633 -4.087 1.643 -4.052C1.653 -4.017 1.658 -3.983 1.669 -3.948C1.680 -3.913 1.696 -3.879 1.708 -3.844C1.720 -3.810 1.729 -3.775 1.740 -3.740C1.751 -3.706 1.761 -3.671 1.773 -3.636C1.785 -3.602 1.802 -3.567 1.812 -3.532C1.821 -3.498 1.823 -3.463 1.831 -3.429C1.840 -3.394 1.855 -3.359 1.864 -3.325C1.872 -3.290 1.876 -3.255 1.883 -3.221C1.891 -3.186 1.900 -3.152 1.909 -3.117C1.918 -3.082 1.929 -3.048 1.935 -3.013C1.942 -2.978 1.942 -2.944 1.948 -2.909C1.955 -2.874 1.968 -2.840 1.974 -2.805C1.981 -2.771 1.982 -2.736 1.987 -2.701C1.992 -2.667 2.000 -2.632 2.006 -2.597C2.013 -2.563 2.021 -2.528 2.026 -2.494C2.031 -2.459 2.034 -2.424 2.039 -2.390C2.044 -2.355 2.053 -2.320 2.058 -2.286C2.064 -2.251 2.067 -2.216 2.071 -2.182C2.076 -2.147 2.081 -2.113 2.084 -2.078C2.088 -2.043 2.090 -2.009 2.091 -1.974C2.092 -1.939 2.087 -1.905 2.091 -1.870C2.095 -1.835 2.111 -1.801 2.117 -1.766C2.122 -1.732 2.121 -1.697 2.123 -1.662C2.126 -1.628 2.128 -1.593 2.130 -1.558C2.132 -1.524 2.134 -1.489 2.136 -1.455C2.139 -1.420 2.142 -1.385 2.143 -1.351C2.144 -1.316 2.142 -1.281 2.143 -1.247C2.144 -1.212 2.148 -1.177 2.149 -1.143C2.150 -1.108 2.149 -1.074 2.149 -1.039C2.149 -1.004 2.145 -0.970 2.149 -0.935C2.154 -0.900 2.171 -0.866 2.175 -0.831C2.180 -0.797 2.175 -0.762 2.175 -0.727C2.175 -0.693 2.176 -0.658 2.175 -0.623C2.174 -0.589 2.169 -0.554 2.169 -0.519C2.169 -0.485 2.174 -0.450 2.175 -0.416C2.176 -0.381 2.176 -0.381 2.175 -0.312C2.174 -0.242 2.171 -0.052 2.170 0.000H1.16C1.159 -0.052 1.157 -0.242 1.156 -0.312C1.155 -0.381 1.156 -0.381 1.156 -0.416C1.156 -0.450 1.156 -0.485 1.156 -0.519C1.156 -0.554 1.156 -0.589 1.156 -0.623C1.156 -0.658 1.157 -0.693 1.156 -0.727C1.155 -0.762 1.149 -0.797 1.149 -0.831C1.149 -0.866 1.155 -0.900 1.156 -0.935C1.157 -0.970 1.156 -1.004 1.156 -1.039C1.156 -1.074 1.157 -1.108 1.156 -1.143C1.155 -1.177 1.152 -1.212 1.149 -1.247C1.147 -1.281 1.145 -1.316 1.143 -1.351C1.141 -1.385 1.139 -1.420 1.136 -1.455C1.134 -1.489 1.132 -1.524 1.130 -1.558C1.128 -1.593 1.127 -1.628 1.123 -1.662C1.120 -1.697 1.115 -1.732 1.110 -1.766C1.106 -1.801 1.102 -1.835 1.097 -1.870C1.093 -1.905 1.088 -1.939 1.084 -1.974C1.081 -2.009 1.081 -2.043 1.078 -2.078C1.075 -2.113 1.069 -2.147 1.065 -2.182C1.061 -2.216 1.057 -2.251 1.052 -2.286C1.047 -2.320 1.038 -2.355 1.032 -2.390C1.027 -2.424 1.024 -2.459 1.019 -2.494C1.015 -2.528 1.014 -2.563 1.006 -2.597C0.999 -2.632 0.984 -2.667 0.974 -2.701C0.964 -2.736 0.955 -2.771 0.948 -2.805C0.942 -2.840 0.942 -2.874 0.935 -2.909C0.929 -2.944 0.918 -2.978 0.909 -3.013C0.900 -3.048 0.893 -3.082 0.883 -3.117C0.873 -3.152 0.859 -3.186 0.851 -3.221C0.842 -3.255 0.840 -3.290 0.831 -3.325C0.823 -3.359 0.812 -3.394 0.799 -3.429C0.786 -3.463 0.765 -3.498 0.753 -3.532C0.741 -3.567 0.739 -3.602 0.727 -3.636C0.715 -3.671 0.695 -3.706 0.682 -3.740C0.669 -3.775 0.660 -3.810 0.649 -3.844C0.639 -3.879 0.630 -3.913 0.617 -3.948C0.604 -3.983 0.587 -4.017 0.571 -4.052C0.556 -4.087 0.540 -4.121 0.526 -4.156C0.512 -4.190 0.501 -4.225 0.487 -4.260C0.473 -4.294 0.456 -4.329 0.442 -4.364C0.427 -4.398 0.416 -4.433 0.403 -4.468C0.390 -4.502 0.379 -4.537 0.364 -4.571C0.348 -4.606 0.329 -4.641 0.312 -4.675C0.294 -4.710 0.273 -4.745 0.260 -4.779C0.247 -4.814 0.247 -4.848 0.234 -4.883C0.221 -4.918 0.195 -4.952 0.182 -4.987C0.169 -5.022 0.169 -5.056 0.156 -5.091C0.143 -5.126 0.113 -5.177 0.104 -5.195L0 -5.48L-0.104 -5.195C-0.113 -5.177 -0.143 -5.126 -0.156 -5.091C-0.169 -5.056 -0.169 -5.022 -0.182 -4.987C-0.195 -4.952 -0.221 -4.918 -0.234 -4.883C-0.247 -4.848 -0.247 -4.814 -0.260 -4.779C-0.273 -4.745 -0.294 -4.710 -0.312 -4.675C-0.329 -4.641 -0.348 -4.606 -0.364 -4.571C-0.379 -4.537 -0.390 -4.502 -0.403 -4.468C-0.416 -4.433 -0.427 -4.398 -0.442 -4.364C-0.456 -4.329 -0.473 -4.294 -0.487 -4.260C-0.501 -4.225 -0.512 -4.190 -0.526 -4.156C-0.540 -4.121 -0.556 -4.087 -0.571 -4.052C-0.587 -4.017 -0.604 -3.983 -0.617 -3.948C-0.630 -3.913 -0.639 -3.879 -0.649 -3.844C-0.660 -3.810 -0.669 -3.775 -0.682 -3.740C-0.695 -3.706 -0.715 -3.671 -0.727 -3.636C-0.739 -3.602 -0.741 -3.567 -0.753 -3.532C-0.765 -3.498 -0.786 -3.463 -0.799 -3.429C-0.812 -3.394 -0.823 -3.359 -0.831 -3.325C-0.840 -3.290 -0.842 -3.255 -0.851 -3.221C-0.859 -3.186 -0.873 -3.152 -0.883 -3.117C-0.893 -3.082 -0.900 -3.048 -0.909 -3.013C-0.918 -2.978 -0.929 -2.944 -0.935 -2.909C-0.942 -2.874 -0.942 -2.840 -0.948 -2.805C-0.955 -2.771 -0.964 -2.736 -0.974 -2.701C-0.984 -2.667 -0.999 -2.632 -1.006 -2.597C-1.014 -2.563 -1.015 -2.528 -1.019 -2.494C-1.024 -2.459 -1.027 -2.424 -1.032 -2.390C-1.038 -2.355 -1.047 -2.320 -1.052 -2.286C-1.057 -2.251 -1.061 -2.216 -1.065 -2.182C-1.069 -2.147 -1.075 -2.113 -1.078 -2.078C-1.081 -2.043 -1.081 -2.009 -1.084 -1.974C-1.088 -1.939 -1.093 -1.905 -1.097 -1.870C-1.102 -1.835 -1.106 -1.801 -1.110 -1.766C-1.115 -1.732 -1.120 -1.697 -1.123 -1.662C-1.127 -1.628 -1.128 -1.593 -1.130 -1.558C-1.132 -1.524 -1.134 -1.489 -1.136 -1.455C-1.139 -1.420 -1.141 -1.385 -1.143 -1.351C-1.145 -1.316 -1.147 -1.281 -1.149 -1.247C-1.152 -1.212 -1.155 -1.177 -1.156 -1.143C-1.157 -1.108 -1.156 -1.074 -1.156 -1.039C-1.156 -1.004 -1.157 -0.970 -1.156 -0.935C-1.155 -0.900 -1.149 -0.866 -1.149 -0.831C-1.149 -0.797 -1.155 -0.762 -1.156 -0.727C-1.157 -0.693 -1.156 -0.658 -1.156 -0.623C-1.156 -0.589 -1.156 -0.554 -1.156 -0.519C-1.156 -0.485 -1.156 -0.450 -1.156 -0.416C-1.156 -0.381 -1.155 -0.381 -1.156 -0.312C-1.157 -0.242 -1.159 -0.052 -1.160 0.000Z',
+    'nei': 'M0 0V-9',
+    'nai': 'M-2 0V-0.9A2 3.6 0 0 1 2 -0.9V0',
+    'noi': 'M-2 0C-2.000 -0.121 -2.005 -0.502 -2.000 -0.727C-1.995 -0.952 -1.985 -1.143 -1.968 -1.351C-1.951 -1.558 -1.927 -1.766 -1.898 -1.974C-1.869 -2.182 -1.840 -2.390 -1.796 -2.597C-1.751 -2.805 -1.694 -3.013 -1.631 -3.221C-1.568 -3.429 -1.504 -3.636 -1.419 -3.844C-1.335 -4.052 -1.221 -4.260 -1.121 -4.468C-1.022 -4.675 -0.919 -4.883 -0.823 -5.091C-0.728 -5.299 -0.633 -5.506 -0.548 -5.714C-0.462 -5.922 -0.375 -6.130 -0.311 -6.338C-0.247 -6.545 -0.208 -6.753 -0.164 -6.961C-0.120 -7.169 -0.071 -7.377 -0.047 -7.584C-0.022 -7.792 -0.023 -8.039 -0.015 -8.208C-0.007 -8.377 -0.003 -8.468 0.000 -8.600C0.003 -8.732 0.000 -8.933 0.000 -9.000M2 0C2.000 -0.121 2.005 -0.502 2.000 -0.727C1.995 -0.952 1.985 -1.143 1.968 -1.351C1.951 -1.558 1.927 -1.766 1.898 -1.974C1.869 -2.182 1.840 -2.390 1.796 -2.597C1.751 -2.805 1.694 -3.013 1.631 -3.221C1.568 -3.429 1.504 -3.636 1.419 -3.844C1.335 -4.052 1.221 -4.260 1.121 -4.468C1.022 -4.675 0.919 -4.883 0.823 -5.091C0.728 -5.299 0.633 -5.506 0.548 -5.714C0.462 -5.922 0.375 -6.130 0.311 -6.338C0.247 -6.545 0.208 -6.753 0.164 -6.961C0.120 -7.169 0.071 -7.377 0.047 -7.584C0.022 -7.792 0.023 -8.039 0.015 -8.208C0.007 -8.377 0.003 -8.468 0.000 -8.600C-0.003 -8.732 0.000 -8.933 0.000 -9.000',
 }
 
-# Buttons: inset w/2 from the floor, then every 2w. The same five rows on every part.
-# Leg buttons of nai and noi measured at 1.67 and 1.665 w from centre: one spread, 5/3 w.
+# Buttons: w/2 above the floor, then every 2w: the same rows on every part.
 BUTTONS = {
     'nei': [(0, -0.5), (0, -2.5), (0, -4.5), (0, -6.5), (0, -8.5)],
-    'nai': [(-1.667, -0.5), (-1.475, -2.5), (0, -4.5), (1.475, -2.5), (1.667, -0.5)],
-    'noi': [(-1.667, -0.5), (-1.52, -2.5), (-0.93, -4.5), (0, -6.5), (0, -8.5), (0.93, -4.5), (1.52, -2.5), (1.667, -0.5)],
+    'nai': [(-2, -0.5), (-1.77, -2.5), (0, -4.5), (1.77, -2.5), (2, -0.5)],
+    'noi': [(-2, -0.5), (-1.83, -2.5), (-1.12, -4.5), (0, -6.5), (0, -8.5), (1.12, -4.5), (1.83, -2.5), (2, -0.5)],
 }
 
 # Suggested builds: (part, x, y, rotation) with the part's foot centre at x, y. Rotations in 90 degree steps,
 # so every drawing opens in the field. Where parts meet, their buttons sit on the same rows.
 DRAWINGS = {
-    'collar': ('-7 -7 14 9', [('nai', -5, 0, 0), ('nai', -1.667, -1, 180), ('nai', 1.667, 0, 0), ('nai', 5, -1, 180)]),
-    'cuff': ('-3 -14 6 15', [('nei', -1.667, 0, 0), ('nei', 1.667, 0, 0), ('nai', 0, -8, 0)]),
-    'headpiece': ('-6 -6 12 7', [('nai', -3.333, 0, 0), ('nai', 0, 0, 0), ('nai', 3.333, 0, 0)]),
+    'collar': ('-9 -7 18 9', [('nai', -6, 0, 0), ('nai', -2, -1, 180), ('nai', 2, 0, 0), ('nai', 6, -1, 180)]),
+    'cuff': ('-3.5 -14 7 15', [('nei', -2, 0, 0), ('nei', 2, 0, 0), ('nai', 0, -8, 0)]),
+    'headpiece': ('-7 -6 14 7', [('nai', -4, 0, 0), ('nai', 0, 0, 0), ('nai', 4, 0, 0)]),
     'harness': ('-5.5 -14 11 15', [('nai', 0, -8, 0), ('nei', -4.5, -8.5, 90), ('noi', 0, 0, 0)]),
-    'skirt': ('-5 -14 10 15', [('nai', -1.667, -8, 0), ('nai', 1.667, -8, 0), ('nei', -3.333, 0, 0), ('nei', 0, 0, 0), ('nei', 3.333, 0, 0)]),
-    'column': ('-3 -14 6 15', [('nai', 0, 0, 0), ('nai', 0, -2, 0), ('nai', 0, -4, 0), ('nai', 0, -6, 0), ('nai', 0, -8, 0)]),
-    'structure': ('-5.5 -15 11 16', [('noi', -1.667, 0, 0), ('noi', 1.667, 0, 0), ('nei', -4.5, -8.5, 90), ('nai', 0, -9, 0)]),
+    'skirt': ('-5.5 -14 11 15', [('nai', -2, -8, 0), ('nai', 2, -8, 0), ('nei', -4, 0, 0), ('nei', 0, 0, 0), ('nei', 4, 0, 0)]),
+    'column': ('-3.5 -14 7 15', [('nai', 0, 0, 0), ('nai', 0, -2, 0), ('nai', 0, -4, 0), ('nai', 0, -6, 0), ('nai', 0, -8, 0)]),
+    'structure': ('-5.5 -15 11 16', [('noi', -2, 0, 0), ('noi', 2, 0, 0), ('nei', -4.5, -8.5, 90), ('nai', 0, -8, 0)]),
 }
 
 NAV = [('shop', 'shop.html'), ('collectibles', 'collectibles.html'), ('worlds', 'worlds.html'), ('the wall', 'wall.html'), ('bag', 'bag.html')]
@@ -49,7 +49,18 @@ CJK = {
     'what': ('什么是 neinainoi？', 'neinainoi とは？'),
     'which': ('你是哪一个？', 'あなたはどれ？'),
     'build': ('搭一个', '組んでみて'),
+    'looks': ('造型', 'ルック'),
+    'knitted': ('一体织成', 'ひとつながりに編む'),
+    'kits': ('套装', 'キット'),
+    'wall': ('作品墙', 'ウォール'),
+    'collectibles': ('收藏品', 'コレクティブル'),
+    'drop': ('抢先收到每次发售', '新作をいち早く'),
+    'shop': ('商店', 'ショップ'),
+    'bag': ('购物袋', 'バッグ'),
+    'index': ('目录', '目次'),
 }
+# The rule: every page title and every home section title carries its chinese and japanese line directly
+# beneath it. Body text, buttons, product names, captions and small subheads stay english only.
 
 
 def cjk(key, cls='cjk'):
@@ -76,7 +87,7 @@ def build_code(name):
 def drawing(name):
     box, items = DRAWINGS[name]
     paths = ''.join(
-        f'<path class="shape" transform="translate({x} {y}) rotate({r})" d="{PARTS[p]}"/>'
+        f'<path class="part" transform="translate({x} {y}) rotate({r})" d="{PARTS[p]}"/>'
         for p, x, y, r in items)
     return f'<svg viewBox="{box}" data-fit role="img" aria-label="a possible {e(name)}">{paths}</svg>'
 
@@ -108,7 +119,7 @@ def page(file, title, body, cls='', current='', field=False):
 <footer class="foot">
   <a href="all.html">index</a><a href="all.html#shipping">shipping</a><a href="mailto:hello@neinainoi.com">contact</a>
   <a href="https://www.instagram.com/nei.nai.noi/">instagram @nei.nai.noi</a><a href="all.html#xiaohongshu">[xiaohongshu]</a><a href="all.html#legal">[legal]</a>
-  <span class="preview">private preview. not public.</span>
+  <a class="preview" href="guide.html">private preview. guide</a>
 </footer>
 {scripts}
 </body>
@@ -131,8 +142,8 @@ def signup():
 GLYPH = {
     # every box ends at the floor (y=0), so the three stand on one line
     'nei': ('I', '-0.6 -9.1 1.2 9.1'),
-    'nai': ('U', '-2.25 -5.1 4.5 5.1'),
-    'noi': ('Y', '-2.25 -9.1 4.5 9.1'),
+    'nai': ('U', '-2.6 -5.2 5.2 5.2'),
+    'noi': ('Y', '-2.6 -9.1 5.2 9.1'),
 }
 
 
@@ -141,7 +152,7 @@ def glyph(part, cls='glyph'):
     x, y, w, h = map(float, box.split())
     # sized in units of w (--u), so every part is drawn at the same scale
     return (f'<svg class="{cls}" viewBox="{box}" style="width:calc({w} * var(--u));height:calc({h} * var(--u))" role="img" aria-label="{part}, {letter}">'
-            f'<path class="shape" d="{PARTS[part]}"/></svg>')
+            f'<path class="part" d="{PARTS[part]}"/></svg>')
 
 
 def field(start='', home=False):
@@ -152,11 +163,11 @@ def field(start='', home=False):
             f'<div class="field-stage"><input type="file" accept="image/*" data-photo-in class="hide" id="photo-{"h" if home else "b"}"></div>'
             f'<div class="chips adders">{adders}</div>'
             f'<div class="field-side"><div class="counts mono">{counts}<span>joined buttons <b data-out="joins">0</b></span></div>'
-            f'<p class="mono">kit you need: [_] <span class="confirm">(when kit contents are set)</span></p>'
+            f'<p class="mono">kit you need: [_]</p>'
             f'<div class="chips"><button class="chip" data-turn>turn</button><button class="chip" data-remove>remove</button><button class="chip" data-clear>clear</button></div>'
             f'<div class="chips"><label class="chip" for="photo-{"h" if home else "b"}">your photo</label><button class="chip" data-photo-off hidden>no photo</button>'
             f'<button class="chip" data-save>save image</button><button class="chip" data-print>print</button><button class="chip" data-copy>copy link</button></div>'
-            f'<p class="mono hint">put your photo behind it, build on yourself, save it and post it.</p></div></div>')
+            f'</div></div>')
 
 
 SIZE_WORD = {'s': 'small', 'm': 'medium', 'l': 'large'}
@@ -248,34 +259,34 @@ page('index.html', 'neinainoi', f'''
 {HERO}
 
 <section class="sec parts3" aria-label="what is neinainoi">
-  <h2 class="big">what is neinainoi?</h2>{cjk("what", "cjk side")}
+  <h2 class="big">what is neinainoi?</h2>{cjk("what")}
   <p class="lead">three soft parts: nei, nai and noi. you join them on your body and build what you wear, over your clothes or on skin. take it apart. build it again.</p>
   <div class="trio">{TRIO}</div>
 </section>
 
 <section class="sec play" id="build-one">
   <div class="play-text"><h2 class="huge play-title">build one.</h2>{cjk("build")}
-    <p class="mono">drag the parts. tap one twice to turn it. they join where their buttons meet.</p></div>
+    <p class="mono">drag the parts. tap twice to turn.</p></div>
   {field(start=HARNESS, home=True)}
 </section>
 
 <section class="sec looks-sec">
-  <h2 class="vtitle">looks</h2>
+  <div class="vhead"><h2 class="vtitle">looks</h2>{cjk("looks", "cjk vt")}</div>
   <div><div class="looks">{"".join(look_card(l) for l in L)}</div>
-  <p class="mono" style="margin-top:16px">shot by us. each look comes as its parts, numbered. <a href="shop.html">all looks</a></p></div>
+  <p class="mono" style="margin-top:16px"><a href="shop.html">all looks</a></p></div>
 </section>
 
 <section class="sec made">
   <div class="made-in">
     <div class="frame"><span class="mono">[knitting footage: a part leaving the machine, flat, then snapped on a body]</span></div>
-    <div><p class="num">[process name]</p><h2 class="big">knitted whole.</h2>
+    <div><p class="num">[process name]</p><h2 class="big">knitted whole.</h2>{cjk("knitted")}
       <p class="mono">each part comes off the machine in one piece. no cutting, no sewing. <span class="confirm">[to confirm before launch]</span></p>
       <p class="mono">every piece is numbered.</p></div>
   </div>
 </section>
 
 <section class="sec">
-  <h2 class="big">kits</h2>
+  <h2 class="big">kits</h2>{cjk("kits")}
   <div class="compare">{"".join(kit_compare(k) for k in K)}</div>
 </section>
 
@@ -286,19 +297,20 @@ page('index.html', 'neinainoi', f'''
 </section>
 
 <section class="sec wall-sec">
+  <h2 class="big">the wall</h2>{cjk("wall")}
+  <p class="mono" style="margin:12px 0 24px">made by you. numbered by us. tag @nei.nai.noi. <a href="wall.html">all of it</a></p>
   <div class="wall">{"".join(wall_item(x) for x in DATA["wall"])}</div>
-  <div class="wall-over"><h2 class="big">the wall</h2><p class="mono">made by you. numbered by us. tag @nei.nai.noi. <a href="wall.html">all of it</a></p></div>
   <div class="challenge"><span class="mono">this week</span><p class="big">{e(CH["title"])}</p><span class="mono">{e(CH["tag"])}  until {e(CH["until"])}</span></div>
 </section>
 
 <section class="sec drop-sec">
   <div class="drop-num"><span class="mono">drop</span><span class="num-huge">{e(DROP["no"])}</span><span class="mono">{e(DROP["date"])}</span></div>
-  <div><h2 class="big">collectibles</h2><p class="mono">made by others, for the snap. few of each. <a href="collectibles.html">all collectibles</a></p>
+  <div><h2 class="big">collectibles</h2>{cjk("collectibles")}<p class="mono" style="margin:12px 0 24px"><a href="collectibles.html">all collectibles</a></p>
   <div class="collabs">{"".join(collectible(c) for c in DATA["collectibles"][:3])}</div></div>
 </section>
 
 <section class="sec join-sec">
-  <p class="big">get each drop early.</p>{signup()}
+  <p class="big">get each drop early.</p>{cjk("drop")}<div style="margin-top:20px">{signup()}</div>
 </section>
 </main>''', cls='cobalt', field=True)
 
@@ -355,11 +367,11 @@ for c in DATA['collectibles']:
 page('shop.html', 'shop, neinainoi', f'''
 <main>
 <section class="sec" style="padding-top:40px">
-  <h1 class="huge">shop</h1>
+  <h1 class="huge">shop</h1>{cjk("shop")}
   <div class="looks" style="margin-top:40px">{"".join(look_card(l) for l in L)}</div>
 </section>
 <section class="sec" id="kits">
-  <h2 class="big">kits</h2><p class="mono" style="margin:8px 0 28px">drawings are suggestions. build your own.</p>
+  <h2 class="big" style="margin-bottom:28px">kits</h2>
   <div class="kitpick">
     <div class="sizes" role="group" aria-label="kit size">{"".join(f'<button class="size" data-size="{k["size"]}" aria-pressed="{"true" if k["size"] == "m" else "false"}">{k["size"]}</button>' for k in K)}</div>
     <div>{"".join(f"""<div class="detail" id="kit-{k['size']}" data-kit="{k['size']}" {'' if k['size'] == 'm' else 'hidden'}>
@@ -380,7 +392,7 @@ page('collectibles.html', 'collectibles, neinainoi', f'''
 <main>
 <section class="sec drop-sec" style="padding-top:40px">
   <div class="drop-num"><span class="mono">drop</span><span class="num-huge">{e(DROP["no"])}</span><span class="mono">{e(DROP["date"])}</span></div>
-  <div><h1 class="huge long">collectibles</h1><p class="mono" style="margin:12px 0 32px">made by others, for the snap. numbered. few of each.</p>
+  <div><h1 class="huge long">collectibles</h1>{cjk("collectibles")}<div style="height:32px"></div>
   <div class="collabs full">{"".join(collectible(c) for c in DATA["collectibles"])}{YOU}</div></div>
 </section>
 </main>''', cls='acid', current='collectibles')
@@ -408,8 +420,8 @@ page('worlds.html', 'worlds, neinainoi', f'''
 page('wall.html', 'the wall, neinainoi', f'''
 <main>
 <section class="sec" style="padding-top:40px">
-  <h1 class="huge">the wall</h1>
-  <p class="mono" style="margin:12px 0 28px">made by you. numbered by us. tag @nei.nai.noi or post on [xiaohongshu]. we choose what goes up.</p>
+  <h1 class="huge">the wall</h1>{cjk("wall")}
+  <p class="mono" style="margin:12px 0 28px">made by you. numbered by us. tag @nei.nai.noi or post on [xiaohongshu].</p>
   <div class="challenge wide"><span class="mono">this week</span><p class="big">{e(CH["title"])}</p><span class="mono">{e(CH["tag"])}  until {e(CH["until"])}</span></div>
   <div class="chips" role="group" aria-label="filter" style="margin:28px 0"><button class="chip" data-filter="all" aria-pressed="true">all</button>{"".join(f'<button class="chip" data-filter="{w}" aria-pressed="false">{w}</button>' for w, _ in W)}</div>
   <div class="wall big">{"".join(wall_item(x, True) for x in DATA["wall"])}</div>
@@ -420,17 +432,16 @@ page('wall.html', 'the wall, neinainoi', f'''
 page('build.html', 'build, neinainoi', f'''
 <main>
 <section class="sec" style="padding-top:40px">
-  <h1 class="huge">build</h1>{cjk("build")}
-  <p class="mono" style="margin:12px 0 28px">three parts. no rules. every build has a code: send it, post it, wear it.</p>
+  <h1 class="huge">build</h1>{cjk("build")}<div style="height:28px"></div>
   {field(start=HARNESS)}
 </section>
 </main>''', current='build', field=True)
 
 # bag
-page('bag.html', 'bag, neinainoi', '''
+page('bag.html', 'bag, neinainoi', f'''
 <main>
 <section class="sec" style="padding-top:40px">
-  <h1 class="huge">bag</h1>
+  <h1 class="huge">bag</h1>{cjk("bag")}
   <ul class="lines" data-lines style="margin-top:32px"><li><span>empty.</span></li></ul>
   <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><button class="btn" disabled>checkout opens at launch</button><button class="btn ghost" data-clear>empty the bag</button></div>
   <p class="mono" style="margin-top:16px;color:var(--grey)">prices include vat and import duty. shipping is added at checkout. europe and the uk.</p>
@@ -440,7 +451,7 @@ page('bag.html', 'bag, neinainoi', '''
 # index: plain text, every state one click away, no javascript needed
 page('all.html', 'index, neinainoi', f'''
 <main class="plain">
-  <h1 class="big">index</h1>
+  <h1 class="big">index</h1>{cjk("index")}
   <h2>looks</h2><ul>{"".join(f'<li><a href="{look_url(l)}">no. {l["no"]} {e(l["name"])}</a><span>{e(l["price"])}</span></li>' for l in L)}</ul>
   <h2>kits</h2><ul>{"".join(f'<li><a href="shop.html#kit-{k["size"]}">kit {k["size"]}, {SIZE_WORD[k["size"]]}</a><span>{e(k["parts"])}  {e(k["price"])}</span></li>' for k in K)}</ul>
   <h2>collectibles</h2><ul>{"".join(f'<li><a href="{c_url(c)}">{e(c["no"])} {e(c["title"])} by {e(c["by"])}</a><span>{e(c["price"])}</span></li>' for c in DATA["collectibles"])}<li><a href="mailto:hello@neinainoi.com">make one with us</a></li></ul>
@@ -449,5 +460,37 @@ page('all.html', 'index, neinainoi', f'''
   <h2>contact</h2><ul><li><a href="mailto:hello@neinainoi.com">hello@neinainoi.com</a></li><li><a href="https://www.instagram.com/nei.nai.noi/">instagram @nei.nai.noi</a></li><li id="xiaohongshu"><span>xiaohongshu [account to come]</span></li></ul>
   <h2 id="legal">legal</h2><ul><li><span>[legal notice, from the founder]</span></li></ul>
 </main>''')
+
+# the guide: how to fill the site. never part of the launched site. it lists every [note] on every page.
+import re as _re
+GUIDE_HOW = [
+    ('looks', 'data.json, looks: number, name, photo in app/img, alt text, price, kit. each look gets its page by itself.'),
+    ('kits', 'data.json, kits: what each size makes, how many nei, nai and noi, price, and what it becomes (photos or drawings).'),
+    ('collectibles', 'data.json, collectibles: number, title, maker, what it is, edition, how many left, price. drop number and date under drop.'),
+    ('the wall', 'data.json, wall: number, photo, the maker\'s handle, world, and a drawing name if the build can open in the field.'),
+    ('challenge', 'data.json, challenge: the line, the hashtag, until when.'),
+    ('worlds', 'data.json, ways: the six ways of wearing. photos per look and way come from the shoot.'),
+    ('chinese and japanese', 'build.py, CJK: one line per title. to be checked by native speakers before launch.'),
+    ('parts', 'build.py, PARTS and BUTTONS: replaced from the locked PDF in one commit.'),
+    ('rule', 'anything written [like this] on the site is a note for us, never copy. the site goes public only when none are left.'),
+]
+notes = {}
+for f in sorted(HERE.glob('*.html')):
+    if f.name == 'guide.html':
+        continue
+    text = _re.sub(r'<[^>]+>', ' ', f.read_text())
+    found = sorted(set(m.strip() for m in _re.findall(r'\[[^\]\n]{1,80}\]', text)))
+    if found:
+        notes[f.name] = found
+page('guide.html', 'guide, neinainoi', f"""
+<main class="plain">
+  <h1 class="big">guide</h1>
+  <p class="mono">how to fill the site. for us only: not part of the website.</p>
+  <h2>where things go</h2><ul>{"".join(f'<li><span>{e(k)}</span><span>{e(v)}</span></li>' for k, v in GUIDE_HOW)}</ul>
+  <h2>open notes, page by page</h2>
+  {"".join(f'<h3 class="mono">{e(n)}</h3><ul>{"".join(f"<li><span>{e(x)}</span></li>" for x in xs)}</ul>' for n, xs in notes.items())}
+</main>""")
+(HERE / 'GUIDE.md').write_text('# how to fill the site\n\n' + '\n'.join(f'- **{k}**: {v}' for k, v in GUIDE_HOW) + '\n\n## open notes, page by page\n\n' +
+    '\n'.join(f'### {n}\n' + '\n'.join(f'- {x}' for x in xs) + '\n' for n, xs in notes.items()))
 
 print('written:', sorted(p.name for p in HERE.glob('*.html')))

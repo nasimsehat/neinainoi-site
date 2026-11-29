@@ -344,3 +344,11 @@ button{font:inherit;color:inherit;cursor:pointer}
   .field-stage{outline:0}
 }
 @media (max-width:760px){.waygrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* titles never touch what follows: room for descenders, then the chinese and japanese line */
+.huge{padding-bottom:0;margin-bottom:.24em !important}
+.big{margin-bottom:.16em}
+.cjk{margin-top:0 !important}
+.vhead{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.cjk.vt{writing-mode:vertical-rl;margin:0}
+@media (max-width:760px){.vhead{flex-direction:row;align-items:baseline}.cjk.vt{writing-mode:horizontal-tb}}

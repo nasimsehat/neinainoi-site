@@ -34,12 +34,14 @@ The pieces are worn on their own or over other clothes.
 
 - Every dimension resolves to one base unit: `w = 43.671 mm`, the width of a limb. Every part
   is one limb wide everywhere.
-- nei: a bar, 9w tall. nai: an arch, 5w tall outside, legs 13/3 w apart outside (2.17w from
-  centre), inner arch 3.95w high and round. noi: a stem 9w tall that splits into two legs with
-  the same spread as nai; the crotch is a sharp point 5.48w above the floor.
+- nei: a bar, 9w tall. nai: an arch, 5w tall outside. noi: a stem 9w tall that splits into two
+  legs. Heights, curves and button rows as measured from the drawing.
+- DECIDED (founder, 29 Nov): the legs of nai and noi are 4w apart, centre to centre: the distance
+  from button 1 to button 3 on nei, so the legs snap on every second button of nei. The drawing
+  showed 3.33w; the rule wins, and the PDF should confirm it.
 - Buttons: inset w/2 from the floor, then every 2w (rows at 0.5, 2.5, 4.5, 6.5, 8.5 w). The rows
-  are the same on all three parts: nei 5 buttons, nai 5, noi 8. Leg buttons of nai and noi sit at
-  5/3 w from centre.
+  are the same on all three parts: nei 5 buttons, nai 5, noi 8. Leg buttons of nai and noi sit at 2w
+  from centre.
 - Outlines and buttons live in app/build.py (PARTS, BUTTONS), measured from the drawing to
   within about 0.05 w. The locked PDF replaces them in one commit when it arrives; never redraw
   by eye.
@@ -148,6 +150,11 @@ hand where illustration is needed. When unsure, remove rather than add.
 
 - No em dashes and no en dashes anywhere, in copy or in UI.
 - Short sentences. No exclamation marks. No marketing adjectives.
+- Chinese and Japanese (DECIDED rule): every page title and every home section title carries
+  one chinese and one japanese line directly beneath it. Body text, buttons, product names,
+  captions and small subheads stay english only. Native speakers check them before launch.
+- Notes for the team are written [like this] on the preview and collected on app/guide.html
+  and app/GUIDE.md. The site goes public only when none are left. No explanatory lines as copy.
 
 ## 4. The website
 
