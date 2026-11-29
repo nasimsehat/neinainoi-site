@@ -183,29 +183,41 @@
       "world": "loud"
     }
   ],
-  "collabs": [
+  "collectibles": [
     {
       "no": "c 001",
-      "who": "[a brand]",
+      "title": "[title]",
+      "by": "[a brand]",
       "what": "its own colour and cloth, on our parts.",
+      "edition": "edition of [_]",
+      "price": "[€ ]",
       "size": "tall"
     },
     {
       "no": "c 002",
-      "who": "[an architect]",
+      "title": "[title]",
+      "by": "[an architect]",
       "what": "an object made for the snap.",
+      "edition": "edition of [_]",
+      "price": "[€ ]",
       "size": "wide"
     },
     {
       "no": "c 003",
-      "who": "[an artist]",
+      "title": "[title]",
+      "by": "[an artist]",
       "what": "a part drawn by someone else.",
+      "edition": "edition of [_]",
+      "price": "[€ ]",
       "size": "tall"
     },
     {
       "no": "c 004",
-      "who": "[a designer]",
+      "title": "[title]",
+      "by": "[a designer]",
       "what": "a look we would not have built.",
+      "edition": "edition of [_]",
+      "price": "[€ ]",
       "size": "small"
     }
   ]

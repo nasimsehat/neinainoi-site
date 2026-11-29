@@ -61,7 +61,8 @@ and the older rules below disagree, this block wins.
 - One loud colour per drop, never two at once: pink #F2357D, acid #C6F034 or cobalt #2238D6.
   The website home uses cobalt (it sets off the red seal; Ikko Tanaka for Issey Miyake as
   reference). The holding page still uses pink.
-- The three parts read as letters: nei I, nai U (the arch turned over), noi Y. Always drawn at
+- The three parts have letters: nei I, nai U, noi Y, drawn the way they stand (arch up, legs
+  down; founder rotated U and Y back, 29 Nov). Always drawn at
   one shared scale so every line has the same thickness.
 - Type: Unbounded (display, lowercase, tight, statements only), Geist (everything people
   read), Geist Mono (numbers, captions, credits, often set vertically).
@@ -180,8 +181,10 @@ places not immediately obvious. Two things make that safe:
 5. **Worn.** Photos and videos from Instagram and TikTok posts that tag neinainoi,
    selected by the team before they appear. No public upload feature.
 6. **Index.** The plain text view described above.
-7. **Later, not now:** accessories and collectibles by artists and architects that attach
-   to snap points. Design the data model so a snap point can hold a third kind of object.
+7. **Collectibles (DECIDED name, 29 Nov).** Pieces made by brands, artists, architects and
+   designers: colourways of the parts, objects for the snap, drawn parts. Each is a numbered,
+   limited, sellable product, credited "by [name]". Own page; a small portion on home.
+   Design the data model so a snap point can hold a third kind of object.
 
 ### Photography
 

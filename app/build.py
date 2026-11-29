@@ -30,7 +30,7 @@ DRAWINGS = {
     'structure': ('-6 -6 12 12', [('noi', -2, 0, 0, 1), ('noi', 2, 0, 0, 1), ('nei', 0, -2.8, 90, 1), ('nai', 0, 3, 180, 1.2), ('nei', 0, 0, 0, 1)]),
 }
 
-NAV = [('shop', 'shop.html'), ('worlds', 'worlds.html'), ('the wall', 'wall.html'), ('build', 'build.html'), ('bag', 'bag.html')]
+NAV = [('shop', 'shop.html'), ('collectibles', 'collectibles.html'), ('worlds', 'worlds.html'), ('the wall', 'wall.html'), ('build', 'build.html'), ('bag', 'bag.html')]
 
 
 def drawing(name):
@@ -89,11 +89,11 @@ def signup():
     <p class="mono done" role="status" hidden></p>'''
 
 
-# the three parts as letters: nei reads I, nai (turned over) reads U, noi reads Y
+# the three parts with their letters: nei I, nai U, noi Y. drawn the way they stand (founder's call)
 GLYPH = {
     'nei': ('I', '-1 -0.6 2 7.2', 0),
-    'nai': ('U', '-2.05 2.45 4.1 3.65', 180),
-    'noi': ('Y', '-2.05 -0.6 4.1 7.2', 180),
+    'nai': ('U', '-2.05 2.45 4.1 3.65', 0),
+    'noi': ('Y', '-2.05 -0.6 4.1 7.2', 0),
 }
 
 
@@ -121,12 +121,19 @@ def kit_compare(k):
             f'<a class="btn ghost" href="shop.html#kit-{s}">see kit {s}</a></article>')
 
 
-def collab_row():
-    items = ''.join(
-        f'<figure class="cb {c["size"]}"><div class="frame"><img src="img/seal-ink.svg" alt=""></div>'
-        f'<figcaption><span>{e(c["no"])}</span><span>{e(c["who"])}</span><span>{e(c["what"])}</span></figcaption></figure>'
-        for c in DATA['collabs'])
-    return items + '<a class="cb you" href="mailto:hello@neinainoi.com"><span class="big">+ you</span><span class="mono">build with us. hello@neinainoi.com</span></a>'
+def collectible(c, full=False):
+    """One collectible: who made what. On the home page the credit, on its own page the whole card."""
+    anchor = c['no'].replace(' ', '')
+    cap = f'<span>{e(c["no"])}</span><span>{e(c["by"])}</span><span>{e(c["what"])}</span>'
+    if full:
+        cap += (f'<span class="row"><span>{e(c["title"])}</span><span>{e(c["price"])}</span></span><span>{e(c["edition"])}</span>'
+                f'<button class="btn ghost" data-add="{e(c["no"])} {e(c["title"])}">add to bag</button>')
+        return f'<figure class="cb {c["size"]}" id="{anchor}"><div class="frame"><img src="img/seal-ink.svg" alt=""></div><figcaption>{cap}</figcaption></figure>'
+    return (f'<a class="cb {c["size"]}" href="collectibles.html#{anchor}"><div class="frame"><img src="img/seal-ink.svg" alt=""></div>'
+            f'<figcaption>{cap}</figcaption></a>')
+
+
+YOU = '<a class="cb you" href="mailto:hello@neinainoi.com"><span class="big">+ you</span><span class="mono">make one with us. hello@neinainoi.com</span></a>'
 
 
 L, K, W = DATA['looks'], DATA['kits'], DATA['worlds']
@@ -188,9 +195,9 @@ page('index.html', 'neinainoi', f'''
   <div class="wall">{WALL}</div>
 </section>
 
-<section class="sec" style="padding-right:0">
-  <div class="sec-head" style="padding-right:var(--pad)"><h2 class="big">collabs</h2><span class="mono">built with others.</span></div>
-  <div class="collabs">{collab_row()}</div>
+<section class="sec">
+  <div class="sec-head"><h2 class="big">collectibles</h2><span class="mono">made by others, for the snap. <a href="collectibles.html">all collectibles</a></span></div>
+  <div class="collabs">{"".join(collectible(c) for c in DATA["collectibles"][:3])}</div>
 </section>
 
 <section class="sec">
@@ -220,6 +227,15 @@ page('shop.html', 'shop, neinainoi', f'''
   </div>
 </section>
 </main>''', cls='acid', current='shop')
+
+# collectibles: each one a product, credited to whoever made it
+page('collectibles.html', 'collectibles, neinainoi', f'''
+<main>
+<section class="sec" style="padding-top:40px">
+  <div class="sec-head"><h1 class="huge long">collectibles</h1><span class="mono">made by others, for the snap. numbered. few of each.</span></div>
+  <div class="collabs full">{"".join(collectible(c, True) for c in DATA["collectibles"])}{YOU}</div>
+</section>
+</main>''', cls='acid', current='collectibles')
 
 # worlds
 page('worlds.html', 'worlds, neinainoi', f'''
@@ -280,9 +296,9 @@ page('all.html', 'index, neinainoi', f'''
   <h1 class="big">index</h1>
   <h2>looks</h2><ul>{"".join(f'<li><a href="shop.html#look-{l["no"]}">no. {l["no"]} {e(l["name"])}</a><span>{e(l["price"])}</span></li>' for l in L)}</ul>
   <h2>kits</h2><ul>{"".join(f'<li><a href="shop.html#kit-{k["size"]}">kit {k["size"]}</a><span>{e(k["parts"])}  {e(k["price"])}</span></li>' for k in K)}</ul>
-  <h2>pages</h2><ul><li><a href="index.html">home</a></li><li><a href="shop.html">shop</a></li><li><a href="worlds.html">worlds</a></li><li><a href="wall.html">the wall</a></li><li><a href="build.html">build</a></li><li><a href="bag.html">bag</a></li></ul>
+  <h2>pages</h2><ul><li><a href="index.html">home</a></li><li><a href="shop.html">shop</a></li><li><a href="collectibles.html">collectibles</a></li><li><a href="worlds.html">worlds</a></li><li><a href="wall.html">the wall</a></li><li><a href="build.html">build</a></li><li><a href="bag.html">bag</a></li></ul>
   <h2 id="shipping">shipping</h2><ul><li><span>europe and the uk. prices include vat and import duty. shipping is added at checkout.</span></li><li><span>[times and costs]</span></li></ul>
-  <h2>collabs</h2><ul>{"".join(f'<li><span>{e(c["no"])} {e(c["who"])}</span><span>{e(c["what"])}</span></li>' for c in DATA["collabs"])}<li><a href="mailto:hello@neinainoi.com">build with us</a></li></ul>
+  <h2>collectibles</h2><ul>{"".join(f'<li><a href="collectibles.html#{c["no"].replace(" ", "")}">{e(c["no"])} {e(c["title"])} by {e(c["by"])}</a><span>{e(c["price"])}</span></li>' for c in DATA["collectibles"])}<li><a href="mailto:hello@neinainoi.com">make one with us</a></li></ul>
   <h2>contact</h2><ul><li><a href="mailto:hello@neinainoi.com">hello@neinainoi.com</a></li><li><a href="https://www.instagram.com/nei.nai.noi/">instagram @nei.nai.noi</a></li></ul>
   <h2 id="legal">legal</h2><ul><li><span>[legal notice, from the founder]</span></li></ul>
 </main>''', current='')
