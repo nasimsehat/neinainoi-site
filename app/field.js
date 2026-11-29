@@ -46,20 +46,23 @@
     svg.setAttribute('aria-label', 'the field. drag parts to join them. arrow keys move, r turns, delete removes.');
     const photo = document.createElementNS(NS, 'image');
     photo.setAttribute('x', -W / 2); photo.setAttribute('y', TOP); photo.setAttribute('width', W); photo.setAttribute('height', H);
-    photo.setAttribute('preserveAspectRatio', 'xMidYMid slice'); photo.setAttribute('class', 'field-photo');
+    photo.setAttribute('preserveAspectRatio', 'xMidYMid meet'); photo.setAttribute('class', 'field-photo');
     const grid = document.createElementNS(NS, 'g'); grid.setAttribute('class', 'field-grid');
     for (let y = -0.5; y > TOP; y -= 2) for (let x = Math.ceil(-W / 2); x <= W / 2; x++) {
       const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 0.06); grid.append(c);
     }
     const layer = document.createElementNS(NS, 'g'), dots = document.createElementNS(NS, 'g');
     dots.setAttribute('class', 'field-buttons');
-    svg.append(photo, grid, layer, dots);
+    // the piece (parts and their buttons) scales as one, about the middle of the floor
+    const piece = document.createElementNS(NS, 'g'); piece.append(layer, dots);
+    svg.append(photo, grid, piece);
     root.querySelector('.field-stage').prepend(svg);
 
     const home = root.hasAttribute('data-nohash');
     let build = (!home && fromCode(location.hash.slice(1))) || fromCode(root.dataset.start) || [];
     let sel = -1;
     const out = (k) => root.querySelector(`[data-out="${k}"]`);
+    const KITS = (root.dataset.kits || '').split(',').filter(Boolean).map((s) => { const [k, n] = s.split(':'); return [k, +n]; });
 
     const draw = () => {
       layer.replaceChildren(); dots.replaceChildren();
@@ -82,20 +85,31 @@
         c.setAttribute('r', hit ? 0.2 : 0.12); if (hit) { c.setAttribute('class', 'met'); met++; } dots.append(c);
       }));
       ['nei', 'nai', 'noi'].forEach((p) => { const o = out(p); if (o) o.textContent = build.filter((q) => q.p === p).length; });
-      if (out('joins')) out('joins').textContent = Math.round(met / 2);
+      // the smallest kit that holds this build: a kit has the same number of each part
+      const most = Math.max(0, ...['nei', 'nai', 'noi'].map((p) => build.filter((q) => q.p === p).length));
+      const fit = KITS.find(([, n]) => n >= most);
+      if (out('kit')) out('kit').textContent = fit ? fit[0] : `more than ${KITS[KITS.length - 1][0]}`;
       const code = toCode(build);
       if (!home) history.replaceState(null, '', build.length ? '#' + code : location.pathname);
       root.dataset.code = code;
     };
 
-    const toWorld = (ev) => { const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
-    let drag = null;
+    const toWorld = (ev, el = layer) => { const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(el.getScreenCTM().inverse()); };
+    let drag = null, pan = null;
+    // your photo: its size and place under the piece; the piece: its size
+    const ph = { s: 1, x: 0, y: 0 }; let pieceSize = 1;
+    const placePhoto = () => {
+      photo.setAttribute('width', W * ph.s); photo.setAttribute('height', H * ph.s);
+      photo.setAttribute('x', ph.x - (W * ph.s) / 2); photo.setAttribute('y', TOP + H / 2 + ph.y - (H * ph.s) / 2);
+      piece.setAttribute('transform', `scale(${pieceSize})`);
+    };
     layer.addEventListener('pointerdown', (ev) => {
       const g = ev.target.closest('.fp'); if (!g) return;
       const was = sel === +g.dataset.i; sel = +g.dataset.i; const q = build[sel]; const w = toWorld(ev);
       drag = { dx: q.x - w.x, dy: q.y - w.y, moved: false, was }; svg.setPointerCapture(ev.pointerId); draw();
     });
     svg.addEventListener('pointermove', (ev) => {
+      if (pan) { const w = toWorld(ev, svg); ph.x = pan.x + w.x - pan.wx; ph.y = pan.y + w.y - pan.wy; placePhoto(); return; }
       if (!drag || sel < 0) return; const w = toWorld(ev); const q = build[sel];
       const nx = w.x + drag.dx, ny = w.y + drag.dy;
       if (Math.hypot(nx - q.x, ny - q.y) > 0.15) { q.x = Math.max(-W / 2, Math.min(W / 2, nx)); q.y = Math.max(TOP + 1, Math.min(H + TOP, ny)); drag.moved = true; draw(); }
@@ -107,9 +121,14 @@
         else if (drag.was) { q.r = (q.r + 90) % 360; Object.assign(q, settle(build, sel, q.x, q.y)); }
         draw();
       }
-      drag = null;
+      drag = null; pan = null;
     });
-    svg.addEventListener('pointerdown', (ev) => { if (!ev.target.closest('.fp')) { sel = -1; draw(); } });
+    svg.addEventListener('pointerdown', (ev) => {
+      if (ev.target.closest('.fp')) return;
+      sel = -1; draw();
+      // with a photo, dragging the empty board moves the photo under the piece
+      if (root.classList.contains('has-photo')) { const w = toWorld(ev, svg); pan = { x: ph.x, y: ph.y, wx: w.x, wy: w.y }; svg.setPointerCapture(ev.pointerId); }
+    });
     root.addEventListener('keydown', (ev) => {
       const g = ev.target.closest('.fp'); if (!g) return; sel = +g.dataset.i; const q = build[sel]; const k = ev.key;
       if (k === 'ArrowLeft') q.x -= 0.5; else if (k === 'ArrowRight') q.x += 0.5;
@@ -151,19 +170,23 @@
     // your photo behind the build. it stays in this browser: nothing is uploaded
     const input = root.querySelector('[data-photo-in]'), off = root.querySelector('[data-photo-off]');
     let photoData = '';
+    const adjust = root.querySelector('[data-adjust]'), pieceIn = root.querySelector('[data-piece-size]'), photoIn = root.querySelector('[data-photo-size]');
+    pieceIn?.addEventListener('input', () => { pieceSize = +pieceIn.value; placePhoto(); });
+    photoIn?.addEventListener('input', () => { ph.s = +photoIn.value; placePhoto(); });
     input?.addEventListener('change', () => {
       const f = input.files[0]; if (!f) return; const rd = new FileReader();
-      rd.onload = () => { photoData = rd.result; photo.setAttribute('href', photoData); root.classList.add('has-photo'); if (off) off.hidden = false; };
+      rd.onload = () => { photoData = rd.result; photo.setAttribute('href', photoData); root.classList.add('has-photo'); if (off) off.hidden = false; if (adjust) adjust.hidden = false; };
       rd.readAsDataURL(f);
     });
-    off?.addEventListener('click', () => { photoData = ''; photo.removeAttribute('href'); root.classList.remove('has-photo'); off.hidden = true; input.value = ''; });
+    off?.addEventListener('click', () => { photoData = ''; photo.removeAttribute('href'); root.classList.remove('has-photo'); off.hidden = true; input.value = '';
+      Object.assign(ph, { s: 1, x: 0, y: 0 }); pieceSize = 1; if (pieceIn) pieceIn.value = 1; if (photoIn) photoIn.value = 1; placePhoto(); if (adjust) adjust.hidden = true; });
 
     // save the build, with the photo if there is one, as a picture
     root.querySelector('[data-save]')?.addEventListener('click', (ev) => {
       const btn = ev.currentTarget; const copy = svg.cloneNode(true);
       copy.setAttribute('width', 1680); copy.setAttribute('height', 1080);
       const style = document.createElementNS(NS, 'style');
-      style.textContent = `.part{fill:none;stroke:#0A0A0B;stroke-width:1;stroke-linecap:butt}.field-grid circle{fill:#0A0A0B;opacity:${photoData ? 0 : 0.3}}.field-buttons circle{fill:#EEF0F2}.field-buttons .met{fill:#2238D6}`;
+      style.textContent = `.hit{fill:none;stroke:none}.part{fill:none;stroke:#0A0A0B;stroke-width:1;stroke-linecap:butt}.field-grid circle{fill:#0A0A0B;opacity:${photoData ? 0 : 0.3}}.field-buttons circle{fill:#EEF0F2}.field-buttons .met{fill:#2238D6}`;
       copy.prepend(style);
       const bg = document.createElementNS(NS, 'rect'); bg.setAttribute('x', -W / 2); bg.setAttribute('y', TOP); bg.setAttribute('width', W); bg.setAttribute('height', H); bg.setAttribute('fill', '#EEF0F2');
       copy.insertBefore(bg, copy.querySelector('image'));

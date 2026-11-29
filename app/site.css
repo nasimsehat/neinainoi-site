@@ -421,3 +421,13 @@ body > main{flex:1 0 auto}
 }
 @media (hover:none){.ico:focus-visible .tip{opacity:0}.ico:not(.done) .tip{opacity:0}}
 .pt,.ico,.totop{-webkit-tap-highlight-color:transparent}
+
+/* the letters sit on one centre line in the parts list */
+.pt>svg{justify-self:center}
+/* with your photo: sizes for the piece and the photo; drag the board to move the photo */
+.adjust{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.adjust[hidden]{display:none}
+.adjust label{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:10px;font:400 13px/1 var(--mono)}
+.adjust input[type=range]{width:100%;height:24px;margin:0;accent-color:var(--loud)}
+.field.has-photo .field-svg{cursor:move}
+.field.has-photo .fp{cursor:grab}

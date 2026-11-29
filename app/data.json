@@ -1,5 +1,5 @@
 {
-  "note": "Content for the private preview. [€ ] and [_] are placeholders until the founder sets prices and part counts.",
+  "note": "Content for the private preview. [€ ] is a placeholder until the founder sets prices. Kit counts 10/20/30 are placeholders (founder, 29 Nov).",
   "looks": [
     {
       "no": "001",
@@ -38,7 +38,7 @@
     {
       "size": "s",
       "says": "small. collars, cuffs, belts, headpieces.",
-      "parts": "[_] nei [_] nai [_] noi",
+      "parts": "10 nei 10 nai 10 noi",
       "price": "[€ ]",
       "becomes": [
         [
@@ -63,12 +63,13 @@
           "draw",
           "headpiece"
         ]
-      ]
+      ],
+      "count": 10
     },
     {
       "size": "m",
       "says": "medium. harnesses, tops, skirts, masks.",
-      "parts": "[_] nei [_] nai [_] noi",
+      "parts": "20 nei 20 nai 20 noi",
       "price": "[€ ]",
       "becomes": [
         [
@@ -94,12 +95,13 @@
           "img/004-terrace.jpg",
           "skirt"
         ]
-      ]
+      ],
+      "count": 20
     },
     {
       "size": "l",
       "says": "large. dresses, coats, structures.",
-      "parts": "[_] nei [_] nai [_] noi",
+      "parts": "30 nei 30 nai 30 noi",
       "price": "[€ ]",
       "becomes": [
         [
@@ -120,7 +122,8 @@
           "draw",
           "structure"
         ]
-      ]
+      ],
+      "count": 30
     }
   ],
   "wall": [

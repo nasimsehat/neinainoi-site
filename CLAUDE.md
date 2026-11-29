@@ -58,8 +58,8 @@ and the older rules below disagree, this block wins.
 - The seal: the red stamped mark (stamp red #C81E14, cinnabar #CE2A1D on the seal board).
   Red appears only inside the seal. Pressed, not printed. Black and clean versions exist.
 - One loud colour per drop, never two at once: pink #F2357D, acid #C6F034 or cobalt #2238D6.
-  The website home uses cobalt (it sets off the red seal; Ikko Tanaka for Issey Miyake as
-  reference). The holding page still uses pink.
+  The website home and the holding page use cobalt (it sets off the red seal; Ikko Tanaka for
+  Issey Miyake as reference).
 - The three parts have letters: nei I, nai U, noi Y, drawn the way they stand (arch up, legs
   down; founder rotated U and Y back, 29 Nov). Always drawn at
   one shared scale so every line has the same thickness.
@@ -180,7 +180,8 @@ places not immediately obvious. Two things make that safe:
 3. **Builder.** The visitor makes their own look on the grid, sees the live part count
    and price, and buys exactly that. This is the Field with a cart attached.
 4. **Parts.** More parts, sold only in kits. DECIDED for now: a kit is a set of all three
-   parts in equal numbers, in sizes 4, 8, 12, 20 and 40 (a kit of 8 is 8 nei + 8 nai + 8 noi).
+   parts in equal numbers, in sizes s, m and l, named by the letter only (never "small"). Placeholder
+   counts (founder, 29 Nov): s 10, m 20, l 30 of each part. Counts live in app/data.json (kits[].count).
    No single parts. Kits by part type may come later, so keep the kit definition in data.
 5. **The wall** (was Worn; worlds merged into it, 29 Nov). Photos and videos from posts that tag
    neinainoi, selected by the team. Filtered by how a look is worn: over your clothes, on skin,

@@ -117,8 +117,8 @@ def page(file, title, body, cls='', current='', field=False):
 </header>
 {body}
 <footer class="foot">
-  <a href="all.html">index</a><a href="all.html#shipping">shipping</a><a href="mailto:hello@neinainoi.com">contact</a>
-  <a href="https://www.instagram.com/nei.nai.noi/">instagram @nei.nai.noi</a><a href="all.html#xiaohongshu">[xiaohongshu]</a><a href="all.html#legal">[legal]</a>
+  <a href="all.html">index</a><a href="all.html#shipping">shipping</a><a href="all.html#contact">contact</a>
+  <a href="https://www.instagram.com/nei.nai.noi/">instagram</a><a href="all.html#tiktok">[tiktok]</a><a href="all.html#xiaohongshu">[xiaohongshu]</a><a href="all.html#legal">[legal]</a>
   <a class="preview" href="guide.html">private preview. guide</a>
 </footer>
 <a class="totop" href="#top" aria-label="back to the top" hidden><img src="img/seal-ink.svg" alt=""></a>
@@ -182,14 +182,17 @@ def field(start='', home=False):
     tools = (icon('turn', 'turn', 'data-turn') + icon('remove', 'remove', 'data-remove') + icon('clear', 'clear', 'data-clear') +
              icon('photo', 'your photo', f'for="{pid}"', 'label') + icon('nophoto', 'no photo', 'data-photo-off hidden') +
              icon('save', 'save image', 'data-save') + icon('print', 'print', 'data-print') + icon('link', 'copy link', 'data-copy'))
-    return (f'<div class="field" data-field{" data-nohash" if home else ""} data-start="{start}">'
+    kits = ','.join(f'{k["size"]}:{k["count"]}' for k in DATA['kits'])
+    adjust = ('<div class="adjust" data-adjust hidden>'
+              '<label><span>piece</span><input type="range" data-piece-size min="0.3" max="1.6" step="0.01" value="1" aria-label="size of the piece"></label>'
+              '<label><span>photo</span><input type="range" data-photo-size min="0.5" max="3" step="0.01" value="1" aria-label="size of your photo"></label></div>')
+    return (f'<div class="field" data-field{" data-nohash" if home else ""} data-start="{start}" data-kits="{kits}">'
             f'<div class="field-stage"><input type="file" accept="image/*" data-photo-in class="hide" id="{pid}"></div>'
             f'<div class="field-side"><div class="field-parts">{parts}</div>'
-            f'<p class="mono kitneed">kit you need: [_]</p>'
-            f'<div class="tools" role="toolbar" aria-label="tools">{tools}</div></div></div>')
+            f'<p class="mono kitneed">kit you need: <b data-out="kit">s</b></p>'
+            f'<div class="tools" role="toolbar" aria-label="tools">{tools}</div>{adjust}</div></div>')
 
 
-SIZE_WORD = {'s': 'small', 'm': 'medium', 'l': 'large'}
 LOOK_BUILD = {'harness': 'harness', 'column': 'column', 'pair': 'skirt', 'terrace': 'structure'}
 
 
@@ -216,10 +219,10 @@ def kit_book(k):
 
 
 def kit_compare(k):
-    rows = ''.join(f'<li>{glyph(p, "glyph sm")}<span>{p}</span><span class="n">[_]</span></li>' for p in GLYPH)
+    rows = ''.join(f'<li>{glyph(p, "glyph sm")}<span>{p}</span><span class="n">{k["count"]}</span></li>' for p in GLYPH)
     s = k['size']
     return (f'<article class="kc {s}">'
-            f'<a class="kc-head" href="shop.html#kit-{s}"><span class="letter">{SIZE_WORD[s]}</span><span class="mono">{e(k["says"].split(". ", 1)[1])}</span></a>'
+            f'<a class="kc-head" href="shop.html#kit-{s}"><span class="letter">{s}</span><span class="mono">{e(k["says"].split(". ", 1)[1])}</span></a>'
             f'<ul class="kc-parts" aria-label="in kit {s}">{rows}</ul>'
             f'<div class="kc-foot"><span class="mono">kit {s}</span><span class="mono">{e(k["price"])}</span></div>'
             f'{kit_book(k)}'
@@ -396,9 +399,9 @@ page('shop.html', 'shop, neinainoi', f'''
     <div>{"".join(f"""<div class="detail" id="kit-{k['size']}" data-kit="{k['size']}" {'' if k['size'] == 'm' else 'hidden'}>
       <div class="drawing" style="outline:var(--line);outline-offset:-1.5px;display:grid;place-items:center;aspect-ratio:1">{drawing(k['becomes'][1][1])}</div>
       <div style="display:flex;flex-direction:column;gap:14px">
-        <p class="big">{SIZE_WORD[k['size']]}</p>
+        <p class="big">kit {k['size']}</p>
         <p class="mono">{e(k['says'].split('. ', 1)[1])}</p>
-        <ul class="kc-parts">{''.join(f'<li>{glyph(p, "glyph sm")}<span>{p}</span><span class="n">[_]</span></li>' for p in GLYPH)}</ul>
+        <ul class="kc-parts">{''.join(f'<li>{glyph(p, "glyph sm")}<span>{p}</span><span class="n">{k['count']}</span></li>' for p in GLYPH)}</ul>
         <p class="mono">kit {k['size']}  {e(k['price'])}</p>
         <button class="btn" data-add="kit {k['size']}">add kit {k['size']} to bag</button>
       </div></div>""" for k in K)}</div>
@@ -454,11 +457,11 @@ page('all.html', 'index, neinainoi', f'''
 <main class="plain">
   <h1 class="big">index</h1>{cjk("index")}
   <h2>looks</h2><ul>{"".join(f'<li><a href="{look_url(l)}">no. {l["no"]} {e(l["name"])}</a><span>{e(l["price"])}</span></li>' for l in L)}</ul>
-  <h2>kits</h2><ul>{"".join(f'<li><a href="shop.html#kit-{k["size"]}">kit {k["size"]}, {SIZE_WORD[k["size"]]}</a><span>{e(k["parts"])}  {e(k["price"])}</span></li>' for k in K)}</ul>
+  <h2>kits</h2><ul>{"".join(f'<li><a href="shop.html#kit-{k["size"]}">kit {k["size"]}</a><span>{e(k["parts"])}  {e(k["price"])}</span></li>' for k in K)}</ul>
   <h2>collectibles</h2><ul>{"".join(f'<li><a href="{c_url(c)}">{e(c["no"])} {e(c["title"])} by {e(c["by"])}</a><span>{e(c["price"])}</span></li>' for c in DATA["collectibles"])}<li><a href="mailto:hello@neinainoi.com">make one with us</a></li></ul>
   <h2>pages</h2><ul><li><a href="index.html">home</a></li><li><a href="shop.html">shop</a></li><li><a href="collectibles.html">collectibles</a></li><li><a href="wall.html">the wall</a></li><li><a href="build.html">build</a></li><li><a href="bag.html">bag</a></li></ul>
   <h2 id="shipping">shipping</h2><ul><li><span>europe and the uk. prices include vat and import duty. shipping is added at checkout.</span></li><li><span>[times and costs]</span></li></ul>
-  <h2>contact</h2><ul><li><a href="mailto:hello@neinainoi.com">hello@neinainoi.com</a></li><li><a href="https://www.instagram.com/nei.nai.noi/">instagram @nei.nai.noi</a></li><li id="xiaohongshu"><span>xiaohongshu [account to come]</span></li></ul>
+  <h2 id="contact">contact</h2><ul><li><a href="mailto:hello@neinainoi.com">hello@neinainoi.com</a></li><li><a href="https://www.instagram.com/nei.nai.noi/">instagram @nei.nai.noi</a></li><li id="tiktok"><span>tiktok [account to come]</span></li><li id="xiaohongshu"><span>xiaohongshu [account to come]</span></li></ul>
   <h2 id="legal">legal</h2><ul><li><span>[legal notice, from the founder]</span></li></ul>
 </main>''')
 

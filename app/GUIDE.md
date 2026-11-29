@@ -13,7 +13,6 @@
 ## open notes, page by page
 
 ### all.html
-- [_]
 - [a brand]
 - [a designer]
 - [account to come]
@@ -21,6 +20,7 @@
 - [an artist]
 - [legal notice, from the founder]
 - [legal]
+- [tiktok]
 - [times and costs]
 - [title]
 - [xiaohongshu]
@@ -28,6 +28,7 @@
 
 ### bag.html
 - [legal]
+- [tiktok]
 - [xiaohongshu]
 
 ### build.html
@@ -44,8 +45,8 @@
 - [2, -0.5]
 - [[-2, -0.5]
 - [[0, -0.5]
-- [_]
 - [legal]
+- [tiktok]
 - [xiaohongshu]
 
 ### c001.html
@@ -58,6 +59,7 @@
 - [the maker at work]
 - [the maker, in their words]
 - [the piece]
+- [tiktok]
 - [title]
 - [which parts it joins]
 - [xiaohongshu]
@@ -73,6 +75,7 @@
 - [the maker at work]
 - [the maker, in their words]
 - [the piece]
+- [tiktok]
 - [title]
 - [which parts it joins]
 - [xiaohongshu]
@@ -88,6 +91,7 @@
 - [the maker at work]
 - [the maker, in their words]
 - [the piece]
+- [tiktok]
 - [title]
 - [which parts it joins]
 - [xiaohongshu]
@@ -103,6 +107,7 @@
 - [the maker at work]
 - [the maker, in their words]
 - [the piece]
+- [tiktok]
 - [title]
 - [which parts it joins]
 - [xiaohongshu]
@@ -116,6 +121,7 @@
 - [an artist]
 - [drop date]
 - [legal]
+- [tiktok]
 - [xiaohongshu]
 - [€ ]
 
@@ -142,6 +148,7 @@
 - [knitting footage: a part leaving the machine, flat, then snapped on a body]
 - [legal]
 - [process name]
+- [tiktok]
 - [to confirm before launch]
 - [xiaohongshu]
 - [€ ]
@@ -156,6 +163,7 @@
 - [photo 3]
 - [returns]
 - [three ways, photographed]
+- [tiktok]
 - [to confirm]
 - [xiaohongshu]
 - [€ ]
@@ -170,6 +178,7 @@
 - [photo 3]
 - [returns]
 - [three ways, photographed]
+- [tiktok]
 - [to confirm]
 - [xiaohongshu]
 - [€ ]
@@ -184,6 +193,7 @@
 - [photo 3]
 - [returns]
 - [three ways, photographed]
+- [tiktok]
 - [to confirm]
 - [xiaohongshu]
 - [€ ]
@@ -198,13 +208,14 @@
 - [photo 3]
 - [returns]
 - [three ways, photographed]
+- [tiktok]
 - [to confirm]
 - [xiaohongshu]
 - [€ ]
 
 ### shop.html
-- [_]
 - [legal]
+- [tiktok]
 - [xiaohongshu]
 - [€ ]
 
@@ -212,4 +223,5 @@
 - [date]
 - [legal]
 - [name]
+- [tiktok]
 - [xiaohongshu]
