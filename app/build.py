@@ -19,15 +19,16 @@ PARTS = {
     'noi': 'M-1.5 6 C-1.5 3.9 0 2.8 0 1.2 V0 M1.5 6 C1.5 3.9 0 2.8 0 1.2',
 }
 
-# Suggested builds, drawn from the stand-ins: (part, x, y, rotation, scale), and a viewBox.
+# Suggested builds, drawn from the stand-ins: (part, x, y, rotation), in units of w, and a viewBox.
+# Every part is drawn at true size, so every line in every drawing has the same thickness.
 DRAWINGS = {
-    'collar': ('-6 -3 12 6', [('nai', -4, 0, 0, 1), ('nai', -2, 0, 180, 1), ('nai', 0, 0, 0, 1), ('nai', 2, 0, 180, 1), ('nai', 4, 0, 0, 1)]),
-    'cuff': ('-3 -5 6 8', [('nei', -1.2, 0, 0, .6), ('nei', 0, 0, 0, .6), ('nei', 1.2, 0, 0, .6), ('nai', 0, -2.6, 0, .6)]),
-    'headpiece': ('-4.5 -4 9 7', [('noi', 0, 0, 180, .8), ('nai', -2.2, -1.5, -30, .6), ('nai', 2.2, -1.5, 30, .6)]),
-    'harness': ('-5 -5 10 10', [('nai', 0, -2, 0, .8), ('nei', 0, -0.4, 90, .9), ('noi', 0, 2.2, 0, .8), ('nei', -2.6, 1.2, 20, .6), ('nei', 2.6, 1.2, -20, .6)]),
-    'skirt': ('-5 -4 10 8', [('nei', -3, 0, 8, .7), ('nei', -1, 0, 3, .7), ('nei', 1, 0, -3, .7), ('nei', 3, 0, -8, .7), ('nai', 0, -2.8, 0, 1.4)]),
-    'column': ('-3 -8 6 16', [('nai', 0, -5, 0, .9), ('nai', 0, -2.6, 0, .9), ('nai', 0, -0.2, 0, .9), ('nai', 0, 2.2, 0, .9), ('nai', 0, 4.6, 0, .9)]),
-    'structure': ('-6 -6 12 12', [('noi', -2, 0, 0, 1), ('noi', 2, 0, 0, 1), ('nei', 0, -2.8, 90, 1), ('nai', 0, 3, 180, 1.2), ('nei', 0, 0, 0, 1)]),
+    'collar': ('-8 -4 16 8', [('nai', -4.5, 0, 0), ('nai', -1.5, 0, 180), ('nai', 1.5, 0, 0), ('nai', 4.5, 0, 180)]),
+    'cuff': ('-4 -8 8 12', [('nei', -1.5, 0, 0), ('nei', 0, 0, 0), ('nei', 1.5, 0, 0), ('nai', 0, -6, 0)]),
+    'headpiece': ('-7 -7 14 12', [('noi', 0, 0, 180), ('nai', -3.2, -2.5, -35), ('nai', 3.2, -2.5, 35)]),
+    'harness': ('-6 -8 12 16', [('nai', 0, -6, 0), ('nei', 0, -3, 90), ('noi', 0, 0, 0)]),
+    'skirt': ('-6 -6 12 10', [('nai', 0, -6, 0), ('nei', -1.5, 0, 6), ('nei', 1.5, 0, -6), ('nei', -4, 0.4, 14), ('nei', 4, 0.4, -14)]),
+    'column': ('-3 -9 6 18', [('nai', 0, -6, 0), ('nai', 0, -3, 0), ('nai', 0, 0, 0), ('nai', 0, 3, 0), ('nai', 0, 6, 0)]),
+    'structure': ('-7 -7 14 14', [('noi', -3, 0, 0), ('noi', 3, 0, 0), ('nei', 0, -3, 90), ('nai', -1.5, -6, 0), ('nai', 1.5, -6, 0)]),
 }
 
 NAV = [('shop', 'shop.html'), ('collectibles', 'collectibles.html'), ('worlds', 'worlds.html'), ('the wall', 'wall.html'), ('build', 'build.html'), ('bag', 'bag.html')]
@@ -36,8 +37,8 @@ NAV = [('shop', 'shop.html'), ('collectibles', 'collectibles.html'), ('worlds', 
 def drawing(name):
     box, items = DRAWINGS[name]
     paths = ''.join(
-        f'<path class="part" transform="translate({x} {y}) rotate({r}) scale({s}) translate(0 -3)" d="{PARTS[p]}"/>'
-        for p, x, y, r, s in items)
+        f'<path class="part" transform="translate({x} {y}) rotate({r}) translate(0 -3)" d="{PARTS[p]}"/>'
+        for p, x, y, r in items)
     return f'<svg viewBox="{box}" data-fit role="img" aria-label="a possible {e(name)}">{paths}</svg>'
 
 
@@ -91,9 +92,10 @@ def signup():
 
 # the three parts with their letters: nei I, nai U, noi Y. drawn the way they stand (founder's call)
 GLYPH = {
-    'nei': ('I', '-1 -0.6 2 7.2', 0),
-    'nai': ('U', '-2.05 2.45 4.1 3.65', 0),
-    'noi': ('Y', '-2.05 -0.6 4.1 7.2', 0),
+    # every box ends at y=6, where each part ends, so the three stand on one line
+    'nei': ('I', '-1 -0.1 2 6.1', 0),
+    'nai': ('U', '-2.05 2.4 4.1 3.6', 0),
+    'noi': ('Y', '-2.05 -0.1 4.1 6.1', 0),
 }
 
 
@@ -109,15 +111,25 @@ def glyph(part, cls='glyph'):
 SIZE_WORD = {'s': 'small', 'm': 'medium', 'l': 'large'}
 
 
+def kit_book(k):
+    items = []
+    for item in k['becomes']:
+        if item[0] == 'shot':
+            items.append(f'<a class="bk" href="shop.html#kit-{k["size"]}"><div class="frame"><img src="{item[1]}" alt="a look from kit {k["size"]}" loading="lazy"></div><span class="mono">{e(item[2])}</span></a>')
+        else:
+            items.append(f'<div class="bk"><div class="frame draw">{drawing(item[1])}</div><span class="mono">{e(item[1])}</span></div>')
+    items.append('<a class="bk you" href="build.html"><div class="frame"><span>+ yours</span></div><span class="mono">build it</span></a>')
+    return f'<div class="kc-book" aria-label="what kit {k["size"]} becomes">{"".join(items)}</div>'
+
+
 def kit_compare(k):
-    rows = ''.join(f'<li>{glyph(p, "glyph sm")}<span>{p}</span><span class="n">[_]</span></li>'
-                   for p, (letter, _, _) in GLYPH.items())
+    rows = ''.join(f'<li>{glyph(p, "glyph sm")}<span>{p}</span><span class="n">[_]</span></li>' for p in GLYPH)
     s = k['size']
     return (f'<article class="kc {s}">'
             f'<a class="kc-head" href="shop.html#kit-{s}"><span class="letter">{SIZE_WORD[s]}</span><span class="mono">{e(k["says"].split(". ", 1)[1])}</span></a>'
-            f'<div class="kc-draw">{drawing(k["becomes"][1][1])}</div>'
             f'<ul class="kc-parts" aria-label="in kit {s}">{rows}</ul>'
             f'<div class="kc-foot"><span class="mono">kit {s}</span><span class="mono">{e(k["price"])}</span></div>'
+            f'{kit_book(k)}'
             f'<a class="btn ghost" href="shop.html#kit-{s}">see kit {s}</a></article>')
 
 
@@ -181,7 +193,7 @@ page('index.html', 'neinainoi', f'''
 </section>
 
 <section class="sec">
-  <div class="sec-head"><h2 class="big">kits</h2><span class="mono">three sizes, side by side.</span></div>
+  <div class="sec-head"><h2 class="big">kits</h2></div>
   <div class="compare">{"".join(kit_compare(k) for k in K)}</div>
 </section>
 

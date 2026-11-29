@@ -17,7 +17,7 @@
       const cs = getComputedStyle(s.parentElement);
       const fw = f.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const fh = f.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      const key = s.closest('.compare, .kit, .kitpick') || document.body;
+      const key = s.closest('.compare, .kitpick') || document.body;
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push([s, box[2], box[3], fw, fh]);
     });
