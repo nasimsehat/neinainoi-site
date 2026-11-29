@@ -59,7 +59,10 @@ and the older rules below disagree, this block wins.
 - The seal: the red stamped mark (stamp red #C81E14, cinnabar #CE2A1D on the seal board).
   Red appears only inside the seal. Pressed, not printed. Black and clean versions exist.
 - One loud colour per drop, never two at once: pink #F2357D, acid #C6F034 or cobalt #2238D6.
-  The holding page uses pink.
+  The website home uses cobalt (it sets off the red seal; Ikko Tanaka for Issey Miyake as
+  reference). The holding page still uses pink.
+- The three parts read as letters: nei I, nai U (the arch turned over), noi Y. Always drawn at
+  one shared scale so every line has the same thickness.
 - Type: Unbounded (display, lowercase, tight, statements only), Geist (everything people
   read), Geist Mono (numbers, captions, credits, often set vertically).
 - The name is always the drawn wordmark (vector, from the website draft), never typed.
@@ -233,8 +236,9 @@ never names a city or country as origin.
   Both emails point to instagram @nei.nai.noi. The list moves to Shopify at launch.
 - Hosting: Cloudflare Pages. The private preview sits behind Cloudflare Access.
 - Screen size of w: 24 px at phone width, growing with the viewport (`--w` in CSS).
-- The manufacturing process is not decided. Do not write copy about technology, knitting
-  or waste until the founder supplies it. No general environmental claims at any time.
+- Manufacturing (DIRECTION, not yet confirmed): the founder is pushing for 3D knitting, each
+  part knitted whole, no cut and sew. Copy about it stays marked [to confirm before launch]
+  until she confirms it is real. No general environmental claims at any time.
 
 ## 6. How to work in this repository
 

@@ -79,19 +79,6 @@ def look_card(l):
             f'<div class="cap"><span>no. {l["no"]} {e(l["name"])}</span><span>{e(l["price"])}</span></div></a>')
 
 
-def kit_row(k):
-    row = []
-    for item in k['becomes']:
-        if item[0] == 'shot':
-            row.append(f'<a class="shot" href="shop.html#kit-{k["size"]}"><div class="frame"><img src="{item[1]}" alt="a look from kit {k["size"]}" loading="lazy"></div><span class="mono">{e(item[2])}</span></a>')
-        else:
-            row.append(f'<div class="drawing">{drawing(item[1])}</div>')
-    row.append('<a class="yours" href="build.html">+ yours</a>')
-    return (f'<div class="kit {k["size"]}"><a class="tile" href="shop.html#kit-{k["size"]}"><span class="letter">{k["size"]}</span>'
-            f'<span class="mono">{e(k["says"])}</span><span class="mono">{e(k["parts"])}</span><span class="mono">kit {k["size"]}  {e(k["price"])}</span></a>'
-            f'<div class="row">{"".join(row)}</div></div>')
-
-
 def signup():
     return '''<form class="signup" action="/api/subscribe" method="post">
       <label class="hide" for="email">email</label>
@@ -102,20 +89,74 @@ def signup():
     <p class="mono done" role="status" hidden></p>'''
 
 
-L, K, W = DATA['looks'], DATA['kits'], DATA['worlds']
+# the three parts as letters: nei reads I, nai (turned over) reads U, noi reads Y
+GLYPH = {
+    'nei': ('I', '-1 -0.6 2 7.2', 0),
+    'nai': ('U', '-2.05 2.45 4.1 3.65', 180),
+    'noi': ('Y', '-2.05 -0.6 4.1 7.2', 180),
+}
 
-# home
-page('index.html', 'neinainoi', f'''
-<main>
-<section class="hero" aria-label="neinainoi looks">
+
+def glyph(part, cls='glyph'):
+    letter, box, rot = GLYPH[part]
+    x, y, w, h = map(float, box.split())
+    cx, cy = x + w / 2, y + h / 2
+    # sized in units of w (--u), so every part shows the same line thickness
+    return (f'<svg class="{cls}" viewBox="{box}" style="width:calc({w} * var(--u));height:calc({h} * var(--u))" role="img" aria-label="{part}, {letter}">'
+            f'<path class="part" transform="rotate({rot} {cx} {cy})" d="{PARTS[part]}"/></svg>')
+
+
+SIZE_WORD = {'s': 'small', 'm': 'medium', 'l': 'large'}
+
+
+def kit_compare(k):
+    rows = ''.join(f'<li>{glyph(p, "glyph sm")}<span>{p}</span><span class="n">[_]</span></li>'
+                   for p, (letter, _, _) in GLYPH.items())
+    s = k['size']
+    return (f'<article class="kc {s}">'
+            f'<a class="kc-head" href="shop.html#kit-{s}"><span class="letter">{SIZE_WORD[s]}</span><span class="mono">{e(k["says"].split(". ", 1)[1])}</span></a>'
+            f'<div class="kc-draw">{drawing(k["becomes"][1][1])}</div>'
+            f'<ul class="kc-parts" aria-label="in kit {s}">{rows}</ul>'
+            f'<div class="kc-foot"><span class="mono">kit {s}</span><span class="mono">{e(k["price"])}</span></div>'
+            f'<a class="btn ghost" href="shop.html#kit-{s}">see kit {s}</a></article>')
+
+
+def collab_row():
+    items = ''.join(
+        f'<figure class="cb {c["size"]}"><div class="frame"><img src="img/seal-ink.svg" alt=""></div>'
+        f'<figcaption><span>{e(c["no"])}</span><span>{e(c["who"])}</span><span>{e(c["what"])}</span></figcaption></figure>'
+        for c in DATA['collabs'])
+    return items + '<a class="cb you" href="mailto:hello@neinainoi.com"><span class="big">+ you</span><span class="mono">build with us. hello@neinainoi.com</span></a>'
+
+
+L, K, W = DATA['looks'], DATA['kits'], DATA['worlds']
+NAME = WORDMARK.replace('class="name" ', '')
+HERO = f'''<section class="hero" aria-label="neinainoi looks">
   <div class="ph p1"><img src="{L[0]["img"]}" alt="{e(L[0]["alt"])}"></div>
   <div class="ph p2"><video autoplay muted loop playsinline poster="media/series-001-poster.jpg" aria-label="black and white film. two people at a railing in neinainoi looks while others walk past."><source src="media/series-001.mp4" type="video/mp4"><source src="media/series-001.webm" type="video/webm"></video></div>
   <div class="ph p3"><img src="{L[1]["img"]}" alt="{e(L[1]["alt"])}"></div>
   <div class="ph p4"><img src="{L[2]["img"]}" alt="{e(L[2]["alt"])}"></div>
-  <svg class="draw-noi" viewBox="-2.05 -0.1 4.1 6.2" aria-hidden="true"><path class="part" d="{PARTS["noi"]}"/></svg>
+  {glyph("noi", "creature c1")}
   <img class="seal" src="img/seal-red.png" alt="">
-  <div class="name">{WORDMARK.replace('class="name" ', '')}</div>
+  <div class="name">{NAME}</div>
   <p class="vline">wearable architecture you build yourself.</p>
+</section>'''
+
+TRIO = ''.join(
+    f'<figure>{glyph(p, "glyph xl")}<figcaption><span class="big">{p}</span><span class="mono">{say}</span></figcaption></figure>'
+    for p, say in [('nei', 'I. a bar.'), ('nai', 'U. an arch.'), ('noi', 'Y. a wishbone.')])
+
+WALL = ''.join(f'<figure><img src="{x["img"]}" alt="a look made by someone else, {x["no"]}" loading="lazy"><figcaption>no. {x["no"]}</figcaption></figure>' for x in DATA['wall'])
+WORLDS = ''.join(f'<li><a href="worlds.html#{w}">{w}</a></li>' for w, _ in W)
+
+# home: the project first, the shop as its end
+page('index.html', 'neinainoi', f'''
+<main>
+{HERO}
+
+<section class="sec parts3" aria-label="the three parts">
+  <div class="sec-head"><h2 class="big">three parts. no limit.</h2><span class="mono">one connector joins them all.</span></div>
+  <div class="trio">{TRIO}</div>
 </section>
 
 <section class="sec">
@@ -123,30 +164,39 @@ page('index.html', 'neinainoi', f'''
   <div class="looks">{"".join(look_card(l) for l in L)}</div>
 </section>
 
-<section class="sec" style="padding-right:0">
-  <div class="sec-head" style="padding-right:var(--pad)"><h2 class="big">kits</h2><span class="mono">each row runs sideways</span></div>
-  {"".join(kit_row(k) for k in K)}
+<section class="sec made">
+  <div class="made-in">
+    <div class="frame"><span class="mono">[knitting footage]</span></div>
+    <div><h2 class="big">knitted whole.</h2>
+      <p class="mono">each part comes off the machine in one piece. no cutting, no sewing. <span class="confirm">[to confirm before launch]</span></p>
+      <p class="mono">every piece is numbered.</p></div>
+  </div>
 </section>
 
 <section class="sec">
-  <div class="sec-head"><h2 class="big">worlds</h2><span class="mono">one look, five worlds. <a href="worlds.html">play with it</a></span></div>
-  <ul class="worlds-strip">{"".join(f'<li><a href="worlds.html#{w}">{w}</a></li>' for w, _ in W)}</ul>
+  <div class="sec-head"><h2 class="big">kits</h2><span class="mono">three sizes, side by side.</span></div>
+  <div class="compare">{"".join(kit_compare(k) for k in K)}</div>
 </section>
 
 <section class="sec">
-  <div class="sec-head"><h2 class="big">the wall</h2><span class="mono">made by you. tag @nei.nai.noi. <a href="wall.html">all of it</a></span></div>
-  <div class="wall">{"".join(f'<figure><img src="{x["img"]}" alt="a look made by someone else, {x["no"]}" loading="lazy"><figcaption>no. {x["no"]}</figcaption></figure>' for x in DATA["wall"])}</div>
+  <div class="sec-head"><h2 class="big">worlds</h2><span class="mono">which one are you? <a href="worlds.html">find out</a></span></div>
+  <ul class="worlds-strip">{WORLDS}</ul>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><h2 class="big">the wall</h2><span class="mono">made by you. numbered by us. tag @nei.nai.noi. <a href="wall.html">all of it</a></span></div>
+  <div class="wall">{WALL}</div>
 </section>
 
 <section class="sec" style="padding-right:0">
   <div class="sec-head" style="padding-right:var(--pad)"><h2 class="big">collabs</h2><span class="mono">built with others.</span></div>
-  <div class="collabs">{"".join(f'<figure class="cb {c["size"]}"><div class="frame"><img src="img/seal-ink.svg" alt=""></div><figcaption><span>{e(c["no"])}</span><span>{e(c["who"])}</span><span>{e(c["what"])}</span></figcaption></figure>' for c in DATA["collabs"])}<a class="cb you" href="mailto:hello@neinainoi.com"><span class="big">+ you</span><span class="mono">build with us. hello@neinainoi.com</span></a></div>
+  <div class="collabs">{collab_row()}</div>
 </section>
 
 <section class="sec">
   <p class="big" style="font-size:clamp(28px,3vw,44px);margin-bottom:20px">get each drop early.</p>{signup()}
 </section>
-</main>''', current='')
+</main>''', cls='cobalt', current='')
 
 # shop
 page('shop.html', 'shop, neinainoi', f'''

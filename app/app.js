@@ -1,10 +1,36 @@
 // Small enhancements. Every page works without this file.
 (() => {
-  // fit each kit drawing to its own parts: half a unit for the stroke, half a unit of air
-  document.querySelectorAll('svg[data-fit]').forEach((s) => {
-    const g = s.getBBox(); const m = 0.5 + 0.5;
-    s.setAttribute('viewBox', [g.x - m, g.y - m, g.width + 2 * m, g.height + 2 * m].join(' '));
-  });
+  // kit drawings: fit each to its own parts, then draw every visible one in a group at the
+  // same scale (the largest that lets all of them fit), so lines are equally thick everywhere
+  const fitDrawings = () => {
+    const groups = new Map();
+    // the shop shows one kit at a time: reveal the others for the measuring only, so all three share one scale
+    const shut = [...document.querySelectorAll('[data-kit][hidden]')];
+    shut.forEach((d) => { d.hidden = false; d.style.cssText += ';position:absolute;visibility:hidden'; });
+    document.querySelectorAll('svg[data-fit]').forEach((s) => {
+      const f = s.parentElement.getBoundingClientRect();
+      if (!f.width || !f.height) return; // hidden: sized when it is shown
+      s.removeAttribute('style');
+      const g = s.getBBox(); const m = 1; // half a unit for the stroke, half of air
+      const box = [g.x - m, g.y - m, g.width + 2 * m, g.height + 2 * m];
+      s.setAttribute('viewBox', box.join(' '));
+      const cs = getComputedStyle(s.parentElement);
+      const fw = f.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const fh = f.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const key = s.closest('.compare, .kit, .kitpick') || document.body;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push([s, box[2], box[3], fw, fh]);
+    });
+    groups.forEach((list) => {
+      // frames in a group are the same size; a hidden one measured out of flow reads smaller, so use the largest
+      const fw = Math.max(...list.map((x) => x[3])); const fh = Math.max(...list.map((x) => x[4]));
+      const unit = Math.min(...list.map(([, w, h]) => Math.min(fw / w, fh / h)));
+      list.forEach(([s, w, h]) => { s.style.width = (w * unit) + 'px'; s.style.height = (h * unit) + 'px'; });
+    });
+    shut.forEach((d) => { d.hidden = true; d.style.position = ''; d.style.visibility = ''; });
+  };
+  fitDrawings();
+  addEventListener('resize', () => { clearTimeout(fitDrawings.t); fitDrawings.t = setTimeout(fitDrawings, 150); });
   // the bag lives in this browser only until shopify is connected at launch
   const KEY = 'neinainoi-bag';
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
@@ -60,6 +86,7 @@
   const showKit = (size) => {
     document.querySelectorAll('[data-kit]').forEach((d) => { d.hidden = d.dataset.kit !== size; });
     press(sizes, sizes.find((s) => s.dataset.size === size));
+    fitDrawings();
   };
   sizes.forEach((b) => b.addEventListener('click', () => showKit(b.dataset.size)));
   const kitHash = location.hash.match(/^#kit-(s|m|l)$/);
