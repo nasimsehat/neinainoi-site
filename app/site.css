@@ -431,3 +431,31 @@ body > main{flex:1 0 auto}
 .adjust input[type=range]{width:100%;height:24px;margin:0;accent-color:var(--loud)}
 .field.has-photo .field-svg{cursor:move}
 .field.has-photo .fp{cursor:grab}
+
+/* kit lookbook: photo and drawing of one thing share a frame */
+.bk .frame{display:flex;outline:var(--line);outline-offset:-1.5px}
+.bk.you .frame{outline:0}
+.bk .half{flex:1 1 0;min-width:0;height:100%;overflow:hidden}
+.bk .half img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.bk .half.draw{outline:0;border-left:var(--line)}
+.bk .half.draw:first-child{border-left:0}
+.bk.pair{width:340px}
+@media (max-width:760px){.bk.pair{width:208px}}
+
+/* the letters of the parts sit on one centre line, wherever they are listed */
+.glyph.sm{justify-self:center}
+
+/* field: side by side only when the field itself has room; then the side runs the board's full height,
+   parts at its top, tools at its bottom */
+.field{display:block;container-type:inline-size}
+.field-in{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.field-in .field-side{grid-column:1;grid-row:auto}
+@container (min-width:800px){
+  .field-in{grid-template-columns:minmax(0,1fr) 300px;align-items:stretch}
+  .field-in .field-side{grid-column:2;grid-row:1}
+  .field-low{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+  .tools{flex-wrap:nowrap;justify-content:space-between;gap:0}
+  .tools .ico{width:36px}
+}
+.bk .frame{outline:0;border:var(--line);box-sizing:border-box}
+.bk.you .frame{border:0}

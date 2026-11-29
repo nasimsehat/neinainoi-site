@@ -187,10 +187,10 @@ def field(start='', home=False):
               '<label><span>piece</span><input type="range" data-piece-size min="0.3" max="1.6" step="0.01" value="1" aria-label="size of the piece"></label>'
               '<label><span>photo</span><input type="range" data-photo-size min="0.5" max="3" step="0.01" value="1" aria-label="size of your photo"></label></div>')
     return (f'<div class="field" data-field{" data-nohash" if home else ""} data-start="{start}" data-kits="{kits}">'
-            f'<div class="field-stage"><input type="file" accept="image/*" data-photo-in class="hide" id="{pid}"></div>'
+            f'<div class="field-in"><div class="field-stage"><input type="file" accept="image/*" data-photo-in class="hide" id="{pid}"></div>'
             f'<div class="field-side"><div class="field-parts">{parts}</div>'
             f'<p class="mono kitneed">kit you need: <b data-out="kit">s</b></p>'
-            f'<div class="tools" role="toolbar" aria-label="tools">{tools}</div>{adjust}</div></div>')
+            f'<div class="field-low"><div class="tools" role="toolbar" aria-label="tools">{tools}</div>{adjust}</div></div></div></div>')
 
 
 LOOK_BUILD = {'harness': 'harness', 'column': 'column', 'pair': 'skirt', 'terrace': 'structure'}
@@ -206,14 +206,22 @@ def look_card(l):
 
 
 def kit_book(k):
-    items = []
+    # a photograph and a drawing of the same thing are one frame, in two halves, with one name
+    groups = {}
     for item in k['becomes']:
-        if item[0] == 'shot':
-            items.append(f'<a class="bk" href="shop.html#kit-{k["size"]}"><div class="frame"><img src="{item[1]}" alt="a look from kit {k["size"]}" loading="lazy"></div><span class="mono">{e(item[2])}</span></a>')
-        else:
-            code = build_code(item[1])
-            href = f'build.html#{code}' if code else 'build.html'
-            items.append(f'<a class="bk" href="{href}"><div class="frame draw">{drawing(item[1])}</div><span class="mono">{e(item[1])}</span></a>')
+        g = groups.setdefault(item[2] if item[0] == 'shot' else item[1], {})
+        g['shot' if item[0] == 'shot' else 'draw'] = item[1]
+    items = []
+    for name, g in groups.items():
+        halves = ''
+        if 'shot' in g:
+            halves += f'<div class="half"><img src="{g["shot"]}" alt="a look from kit {k["size"]}, {e(name)}" loading="lazy"></div>'
+        if 'draw' in g:
+            halves += f'<div class="half draw">{drawing(g["draw"])}</div>'
+        code = build_code(g['draw']) if 'draw' in g else None
+        href = f'build.html#{code}' if code else f'shop.html#kit-{k["size"]}'
+        pair = ' pair' if len(g) == 2 else ''
+        items.append(f'<a class="bk{pair}" href="{href}"><div class="frame">{halves}</div><span class="mono">{e(name)}</span></a>')
     items.append('<a class="bk you" href="build.html"><div class="frame"><span>+ yours</span></div><span class="mono">build it</span></a>')
     return f'<div class="kc-book" aria-label="what kit {k["size"]} becomes">{"".join(items)}</div>'
 
@@ -225,8 +233,7 @@ def kit_compare(k):
             f'<a class="kc-head" href="shop.html#kit-{s}"><span class="letter">{s}</span><span class="mono">{e(k["says"].split(". ", 1)[1])}</span></a>'
             f'<ul class="kc-parts" aria-label="in kit {s}">{rows}</ul>'
             f'<div class="kc-foot"><span class="mono">kit {s}</span><span class="mono">{e(k["price"])}</span></div>'
-            f'{kit_book(k)}'
-            f'<a class="btn ghost" href="shop.html#kit-{s}">see kit {s}</a></article>')
+            f'{kit_book(k)}</article>')
 
 
 def c_url(c):
