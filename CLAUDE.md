@@ -50,6 +50,26 @@ noi  M-1.5 6 C-1.5 3.8 0 2.6 0 0 M1.5 6 C1.5 3.8 0 2.6 0 0
 
 ## 3. Identity
 
+### Identity v5 (DECIDED, 29 Nov 2026, supersedes the logo, colour and type below)
+
+Source: the artifacts "neinainoi identity v5" and "neinainoi website draft". Where this block
+and the older rules below disagree, this block wins.
+
+- Ground signal white #EEF0F2, ink #0A0A0B. Chrome #C7CBD1 is the quiet ground.
+- The seal: the red stamped mark (stamp red #C81E14, cinnabar #CE2A1D on the seal board).
+  Red appears only inside the seal. Pressed, not printed. Black and clean versions exist.
+- One loud colour per drop, never two at once: pink #F2357D, acid #C6F034 or cobalt #2238D6.
+  The holding page uses pink.
+- Type: Unbounded (display, lowercase, tight, statements only), Geist (everything people
+  read), Geist Mono (numbers, captions, credits, often set vertically).
+- The name is always the drawn wordmark (vector, from the website draft), never typed.
+- Huge and tiny. Collage runs off the edges. Nothing centred unless it is the seal.
+- Audience: gen z and beyond, Asia first, then Europe. Bold, avant garde, playful, premium.
+- Favicon: the seal traced from the clean black PNG (99.3% pixel match), black on light
+  tabs, light on dark tabs; ico fallback on a white disc.
+
+### Earlier identity (v1, kept for reference)
+
 ### Logo (DECIDED for paper card and hangtag)
 
 The mark is called Idol: one nai as a head, one nei laid horizontally as shoulders, one noi

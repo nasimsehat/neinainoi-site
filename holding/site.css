@@ -1,51 +1,79 @@
-@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:500;font-display:swap;src:url(/fonts/SofiaSansExtraCondensed-500.woff2) format("woff2")}
-@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:900;font-display:block;src:url(/fonts/SofiaSansExtraCondensed-900.woff2) format("woff2")}
-@font-face{font-family:"Martian Mono";font-weight:400;font-display:swap;src:url(/fonts/MartianMono-400.woff2) format("woff2")}
+/* identity v5: signal white, ink, the red seal, one loud colour (pink). */
+@font-face{font-family:"Unbounded";font-weight:200 900;font-display:swap;src:url(/fonts/Unbounded.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-weight:100 900;font-display:swap;src:url(/fonts/Geist.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-weight:100 900;font-display:swap;src:url(/fonts/GeistMono.woff2) format("woff2")}
 
 :root{
-  --pitch:#0B0A0C; --tar:#1B1A1D; --ash:#8C8780; --chalk:#EDEBE6; --neon:#9500FF;
-  /* w, the snap unit: 24px at phone width, growing with the viewport. Everything is a multiple of it. */
-  --w:clamp(24px, 2.2vw, 40px);
-  --sofia:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
-  --mono:"Martian Mono",ui-monospace,monospace;
+  --white:#EEF0F2; --ink:#0A0A0B; --chrome:#C7CBD1; --loud:#F2357D;
+  --display:"Unbounded",system-ui,sans-serif;
+  --text:"Geist",system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,monospace;
+  --pad:clamp(16px,2.2vw,32px);
 }
 *{box-sizing:border-box}
-html{background:var(--pitch);color:var(--chalk)}
-body{margin:0;font:500 calc(var(--w)*.83)/1.2 var(--sofia);-webkit-font-smoothing:antialiased}
-
-main{display:grid;grid-template-columns:1fr;min-height:100svh}
-.mark{margin:0;padding:var(--w);font:900 calc(var(--w)*2.5)/.9 var(--sofia);letter-spacing:0}
-.nai{color:var(--neon)}
-.film{display:block;width:100%;height:auto;background:var(--tar)}
-.end{padding:var(--w) var(--w) calc(var(--w)*2)}
-.line{margin:0}
-.soon{margin:var(--w) 0 calc(var(--w)*2);font:400 calc(var(--w)*.5)/1.5 var(--mono);color:var(--ash)}
-
-.signup{display:flex;max-width:calc(var(--w)*16);border:1px solid var(--chalk)}
-.signup input[type=email]{flex:1;min-width:0;height:calc(var(--w)*2);padding:0 calc(var(--w)*.5);border:0;border-radius:0;
-  background:var(--pitch);color:var(--chalk);font:400 calc(var(--w)*.5)/1 var(--mono)}
-.signup input::placeholder{color:var(--ash);opacity:1}
-.signup button{height:calc(var(--w)*2);padding:0 var(--w);border:0;border-radius:0;background:var(--chalk);color:var(--pitch);
-  font:400 calc(var(--w)*.5)/1 var(--mono);cursor:pointer}
-.signup :focus-visible{outline:2px solid var(--chalk);outline-offset:2px}
 [hidden]{display:none !important}
-.done{margin:0;height:calc(var(--w)*2);display:flex;align-items:center;font:400 calc(var(--w)*.5)/1 var(--mono)}
-.privacy{display:inline-block;margin-top:var(--w);font:400 calc(var(--w)*.42)/1 var(--mono);color:var(--ash);text-decoration:none}
-.privacy:hover,.privacy:focus-visible{color:var(--chalk);text-decoration:underline}
+html{background:var(--white);color:var(--ink)}
+body{margin:0;font:400 16px/1.45 var(--text);-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
 .hide{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* desktop: film at full height on the left, uncropped; wordmark top right, signup bottom right */
-@media (min-width:900px){
-  main{grid-template-columns:auto 1fr;grid-template-rows:1fr auto;height:100svh}
-  .film{grid-row:1 / 3;grid-column:1;height:100svh;width:auto}
-  .mark{grid-column:2;grid-row:1;padding:calc(var(--w)*2);font-size:calc(var(--w)*5)}
-  .end{grid-column:2;grid-row:2;padding:0 calc(var(--w)*2) calc(var(--w)*2)}
-  .line{font-size:var(--w)}
+/* ---------- holding page ---------- */
+.hold{overflow-x:hidden}
+.top{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;justify-content:space-between;
+  padding:var(--pad);font:400 13px/1 var(--mono);letter-spacing:.02em}
+.top a{text-decoration:none}
+.top a:hover,.top a:focus-visible{text-decoration:underline}
+.hold main{position:relative;height:100svh;min-height:640px;overflow:hidden}
+
+.look{position:absolute;display:block;object-fit:cover;background:var(--chrome)}
+.look.a{left:-3vw;top:15vh;width:23vw;height:auto;transform:rotate(-4deg);z-index:1}
+.look.film{left:17vw;top:7vh;height:78vh;width:auto;aspect-ratio:588/1046;transform:rotate(1.5deg);z-index:2}
+.look.b{right:-6vw;top:-7vh;width:27vw;aspect-ratio:3/4;transform:rotate(5deg);z-index:1;background:var(--loud);overflow:hidden}
+.look.b img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+
+.seal{position:absolute;z-index:4;left:calc(17vw + 30vh);top:50vh;width:min(15vw,230px);height:auto;
+  animation:turn 3s linear infinite}
+@keyframes turn{from{transform:perspective(800px) rotateY(0)}to{transform:perspective(800px) rotateY(360deg)}}
+
+.line{position:absolute;z-index:5;right:calc(var(--pad) * .6);top:44vh;margin:0;padding:10px 6px;background:var(--white);writing-mode:vertical-rl;
+  font:400 13px/1 var(--mono);letter-spacing:.02em}
+
+.join{position:absolute;z-index:5;left:52vw;top:38vh;width:25vw}
+.soon{margin:0 0 20px;font:500 clamp(28px,3vw,52px)/.95 var(--display);letter-spacing:-.02em;white-space:nowrap}
+.signup{display:flex;border:1.5px solid var(--ink);background:var(--white)}
+.signup input[type=email]{flex:1;min-width:0;height:52px;padding:0 16px;border:0;border-radius:0;background:transparent;
+  color:var(--ink);font:400 15px/1 var(--mono)}
+.signup input::placeholder{color:#5B5F66;opacity:1}
+.signup button{height:52px;padding:0 24px;border:0;border-radius:0;background:var(--ink);color:var(--white);
+  font:400 15px/1 var(--mono);cursor:pointer}
+.signup :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.done{margin:0;min-height:52px;display:flex;align-items:center;font:400 15px/1.3 var(--mono)}
+.small{margin:12px 0 0;font:400 12px/1.4 var(--mono);color:#5B5F66}
+.small a{color:#5B5F66}
+
+.name{position:absolute;z-index:3;left:-1.2vw;bottom:-2.2vw;width:103vw;height:auto;display:block;color:var(--ink)}
+
+@media (prefers-reduced-motion:reduce){.seal{animation:none}}
+
+/* phone: collage on top, the name across it, signup below */
+@media (max-width:760px){
+  .hold main{height:auto;min-height:0;overflow:hidden;padding-bottom:40px;display:flex;flex-direction:column}
+  .collage{order:1}.name{order:2}.line{order:3}.join{order:4}
+  .collage{position:relative;height:150vw}
+  .look.a{left:auto;right:-12vw;top:22vw;width:44vw;transform:rotate(5deg)}
+  .look.film{left:5vw;top:16vw;height:auto;width:58vw;transform:rotate(-2deg)}
+  .look.b{right:auto;left:-10vw;top:104vw;width:38vw;transform:rotate(-6deg)}
+  .seal{left:46vw;top:84vw;width:30vw}
+  .name{position:relative;left:-2vw;bottom:auto;width:104vw;margin-top:-22vw}
+  .line{position:relative;right:auto;top:auto;writing-mode:horizontal-tb;padding:20px var(--pad) 0}
+  .join{position:relative;left:auto;top:auto;width:auto;padding:28px var(--pad) 0}
+  .soon{font-size:34px}
 }
 
-/* plain pages: privacy, thanks, confirmed */
-main.plain{display:block;max-width:calc(var(--w)*24);min-height:0;padding:calc(var(--w)*2) var(--w)}
-.plain .home{font:900 calc(var(--w)*1.5)/1 var(--sofia);color:var(--chalk);text-decoration:none}
-.plain h1{font:900 calc(var(--w)*2)/1 var(--sofia);margin:var(--w) 0}
-.plain p{margin:0 0 var(--w)}
-.plain a{color:var(--chalk)}
+/* ---------- plain pages: privacy, thanks, confirmed ---------- */
+main.plain{display:block;max-width:640px;padding:48px var(--pad)}
+.plain .home{display:inline-block;width:180px;color:var(--ink)}
+.plain .home svg{display:block;width:100%;height:auto}
+.plain h1{font:500 40px/1 var(--display);letter-spacing:-.02em;margin:32px 0 24px}
+.plain p{margin:0 0 16px}
+.plain .mono{font:400 14px/1.4 var(--mono)}
