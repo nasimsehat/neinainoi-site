@@ -112,6 +112,14 @@
     done.hidden = false;
   });
 
+  // the seal follows the page once the first screen has passed; it takes you back to the top
+  const top = document.querySelector('.totop');
+  if (top) {
+    const show = () => { top.hidden = scrollY < innerHeight * 0.8; };
+    addEventListener('scroll', show, { passive: true }); show();
+    top.addEventListener('click', (ev) => { ev.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+  }
+
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
   }

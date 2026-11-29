@@ -110,7 +110,7 @@ def page(file, title, body, cls='', current='', field=False):
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="site.css">
 </head>
-<body class="{cls}">
+<body class="{cls}" id="top">
 <header class="bar">
   <a class="home" href="index.html" aria-label="neinainoi home">{WORDMARK.replace('class="name" ', '')}</a>
   <nav aria-label="main">{nav}</nav>
@@ -121,6 +121,7 @@ def page(file, title, body, cls='', current='', field=False):
   <a href="https://www.instagram.com/nei.nai.noi/">instagram @nei.nai.noi</a><a href="all.html#xiaohongshu">[xiaohongshu]</a><a href="all.html#legal">[legal]</a>
   <a class="preview" href="guide.html">private preview. guide</a>
 </footer>
+<a class="totop" href="#top" aria-label="back to the top" hidden><img src="img/seal-ink.svg" alt=""></a>
 {scripts}
 </body>
 </html>
@@ -155,19 +156,37 @@ def glyph(part, cls='glyph'):
             f'<path class="part" d="{PARTS[part]}"/></svg>')
 
 
+# small icons for the field's tools, drawn for this site in the same line weight
+ICONS = {
+    'turn': '<path d="M18.5 12a6.5 6.5 0 1 1-1.9-4.6"/><path d="M18.5 4.5v3.5H15"/>',
+    'remove': '<path d="M6 12h12"/>',
+    'clear': '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+    'photo': '<path d="M4 8h3.5l1.8-2.5h5.4L16.5 8H20v10.5H4z"/><circle cx="12" cy="13" r="3.2"/>',
+    'nophoto': '<path d="M4 8h3.5l1.8-2.5h5.4L16.5 8H20v10.5H4z"/><path d="M5 19.5L19 5"/>',
+    'save': '<path d="M12 4.5v10M7.5 10.5l4.5 4.5 4.5-4.5M5 19.5h14"/>',
+    'print': '<path d="M7.5 9V4.5h9V9M7.5 16.5H4.5V9h15v7.5h-3"/><path d="M7.5 13.5h9v6h-9z"/>',
+    'link': '<path d="M10.5 13.5a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1"/><path d="M13.5 10.5a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1"/>',
+}
+
+
+def icon(name, label, attr='', tag='button'):
+    svg = f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
+    kind = ' type="button"' if tag == 'button' else ''
+    return f'<{tag} class="ico" {attr}{kind} title="{label}" aria-label="{label}">{svg}<span class="tip">{label}</span></{tag}>'
+
+
 def field(start='', home=False):
     """The builder. On the home page it does not write to the address; on build.html it does, for shared links."""
-    adders = ''.join(f'<button class="chip add" data-addpart="{p}">{glyph(p, "glyph sm")}<span>{p}</span></button>' for p in GLYPH)
-    counts = ''.join(f'<span>{glyph(p, "glyph sm")} {p} <b data-out="{p}">0</b></span>' for p in GLYPH)
+    pid = 'photo-' + ('h' if home else 'b')
+    parts = ''.join(f'<button class="pt" type="button" data-addpart="{p}" aria-label="add a {p}">{glyph(p, "glyph sm")}<span class="pt-name">{p}</span><b data-out="{p}">0</b></button>' for p in GLYPH)
+    tools = (icon('turn', 'turn', 'data-turn') + icon('remove', 'remove', 'data-remove') + icon('clear', 'clear', 'data-clear') +
+             icon('photo', 'your photo', f'for="{pid}"', 'label') + icon('nophoto', 'no photo', 'data-photo-off hidden') +
+             icon('save', 'save image', 'data-save') + icon('print', 'print', 'data-print') + icon('link', 'copy link', 'data-copy'))
     return (f'<div class="field" data-field{" data-nohash" if home else ""} data-start="{start}">'
-            f'<div class="field-stage"><input type="file" accept="image/*" data-photo-in class="hide" id="photo-{"h" if home else "b"}"></div>'
-            f'<div class="chips adders">{adders}</div>'
-            f'<div class="field-side"><div class="counts mono">{counts}<span>joined buttons <b data-out="joins">0</b></span></div>'
-            f'<p class="mono">kit you need: [_]</p>'
-            f'<div class="chips"><button class="chip" data-turn>turn</button><button class="chip" data-remove>remove</button><button class="chip" data-clear>clear</button></div>'
-            f'<div class="chips"><label class="chip" for="photo-{"h" if home else "b"}">your photo</label><button class="chip" data-photo-off hidden>no photo</button>'
-            f'<button class="chip" data-save>save image</button><button class="chip" data-print>print</button><button class="chip" data-copy>copy link</button></div>'
-            f'</div></div>')
+            f'<div class="field-stage"><input type="file" accept="image/*" data-photo-in class="hide" id="{pid}"></div>'
+            f'<div class="field-side"><div class="field-parts">{parts}</div>'
+            f'<p class="mono kitneed">kit you need: [_]</p>'
+            f'<div class="tools" role="toolbar" aria-label="tools">{tools}</div></div></div>')
 
 
 SIZE_WORD = {'s': 'small', 'm': 'medium', 'l': 'large'}

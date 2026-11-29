@@ -389,3 +389,35 @@ body > main{flex:1 0 auto}
 }
 
 .wall.big figure{transform:none !important}
+
+/* field: the parts list is the way to add; tools are small drawn icons */
+.field-parts{display:flex;flex-direction:column;gap:2px;--u:2.6px}
+.pt{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:12px;padding:8px 0;border:0;border-bottom:1px solid var(--chrome);
+  background:none;color:var(--ink);font:400 15px/1 var(--mono);text-align:left;cursor:pointer}
+.pt b{font-weight:400;min-width:2ch;text-align:right}
+.pt:hover,.pt:focus-visible{color:var(--loud)}
+.pt.flash{animation:flash .5s ease-out}
+@keyframes flash{0%{color:var(--loud);transform:translateX(4px)}100%{color:var(--ink);transform:none}}
+.kitneed{margin:4px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:2px;margin-top:6px}
+.ico{position:relative;width:40px;height:40px;display:inline-grid;place-items:center;border:0;background:none;color:var(--ink);cursor:pointer;padding:0}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico:hover,.ico:focus-visible,.ico.done{color:var(--loud)}
+.ico .tip{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--white);
+  font:400 11px/1 var(--mono);padding:5px 6px;opacity:0;pointer-events:none;transition:opacity .15s}
+.ico:hover .tip,.ico:focus-visible .tip,.ico.done .tip{opacity:1}
+.field-side{gap:10px}
+
+/* the seal that follows you down the page */
+.totop{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:52px;height:52px;
+  display:grid;place-items:center;background:var(--white);border-radius:50%}
+.totop img{width:44px;height:44px}
+.totop:hover img{transform:rotate(-12deg)}
+@media print{.totop{display:none}}
+@media (max-width:760px){
+  .field-parts{flex-direction:row;gap:14px}
+  .pt{grid-template-columns:auto auto auto;border-bottom:0;padding:6px 0}
+  .totop{width:44px;height:44px}.totop img{width:38px;height:38px}
+}
+@media (hover:none){.ico:focus-visible .tip{opacity:0}.ico:not(.done) .tip{opacity:0}}
+.pt,.ico,.totop{-webkit-tap-highlight-color:transparent}

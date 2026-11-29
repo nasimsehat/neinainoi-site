@@ -120,10 +120,28 @@
       ev.preventDefault(); draw(); layer.querySelector(`.fp[data-i="${sel}"]`)?.focus();
     });
     root.querySelectorAll('[data-addpart]').forEach((b) => b.addEventListener('click', () => {
+      b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash');
       // a new part arrives beside the build, never on top of it
-      const right = build.length ? Math.max(...build.flatMap((q) => buttonsOf(q).map(([x]) => x))) : -6;
-      const n = build.length; const x = right + 3.5 <= W / 2 - 2.5 ? right + 3.5 : -W / 2 + 2.5 + (n % 5) * 5;
-      build.push({ p: b.dataset.addpart, x, y: n % 2 ? -2 : 0, r: 0 });
+      // first free place: right of the build on the floor, then anywhere on the floor, then a level up
+      const box = (q) => { const bs = buttonsOf(q), xs = bs.map(([x]) => x), ys = bs.map(([, y]) => y);
+        return [Math.min(...xs) - 0.5, Math.min(...ys) - 0.5, Math.max(...xs) + 0.5, Math.max(...ys) + 0.5]; };
+      const taken = build.map(box); const p = b.dataset.addpart;
+      const free = (x, y) => { const [l, t, r, d] = box({ p, x, y, r: 0 });
+        return l >= -W / 2 + 0.5 && r <= W / 2 - 0.5 && t >= TOP + 0.5 && taken.every(([L, T, R, D]) => r + 1 <= L || l - 1 >= R || d + 1 <= T || t - 1 >= D); };
+      const right = taken.length ? Math.max(...taken.map((k) => k[2])) : -W / 2;
+      let at = null;
+      for (let c = Math.ceil(right * 2) / 2; c <= W / 2 && !at; c += 0.5) if (free(c, 0)) at = [c, 0];
+      for (let y = 0; y >= TOP && !at; y -= 2) for (let c = -W / 2; c <= W / 2 && !at; c += 0.5) if (free(c, y)) at = [c, y];
+      if (!at) { // the board is full: it goes where it covers least, to be dragged from there
+        let least = Infinity;
+        for (let y = 0; y >= TOP; y -= 2) for (let c = -W / 2; c <= W / 2; c += 0.5) {
+          const [l, tp, r, d] = box({ p, x: c, y, r: 0 }); if (l < -W / 2 || r > W / 2 || tp < TOP) continue;
+          const cover = taken.reduce((s, [L, T, R, D]) => s + Math.max(0, Math.min(r, R) - Math.max(l, L)) * Math.max(0, Math.min(d, D) - Math.max(tp, T)), 0);
+          if (cover < least) { least = cover; at = [c, y]; }
+        }
+      }
+      const [x, y] = at || [0, 0];
+      build.push({ p, x, y, r: 0 });
       sel = build.length - 1; Object.assign(build[sel], settle(build, sel, build[sel].x, build[sel].y)); draw();
     }));
     root.querySelector('[data-turn]')?.addEventListener('click', () => { if (sel >= 0) { const q = build[sel]; q.r = (q.r + 90) % 360; Object.assign(q, settle(build, sel, q.x, q.y)); draw(); } });
@@ -154,7 +172,7 @@
         const cv = document.createElement('canvas'); cv.width = 1680; cv.height = 1080; cv.getContext('2d').drawImage(img, 0, 0);
         cv.toBlob((blob) => {
           const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'neinainoi-' + toCode(build) + '.png'; a.click();
-          btn.textContent = 'saved'; setTimeout(() => { btn.textContent = 'save image'; }, 1600);
+          btn.querySelector('.tip').textContent = 'saved'; btn.classList.add('done'); setTimeout(() => { btn.querySelector('.tip').textContent = 'save image'; btn.classList.remove('done'); }, 1600);
         });
       };
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(copy));
@@ -166,8 +184,9 @@
     });
     root.querySelector('[data-copy]')?.addEventListener('click', async (ev) => {
       const btn = ev.currentTarget; const url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'build.html#' + toCode(build);
-      try { await navigator.clipboard.writeText(url); btn.textContent = 'link copied'; } catch { btn.textContent = 'copy failed'; }
-      setTimeout(() => { btn.textContent = 'copy link'; }, 1600);
+      const tip = btn.querySelector('.tip');
+      try { await navigator.clipboard.writeText(url); tip.textContent = 'link copied'; } catch { tip.textContent = 'copy failed'; }
+      btn.classList.add('done'); setTimeout(() => { tip.textContent = 'copy link'; btn.classList.remove('done'); }, 1600);
     });
     if (!home) addEventListener('hashchange', () => { const b = fromCode(location.hash.slice(1)); if (b) { build = b; sel = -1; draw(); } });
     draw();
