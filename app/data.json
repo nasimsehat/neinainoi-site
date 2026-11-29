@@ -1,0 +1,32 @@
+{
+  "note": "Content for the private preview. [€ ] and [_] are placeholders until the founder sets prices and part counts.",
+  "looks": [
+    {"no": "001", "name": "harness", "img": "img/001-harness.jpg", "alt": "a black harness of nei, nai and noi over silver trousers, head tipped back.", "price": "[€ ]", "kit": "m"},
+    {"no": "002", "name": "column", "img": "img/002-column.jpg", "alt": "a column of nai arches from neck to shin, against a white wall.", "price": "[€ ]", "kit": "l"},
+    {"no": "003", "name": "pair", "img": "img/003-pair.jpg", "alt": "two people side by side, one in a wrapped top of parts, one in a skirt of parts over silver trousers.", "price": "[€ ]", "kit": "m"},
+    {"no": "004", "name": "terrace", "img": "img/004-terrace.jpg", "alt": "two looks at a railing on a terrace, a skirt of parts and a cross harness.", "price": "[€ ]", "kit": "l"}
+  ],
+  "kits": [
+    {"size": "s", "says": "small. collars, cuffs, belts, headpieces.", "parts": "[_] nei [_] nai [_] noi", "price": "[€ ]",
+     "becomes": [["shot", "img/001-harness.jpg", "collar"], ["draw", "collar"], ["shot", "img/003-pair.jpg", "cuff"], ["draw", "cuff"], ["draw", "headpiece"]]},
+    {"size": "m", "says": "medium. harnesses, tops, skirts, masks.", "parts": "[_] nei [_] nai [_] noi", "price": "[€ ]",
+     "becomes": [["shot", "img/001-harness.jpg", "harness"], ["draw", "harness"], ["shot", "img/003-pair.jpg", "top"], ["draw", "skirt"], ["shot", "img/004-terrace.jpg", "skirt"]]},
+    {"size": "l", "says": "large. dresses, coats, structures.", "parts": "[_] nei [_] nai [_] noi", "price": "[€ ]",
+     "becomes": [["shot", "img/002-column.jpg", "column"], ["draw", "column"], ["shot", "img/004-terrace.jpg", "structure"], ["draw", "structure"]]}
+  ],
+  "worlds": [
+    ["loud", "colour, noise, more."],
+    ["bare", "skin, black, less."],
+    ["play", "bright, toy-like, fun."],
+    ["fog", "soft, hidden, quiet."],
+    ["glitch", "turned, mirrored, wrong."]
+  ],
+  "wall": [
+    {"no": "011", "img": "img/001-harness.jpg", "by": "made by @[name]", "world": "loud"},
+    {"no": "012", "img": "img/004-terrace.jpg", "by": "made by @[name]", "world": "bare"},
+    {"no": "013", "img": "img/003-pair.jpg", "by": "made by @[name]", "world": "play"},
+    {"no": "014", "img": "img/002-column.jpg", "by": "made by @[name]", "world": "fog"},
+    {"no": "015", "img": "img/001-harness.jpg", "by": "made by @[name]", "world": "glitch"},
+    {"no": "016", "img": "img/004-terrace.jpg", "by": "made by @[name]", "world": "loud"}
+  ]
+}

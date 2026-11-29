@@ -27,3 +27,10 @@ To export the list at launch: in the D1 console run
 `assets/source/images & videos/black_n_white.mov` at its native 588 x 1046: audio removed,
 H.264 MP4 first (hardware decoded on every phone), VP9 WebM as fallback. The poster is
 frame 0, so nothing jumps when playback starts.
+
+## app (private preview of the website)
+
+`app/` is the website, not public until launch. Content is in `app/data.json`, pages are
+written by `python3 app/build.py`. Every page is static HTML; `app/app.js` adds the bag,
+filters and the world switcher. Part shapes are the stand-ins in `build.py` (PARTS), to be
+replaced in one commit by the outlines from the founder's PDF.
