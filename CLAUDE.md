@@ -153,6 +153,9 @@ hand where illustration is needed. When unsure, remove rather than add.
 - Chinese and Japanese (DECIDED rule): every page title and every home section title carries
   one chinese and one japanese line directly beneath it. Body text, buttons, product names,
   captions and small subheads stay english only. Native speakers check them before launch.
+- The name in Chinese and Japanese (founder, 15 Dec; native check before launch): Chinese 内耐挪
+  (nèi nài nuó: inside, lasting, moved around), Japanese ネイナイノイ (katakana). Never 奶 or 乃 for nai.
+  内 reads nei in Mandarin, nai in Japanese, noi in Cantonese: keep that story for press.
 - Notes for the team are written [like this] on the preview and collected on app/guide.html
   and app/GUIDE.md. The site goes public only when none are left. No explanatory lines as copy.
 

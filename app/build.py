@@ -46,7 +46,7 @@ NAV = [('shop', 'shop.html'), ('collectibles', 'collectibles.html'), ('the wall'
 # Secondary lines for an Asia-first audience. To be checked by native speakers before launch.
 CJK = {
     'descriptor': ('自己搭建的可穿戴建筑', '自分で組み立てる、着る建築'),
-    'what': ('什么是 neinainoi？', 'neinainoi とは？'),
+    'what': ('什么是内耐挪？', 'ネイナイノイとは？'),  # the name: 内耐挪 nèi nài nuó (inside, lasting, moved), ネイナイノイ in katakana
     'which': ('你是哪一个？', 'あなたはどれ？'),
     'build': ('搭一个', '組んでみて'),
     'looks': ('造型', 'ルック'),
