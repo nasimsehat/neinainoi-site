@@ -207,7 +207,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .wall.big{grid-template-columns:repeat(2,1fr)}
   .split{grid-template-columns:1fr}
   .made-in{grid-template-columns:1fr}
-  .trio{--u:2.9vw;gap:10px;align-items:end}.trio figcaption{flex-direction:column;gap:4px;min-height:84px}.trio .big{font-size:26px}
+  .trio{--u:2.9vw;gap:10px;align-items:end}.trio figcaption{flex-direction:column;gap:4px}.trio .big{font-size:26px}
   .compare{grid-template-columns:repeat(3,minmax(0,1fr))}
   .kc{padding:12px 8px;gap:12px}.kc:first-child{padding-left:0}
   .kc-head .mono,.kc .btn{display:none}

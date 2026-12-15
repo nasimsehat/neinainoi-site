@@ -267,8 +267,7 @@ HERO = f'''<section class="hero" aria-label="neinainoi looks">
 </section>'''
 
 TRIO = ''.join(
-    f'<figure>{glyph(p, "glyph xl")}<figcaption><span class="big">{p}</span><span class="mono">{say}</span></figcaption></figure>'
-    for p, say in [('nei', 'I. a bar.'), ('nai', 'U. an arch.'), ('noi', 'Y. a wishbone.')])
+    f'<figure>{glyph(p, "glyph xl")}<figcaption><span class="big">{p}</span></figcaption></figure>' for p in GLYPH)
 
 
 def wall_item(x, big=False):
@@ -289,7 +288,7 @@ page('index.html', 'neinainoi', f'''
 
 <section class="sec parts3" aria-label="what is neinainoi">
   <h2 class="big">what is neinainoi?</h2>{cjk("what")}
-  <p class="lead">three soft parts: nei, nai and noi. you join them on your body and build what you wear, over your clothes or on skin. take it apart. build it again.</p>
+  <p class="lead">three soft parts. join them on your body, over your clothes or on skin. take it apart. build it again.</p>
   <div class="trio">{TRIO}</div>
 </section>
 
