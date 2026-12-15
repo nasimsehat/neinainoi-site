@@ -320,7 +320,7 @@ page('index.html', 'neinainoi', f'''
 
 <section class="sec worlds-sec">
   <h2 class="huge q">which one are you?</h2>{cjk("which")}
-  <p class="lead">the same look, worn by different people, says different things. add it to your clothes or wear it alone. <a href="wall.html">see how people wear it</a></p>
+  <p class="lead">the same look, worn by different people, says different things. <a href="wall.html">see how people wear it</a></p>
   <ul class="ways">{WAYS}</ul>
 </section>
 

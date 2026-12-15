@@ -132,20 +132,20 @@
       "img": "img/001-harness.jpg",
       "by": "made by @[name]",
       "build": "harness",
-      "way": "over your clothes"
+      "way": "bold"
     },
     {
       "no": "012",
       "img": "img/004-terrace.jpg",
       "by": "made by @[name]",
       "build": "structure",
-      "way": "on skin"
+      "way": "playful"
     },
     {
       "no": "013",
       "img": "img/003-pair.jpg",
       "by": "made by @[name]",
-      "way": "covered"
+      "way": "after dark"
     },
     {
       "no": "014",
@@ -220,18 +220,6 @@
     "date": "[drop date]"
   },
   "ways": [
-    [
-      "over your clothes",
-      "on a shirt, a coat, a dress. it adds."
-    ],
-    [
-      "on skin",
-      "the piece alone."
-    ],
-    [
-      "covered",
-      "it covers what you choose."
-    ],
     [
       "bold",
       "big. seen from across the street."

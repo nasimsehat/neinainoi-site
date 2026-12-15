@@ -187,8 +187,8 @@ places not immediately obvious. Two things make that safe:
    counts (founder, 29 Nov): s 10, m 20, l 30 of each part. Counts live in app/data.json (kits[].count).
    No single parts. Kits by part type may come later, so keep the kit definition in data.
 5. **The wall** (was Worn; worlds merged into it, 29 Nov). Photos and videos from posts that tag
-   neinainoi, selected by the team. Filtered by how a look is worn: over your clothes, on skin,
-   covered, bold, playful, after dark. How posts get tagged is to be developed. No public upload.
+   neinainoi, selected by the team. Filtered by who wears it: bold, playful, after dark (founder,
+   15 Dec: where it is worn, over clothes or on skin, is said once in "what is neinainoi", not a filter). How posts get tagged is to be developed. No public upload.
 6. **Index.** The plain text view described above.
 7. **Collectibles (DECIDED name, 29 Nov).** Pieces made by brands, artists, architects and
    designers: colourways of the parts, objects for the snap, drawn parts. Each is a numbered,
