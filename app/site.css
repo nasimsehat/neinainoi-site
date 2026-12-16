@@ -459,3 +459,61 @@ body > main{flex:1 0 auto}
 }
 .bk .frame{outline:0;border:var(--line);box-sizing:border-box}
 .bk.you .frame{border:0}
+
+/* 16 dec. one size per role: every home section title is .big, every page title is .huge.
+   the exceptions that sized titles one by one are taken back. */
+.worlds-sec .q,.play-title,.join-sec .big{font-size:inherit}
+.sec>.big,.way-text>.big,.join-sec .big{font:500 clamp(40px,5.4vw,80px)/.95 var(--display)}
+.pd-info .huge{font-size:clamp(56px,7vw,120px)}
+
+/* the hero's two sideways lines sit side by side, never on top of each other */
+.cjk.vline2{flex-direction:column;gap:6px}
+
+/* which one are you: words on the left, the photograph on the right answers them */
+.worlds-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.way-text .lead{max-width:34ch}
+.ways{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.way{all:unset;cursor:pointer;font:500 clamp(40px,5.4vw,80px)/1 var(--display);letter-spacing:-.03em;color:var(--chrome);transition:color .15s}
+.way:hover,.way[aria-pressed=true]{color:var(--ink)}
+.way[aria-pressed=true]{text-decoration:underline;text-decoration-color:var(--loud);text-decoration-thickness:6px;text-underline-offset:8px}
+.way:focus-visible{outline:2px solid var(--loud);outline-offset:4px}
+.way-photo{display:block;position:relative;color:var(--ink);text-decoration:none}
+.way-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.way-photo span{position:absolute;left:0;bottom:0;background:var(--white);padding:6px 8px;font-size:12px}
+@media (max-width:760px){
+  .worlds-sec{grid-template-columns:1fr}
+  .way{font-size:44px}
+}
+
+/* shop: three quiet words choose the kit, the board shows what it builds */
+.kitpick{display:block}
+.kitpick .sizes{flex-direction:row;gap:28px;margin-bottom:20px}
+.kitpick .size,.kitpick .size[aria-pressed=true]{all:unset;cursor:pointer;font:500 clamp(28px,3vw,44px)/1 var(--display);letter-spacing:-.02em;color:var(--chrome);padding-bottom:6px;border-bottom:6px solid transparent}
+.kitpick .size:hover{color:var(--ink)}
+.kitpick .size[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--loud)}
+.kitpick .size:focus-visible{outline:2px solid var(--loud);outline-offset:4px}
+.kitpick .detail:not([hidden]){display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:24px;align-items:stretch}
+.board{border:var(--line);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-around;gap:24px;padding:24px;min-height:260px}
+.board figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.board .drawing svg{display:block}
+.board figcaption{font-size:12px}
+.kit-info{display:flex;flex-direction:column;gap:16px}
+.kit-info .pd-buy{margin-top:auto}
+/* every row the same height, whatever the drawing in it */
+.kc-parts li{height:44px;padding:0;box-sizing:border-box}
+.kc-parts li svg{max-height:36px;width:auto !important}
+@media (max-width:760px){.kitpick .detail:not([hidden]){grid-template-columns:1fr}.kitpick .sizes{gap:20px}}
+
+/* home collectibles: three across, nothing cut off */
+@media (min-width:900px){
+  .drop-sec .collabs:not(.full){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;align-items:end}
+  .drop-sec .collabs:not(.full)>*{width:100%;min-width:0}
+  .drop-sec .collabs:not(.full) .frame{width:100% !important;height:auto !important;aspect-ratio:5/7}
+  .drop-sec .collabs:not(.full) .cb.wide .frame{aspect-ratio:3/2}
+  .drop-sec .collabs:not(.full) .cb.you{width:100%;height:auto;aspect-ratio:5/7;box-sizing:border-box}
+}
+
+/* the footer wraps on a phone instead of scrolling out of sight */
+.foot{flex-wrap:wrap;overflow:visible;row-gap:12px}
+.board .drawing{width:clamp(110px,14vw,190px);height:clamp(140px,18vw,240px);display:flex;align-items:flex-end;justify-content:center}
+.way-photo img{max-height:78vh}

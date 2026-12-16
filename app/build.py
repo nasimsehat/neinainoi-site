@@ -41,11 +41,11 @@ DRAWINGS = {
     'structure': ('-5.5 -15 11 16', [('noi', -2, 0, 0), ('noi', 2, 0, 0), ('nei', -4.5, -8.5, 90), ('nai', 0, -8, 0)]),
 }
 
-NAV = [('shop', 'shop.html'), ('collectibles', 'collectibles.html'), ('the wall', 'wall.html'), ('bag', 'bag.html')]
+NAV = [('home', 'index.html'), ('shop', 'shop.html'), ('collectibles', 'collectibles.html'), ('the wall', 'wall.html'), ('bag', 'bag.html')]
 
 # Secondary lines for an Asia-first audience. To be checked by native speakers before launch.
 CJK = {
-    'descriptor': ('自己搭建的可穿戴建筑', '自分で組み立てる、着る建築'),
+    'descriptor': ('可穿戴建筑', '着る建築'),
     'what': ('什么是内耐挪？', 'ネイナイノイとは？'),  # the name: 内耐挪 nèi nài nuó (inside, lasting, moved), ネイナイノイ in katakana
     'which': ('你是哪一个？', 'あなたはどれ？'),
     'build': ('搭一个', '組んでみて'),
@@ -92,7 +92,7 @@ def drawing(name):
     return f'<svg viewBox="{box}" data-fit role="img" aria-label="a possible {e(name)}">{paths}</svg>'
 
 
-def page(file, title, body, cls='', current='', field=False):
+def page(file, title, body, cls='cobalt', current='', field=False):
     nav = ''.join(
         f'<a href="{href}"{" aria-current=page" if label == current else ""}>{label}{" <span data-bag>0</span>" if label == "bag" else ""}</a>'
         for label, href in NAV)
@@ -182,14 +182,14 @@ def field(start='', home=False):
     tools = (icon('turn', 'turn', 'data-turn') + icon('remove', 'remove', 'data-remove') + icon('clear', 'clear', 'data-clear') +
              icon('photo', 'your photo', f'for="{pid}"', 'label') + icon('nophoto', 'no photo', 'data-photo-off hidden') +
              icon('save', 'save image', 'data-save') + icon('print', 'print', 'data-print') + icon('link', 'copy link', 'data-copy'))
-    kits = ','.join(f'{k["size"]}:{k["count"]}' for k in DATA['kits'])
+    kits = ','.join(f'{k["name"]}:{k["count"]}' for k in DATA['kits'])
     adjust = ('<div class="adjust" data-adjust hidden>'
               '<label><span>piece</span><input type="range" data-piece-size min="0.3" max="1.6" step="0.01" value="1" aria-label="size of the piece"></label>'
               '<label><span>photo</span><input type="range" data-photo-size min="0.5" max="3" step="0.01" value="1" aria-label="size of your photo"></label></div>')
     return (f'<div class="field" data-field{" data-nohash" if home else ""} data-start="{start}" data-kits="{kits}">'
             f'<div class="field-in"><div class="field-stage"><input type="file" accept="image/*" data-photo-in class="hide" id="{pid}"></div>'
             f'<div class="field-side"><div class="field-parts">{parts}</div>'
-            f'<p class="mono kitneed">kit you need: <b data-out="kit">s</b></p>'
+            f'<p class="mono kitneed" data-out="kit">you need {kit_name(DATA["kits"][0])}</p>'
             f'<div class="field-low"><div class="tools" role="toolbar" aria-label="tools">{tools}</div>{adjust}</div></div></div></div>')
 
 
@@ -200,9 +200,17 @@ def look_url(l):
     return f'look-{l["no"]}.html'
 
 
+def kit_of(size):
+    return next(k for k in DATA['kits'] if k['size'] == size)
+
+
+def kit_name(k):
+    return f"kit {k['name']}"
+
+
 def look_card(l):
     return (f'<a class="look" href="{look_url(l)}"><div class="frame"><img src="{l["img"]}" alt="{e(l["alt"])}" loading="lazy"></div>'
-            f'<div class="cap"><span>no. {l["no"]} {e(l["name"])}</span><span>{e(l["price"])}</span></div></a>')
+            f'<div class="cap"><span>no. {l["no"]} {e(l["name"])}</span><span>{kit_name(kit_of(l["kit"]))}</span></div></a>')
 
 
 def kit_book(k):
@@ -223,17 +231,15 @@ def kit_book(k):
         pair = ' pair' if len(g) == 2 else ''
         items.append(f'<a class="bk{pair}" href="{href}"><div class="frame">{halves}</div><span class="mono">{e(name)}</span></a>')
     items.append('<a class="bk you" href="build.html"><div class="frame"><span>+ yours</span></div><span class="mono">build it</span></a>')
-    return f'<div class="kc-book" aria-label="what kit {k["size"]} becomes">{"".join(items)}</div>'
+    return f'<div class="kc-book" aria-label="what {kit_name(k)} becomes">{"".join(items)}</div>'
 
 
 def kit_compare(k):
-    rows = ''.join(f'<li>{glyph(p, "glyph sm")}<span>{p}</span><span class="n">{k["count"]}</span></li>' for p in GLYPH)
     s = k['size']
     return (f'<article class="kc {s}">'
-            f'<a class="kc-head" href="shop.html#kit-{s}"><span class="letter">{s}</span><span class="mono">{e(k["says"].split(". ", 1)[1])}</span></a>'
-            f'<ul class="kc-parts" aria-label="in kit {s}">{rows}</ul>'
-            f'<div class="kc-foot"><span class="mono">kit {s}</span><span class="mono">{e(k["price"])}</span></div>'
-            f'{kit_book(k)}</article>')
+            f'<a class="kc-head" href="shop.html#kit-{s}"><span class="letter">{kit_name(k)}</span><span class="mono">{e(k["says"].split(". ", 1)[1])}</span></a>'
+            f'{kit_book(k)}'
+            f'<div class="kc-foot"><span class="mono">{k["count"] * 3} parts</span><span class="mono">{e(k["price"])}</span></div></article>')
 
 
 def c_url(c):
@@ -260,9 +266,8 @@ HERO = f'''<section class="hero" aria-label="neinainoi looks">
   <div class="ph p4"><img src="{L[2]["img"]}" alt="{e(L[2]["alt"])}"></div>
   {glyph("noi", "creature c1")}
   <img class="seal" src="img/seal-red.png" alt="">
-  <a class="hero-go btn" href="#build-one">build one</a>
   <div class="name">{NAME}</div>
-  <p class="vline">wearable architecture you build yourself.</p>
+  <p class="vline">wearable architecture.</p>
   {cjk("descriptor", "cjk vline2")}
 </section>'''
 
@@ -278,7 +283,15 @@ def wall_item(x, big=False):
             f'<figcaption>no. {x["no"]}{by}</figcaption>{recipe if big else ""}</figure>')
 
 
-WAYS = ''.join(f'<li><a href="wall.html#{e(w).replace(" ", "-")}">{e(w)}</a></li>' for w, _ in DATA['ways'])
+def way_img(w):
+    return next(x for x in DATA['wall'] if x['way'] == w)
+
+
+WAYS = ''.join(f'<li><button type="button" class="way" data-way-pick="{e(w).replace(" ", "-")}" data-img="{way_img(w)["img"]}" data-no="{way_img(w)["no"]}" aria-pressed="{"true" if i == 0 else "false"}">{e(w)}</button></li>'
+               for i, (w, _) in enumerate(DATA['ways']))
+W0 = DATA['ways'][0][0]
+WAY_PHOTO = (f'<a class="way-photo" href="wall.html#{e(W0).replace(" ", "-")}" data-way-photo><img src="{way_img(W0)["img"]}" alt="a look, worn {e(W0)}" loading="lazy">'
+             f'<span class="mono">no. {way_img(W0)["no"]}, {e(W0)}</span></a>')
 HARNESS = build_code('harness')
 
 # home: the project first, the shop as its end. each section has its own composition.
@@ -292,16 +305,10 @@ page('index.html', 'neinainoi', f'''
   <div class="trio">{TRIO}</div>
 </section>
 
-<section class="sec play" id="build-one">
-  <div class="play-text"><h2 class="huge play-title">build one.</h2>{cjk("build")}
-    <p class="mono">drag the parts. tap twice to turn.</p></div>
-  {field(start=HARNESS, home=True)}
-</section>
-
-<section class="sec looks-sec">
-  <div class="vhead"><h2 class="vtitle">looks</h2>{cjk("looks", "cjk vt")}</div>
-  <div><div class="looks">{"".join(look_card(l) for l in L)}</div>
-  <p class="mono" style="margin-top:16px"><a href="shop.html">all looks</a></p></div>
+<section class="sec">
+  <h2 class="big">looks</h2>{cjk("looks")}
+  <div class="looks" style="margin-top:24px">{"".join(look_card(l) for l in L)}</div>
+  <p class="mono" style="margin-top:16px"><a href="shop.html">all looks</a></p>
 </section>
 
 <section class="sec made">
@@ -309,7 +316,7 @@ page('index.html', 'neinainoi', f'''
     <div class="frame"><span class="mono">[knitting footage: a part leaving the machine, flat, then snapped on a body]</span></div>
     <div><p class="num">[process name]</p><h2 class="big">knitted whole.</h2>{cjk("knitted")}
       <p class="mono">each part comes off the machine in one piece. no cutting, no sewing. <span class="confirm">[to confirm before launch]</span></p>
-      <p class="mono">every piece is numbered.</p></div>
+      <p class="mono">every part is numbered.</p></div>
   </div>
 </section>
 
@@ -319,16 +326,23 @@ page('index.html', 'neinainoi', f'''
 </section>
 
 <section class="sec worlds-sec">
-  <h2 class="huge q">which one are you?</h2>{cjk("which")}
+  <div class="way-text"><h2 class="big">which one are you?</h2>{cjk("which")}
   <p class="lead">the same look, worn by different people, says different things. <a href="wall.html">see how people wear it</a></p>
-  <ul class="ways">{WAYS}</ul>
+  <ul class="ways" role="group" aria-label="ways of wearing it">{WAYS}</ul></div>
+  {WAY_PHOTO}
 </section>
 
 <section class="sec wall-sec">
   <h2 class="big">the wall</h2>{cjk("wall")}
-  <p class="mono" style="margin:12px 0 24px">made by you. numbered by us. tag @nei.nai.noi. <a href="wall.html">all of it</a></p>
+  <p class="mono" style="margin:12px 0 24px">made by you. numbered by us. tag @nei.nai.noi. <a href="wall.html">see the wall</a></p>
   <div class="wall">{"".join(wall_item(x) for x in DATA["wall"])}</div>
   <div class="challenge"><span class="mono">this week</span><p class="big">{e(CH["title"])}</p><span class="mono">{e(CH["tag"])}  until {e(CH["until"])}</span></div>
+</section>
+
+<section class="sec play" id="build-one">
+  <div class="play-text"><h2 class="big">build one.</h2>{cjk("build")}
+    <p class="mono">drag the parts. tap twice to turn.</p></div>
+  {field(start=HARNESS, home=True)}
 </section>
 
 <section class="sec drop-sec">
@@ -338,16 +352,17 @@ page('index.html', 'neinainoi', f'''
 </section>
 
 <section class="sec join-sec">
-  <p class="big">get each drop early.</p>{cjk("drop")}<div style="margin-top:20px">{signup()}</div>
+  <h2 class="big">get each drop early.</h2>{cjk("drop")}<div style="margin-top:20px">{signup()}</div>
 </section>
-</main>''', cls='cobalt', field=True)
+</main>''', cls='cobalt', current='home', field=True)
 
 # look pages: everything about one look
 for l in L:
     bname = LOOK_BUILD.get(l['name'])
     code = build_code(bname) if bname else None
     draw = f'<div class="pd-draw">{drawing(bname)}</div>' if bname else '<div class="pd-draw empty mono">[drawing of this build]</div>'
-    open_build = f'<a class="btn ghost" href="build.html#{code}">open it in the field</a>' if code else ''
+    open_build = f'<a class="btn ghost" href="build.html#{code}">build it</a>' if code else ''
+    kit = kit_of(l['kit'])
     rows = ''.join(f'<li>{glyph(p, "glyph sm")}<span>{p}</span><span class="n">[_]</span></li>' for p in GLYPH)
     page(look_url(l), f'no. {l["no"]} {l["name"]}, neinainoi', f'''
 <main class="pd">
@@ -358,10 +373,10 @@ for l in L:
   <section class="pd-info">
     <p class="mono">no. {l["no"]}</p>
     <h1 class="huge">{e(l["name"])}</h1>
-    <div class="pd-buy"><span class="price">{e(l["price"])}</span><button class="btn" data-add="look {l["no"]} {e(l["name"])}">add to bag</button></div>
+    <p class="mono">made from <a href="shop.html#kit-{kit["size"]}">{kit_name(kit)}</a></p>
+    <div class="pd-buy"><span class="price">{e(kit["price"])}</span><button class="btn" data-add="{kit_name(kit)}">add {kit_name(kit)} to bag</button></div>
     <p class="mono">no size. no season. no gender.</p>
     <h2 class="mono h">what is in it</h2><ul class="kc-parts">{rows}</ul>
-    <p class="mono">comes in kit {l["kit"]}. <a href="shop.html#kit-{l["kit"]}">see kit {l["kit"]}</a></p>
     {draw}{open_build}
     <h2 class="mono h">ways to wear it</h2><p class="mono">[three ways, photographed]</p>
     <h2 class="mono h">made</h2><p class="mono">knitted whole. <span class="confirm">[to confirm]</span> numbered, with a certificate pressed with the seal.</p>
@@ -389,7 +404,7 @@ for c in DATA['collectibles']:
     <h2 class="mono h">how it fits the snap</h2><p class="mono">[which parts it joins]</p>
     <h2 class="mono h">delivery and returns</h2><p class="mono">ships to europe and the uk. [delivery time] [returns]</p>
   </section>
-</main>''', cls='acid', current='collectibles')
+</main>''', cls='cobalt', current='collectibles')
 
 # shop
 page('shop.html', 'shop, neinainoi', f'''
@@ -399,21 +414,19 @@ page('shop.html', 'shop, neinainoi', f'''
   <div class="looks" style="margin-top:40px">{"".join(look_card(l) for l in L)}</div>
 </section>
 <section class="sec" id="kits">
-  <h2 class="big" style="margin-bottom:28px">kits</h2>
+  <h2 class="big">kits</h2>
   <div class="kitpick">
-    <div class="sizes" role="group" aria-label="kit size">{"".join(f'<button class="size" data-size="{k["size"]}" aria-pressed="{"true" if k["size"] == "m" else "false"}">{k["size"]}</button>' for k in K)}</div>
+    <div class="sizes" role="group" aria-label="kit">{"".join(f'<button class="size" data-size="{k["size"]}" aria-pressed="{"true" if k["size"] == "m" else "false"}">{kit_name(k)}</button>' for k in K)}</div>
     <div>{"".join(f"""<div class="detail" id="kit-{k['size']}" data-kit="{k['size']}" {'' if k['size'] == 'm' else 'hidden'}>
-      <div class="drawing" style="outline:var(--line);outline-offset:-1.5px;display:grid;place-items:center;aspect-ratio:1">{drawing(k['becomes'][1][1])}</div>
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <p class="big">kit {k['size']}</p>
+      <div class="board" aria-label="what {kit_name(k)} can make">{''.join(f'<figure><div class="drawing">{drawing(x[1])}</div><figcaption class="mono">{e(x[1])}</figcaption></figure>' for x in k['becomes'] if x[0] == 'draw')}</div>
+      <div class="kit-info">
         <p class="mono">{e(k['says'].split('. ', 1)[1])}</p>
         <ul class="kc-parts">{''.join(f'<li>{glyph(p, "glyph sm")}<span>{p}</span><span class="n">{k['count']}</span></li>' for p in GLYPH)}</ul>
-        <p class="mono">kit {k['size']}  {e(k['price'])}</p>
-        <button class="btn" data-add="kit {k['size']}">add kit {k['size']} to bag</button>
+        <div class="pd-buy"><span class="price">{e(k['price'])}</span><button class="btn" data-add="{kit_name(k)}">add to bag</button></div>
       </div></div>""" for k in K)}</div>
   </div>
 </section>
-</main>''', cls='acid', current='shop')
+</main>''', cls='cobalt', current='shop')
 
 # collectibles: each one a product, credited to whoever made it
 page('collectibles.html', 'collectibles, neinainoi', f'''
@@ -423,7 +436,7 @@ page('collectibles.html', 'collectibles, neinainoi', f'''
   <div><h1 class="huge long">collectibles</h1>{cjk("collectibles")}<div style="height:32px"></div>
   <div class="collabs full">{"".join(collectible(c) for c in DATA["collectibles"])}{YOU}</div></div>
 </section>
-</main>''', cls='acid', current='collectibles')
+</main>''', cls='cobalt', current='collectibles')
 
 # the wall
 page('wall.html', 'the wall, neinainoi', f'''
@@ -461,9 +474,9 @@ page('bag.html', 'bag, neinainoi', f'''
 # index: plain text, every state one click away, no javascript needed
 page('all.html', 'index, neinainoi', f'''
 <main class="plain">
-  <h1 class="big">index</h1>{cjk("index")}
-  <h2>looks</h2><ul>{"".join(f'<li><a href="{look_url(l)}">no. {l["no"]} {e(l["name"])}</a><span>{e(l["price"])}</span></li>' for l in L)}</ul>
-  <h2>kits</h2><ul>{"".join(f'<li><a href="shop.html#kit-{k["size"]}">kit {k["size"]}</a><span>{e(k["parts"])}  {e(k["price"])}</span></li>' for k in K)}</ul>
+  <h1 class="huge">index</h1>{cjk("index")}
+  <h2>looks</h2><ul>{"".join(f'<li><a href="{look_url(l)}">no. {l["no"]} {e(l["name"])}</a><span>{kit_name(kit_of(l["kit"]))}</span></li>' for l in L)}</ul>
+  <h2>kits</h2><ul>{"".join(f'<li><a href="shop.html#kit-{k["size"]}">{kit_name(k)}</a><span>{e(k["parts"])}  {e(k["price"])}</span></li>' for k in K)}</ul>
   <h2>collectibles</h2><ul>{"".join(f'<li><a href="{c_url(c)}">{e(c["no"])} {e(c["title"])} by {e(c["by"])}</a><span>{e(c["price"])}</span></li>' for c in DATA["collectibles"])}<li><a href="mailto:hello@neinainoi.com">make one with us</a></li></ul>
   <h2>pages</h2><ul><li><a href="index.html">home</a></li><li><a href="shop.html">shop</a></li><li><a href="collectibles.html">collectibles</a></li><li><a href="wall.html">the wall</a></li><li><a href="build.html">build</a></li><li><a href="bag.html">bag</a></li></ul>
   <h2 id="shipping">shipping</h2><ul><li><span>europe and the uk. prices include vat and import duty. shipping is added at checkout.</span></li><li><span>[times and costs]</span></li></ul>
@@ -494,7 +507,7 @@ for f in sorted(HERE.glob('*.html')):
         notes[f.name] = found
 page('guide.html', 'guide, neinainoi', f"""
 <main class="plain">
-  <h1 class="big">guide</h1>
+  <h1 class="huge">guide</h1>
   <p class="mono">how to fill the site. for us only: not part of the website.</p>
   <h2>where things go</h2><ul>{"".join(f'<li><span>{e(k)}</span><span>{e(v)}</span></li>' for k, v in GUIDE_HOW)}</ul>
   <h2>open notes, page by page</h2>

@@ -9,7 +9,7 @@ neinainoi is a brand of wearable architecture. It sells three reconfigurable fab
 that the wearer joins with connectors to build garments, harnesses and body structures.
 The pieces are worn on their own or over other clothes.
 
-- Descriptor (DECIDED): "wearable architecture you build yourself."
+- Descriptor (DECIDED, 16 Dec, was "wearable architecture you build yourself."): "wearable architecture."
 - Short signature (DECIDED): "build yourself." Used on a card inside the packaging.
 - Character: severe and precise as an object, playful in use, can be kinky. References are
   Rick Owens and Matieres Fecales. Never cute, never streetwear.
@@ -58,11 +58,14 @@ and the older rules below disagree, this block wins.
 - The seal: the red stamped mark (stamp red #C81E14, cinnabar #CE2A1D on the seal board).
   Red appears only inside the seal. Pressed, not printed. Black and clean versions exist.
 - One loud colour per drop, never two at once: pink #F2357D, acid #C6F034 or cobalt #2238D6.
-  The website home and the holding page use cobalt (it sets off the red seal; Ikko Tanaka for
+  Every page of the website and the holding page use cobalt (one colour across the site, 16 Dec) (it sets off the red seal; Ikko Tanaka for
   Issey Miyake as reference).
 - The three parts have letters: nei I, nai U, noi Y, drawn the way they stand (arch up, legs
   down; founder rotated U and Y back, 29 Nov). Always drawn at
   one shared scale so every line has the same thickness.
+- Title sizes (DECIDED 16 Dec): one size per role. Every home section title `.big`, every page
+  title `.huge` (`.long` only to fit a long word). The hero wordmark and the drop number are the only
+  graphic exceptions.
 - Type: Unbounded (display, lowercase, tight, statements only), Geist (everything people
   read), Geist Mono (numbers, captions, credits, often set vertically).
 - The name is always the drawn wordmark (vector, from the website draft), never typed.
@@ -178,13 +181,16 @@ places not immediately obvious. Two things make that safe:
 ### Sections
 
 1. **Field (home).** The snap grid with loose parts. Building is the navigation.
-2. **Looks.** Named configurations made by neinainoi. Each has a name, photographs, a
-   recipe (for example 4 nei, 12 nai, 7 noi) and a price. A look is the main thing sold.
+2. **Looks.** Named configurations made by neinainoi. Each has a name, photographs and the kit
+   that builds it (DECIDED 16 Dec: looks are not sold; kits are. A look shows its kit, never a price).
 3. **Builder.** The visitor makes their own look on the grid, sees the live part count
    and price, and buys exactly that. This is the Field with a cart attached.
 4. **Parts.** More parts, sold only in kits. DECIDED for now: a kit is a set of all three
-   parts in equal numbers, in sizes s, m and l, named by the letter only (never "small"). Placeholder
-   counts (founder, 29 Nov): s 10, m 20, l 30 of each part. Counts live in app/data.json (kits[].count).
+   parts in equal numbers. Placeholder counts (founder, 16 Dec): 5, 10 and 15 of each part. A kit is
+   named by the number of parts in the box: kit 15, kit 30, kit 45 (letters read as part drawings;
+   capitals break the lowercase rule). Internal keys stay s, m, l. Counts and names live in
+   app/data.json (kits[].count, kits[].name). The home page shows only name, what it makes, photo,
+   drawing and price; part counts and glyphs are on the shop only.
    No single parts. Kits by part type may come later, so keep the kit definition in data.
 5. **The wall** (was Worn; worlds merged into it, 29 Nov). Photos and videos from posts that tag
    neinainoi, selected by the team. Filtered by who wears it: bold, playful, after dark (founder,

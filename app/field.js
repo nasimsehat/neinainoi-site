@@ -39,7 +39,7 @@
   };
 
   function mount(root) {
-    const W = 28, H = 18, TOP = -15; // the view, in w; the floor sits near the bottom
+    const W = 28, H = 18, TOP = -16.5; // the view, in w; the floor sits near the bottom
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', `${-W / 2} ${TOP} ${W} ${H}`);
     svg.setAttribute('class', 'field-svg'); svg.setAttribute('role', 'application');
@@ -88,7 +88,7 @@
       // the smallest kit that holds this build: a kit has the same number of each part
       const most = Math.max(0, ...['nei', 'nai', 'noi'].map((p) => build.filter((q) => q.p === p).length));
       const fit = KITS.find(([, n]) => n >= most);
-      if (out('kit')) out('kit').textContent = fit ? fit[0] : `more than ${KITS[KITS.length - 1][0]}`;
+      if (out('kit')) out('kit').textContent = fit ? `you need kit ${fit[0]}` : `you need more than kit ${KITS[KITS.length - 1][0]}`;
       const code = toCode(build);
       if (!home) history.replaceState(null, '', build.length ? '#' + code : location.pathname);
       root.dataset.code = code;

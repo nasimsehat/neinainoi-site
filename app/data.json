@@ -1,5 +1,5 @@
 {
-  "note": "Content for the private preview. [€ ] is a placeholder until the founder sets prices. Kit counts 10/20/30 are placeholders (founder, 29 Nov).",
+  "note": "Content for the private preview. [€ ] is a placeholder until the founder sets prices. Kit counts 5/10/15 of each part are placeholders (founder, 16 Dec); a kit is named by the parts in the box (kit 15, 30, 45).",
   "looks": [
     {
       "no": "001",
@@ -38,7 +38,7 @@
     {
       "size": "s",
       "says": "small. collars, cuffs, belts, headpieces.",
-      "parts": "10 nei 10 nai 10 noi",
+      "parts": "5 nei 5 nai 5 noi",
       "price": "[€ ]",
       "becomes": [
         [
@@ -64,12 +64,13 @@
           "headpiece"
         ]
       ],
-      "count": 10
+      "count": 5,
+      "name": "15"
     },
     {
       "size": "m",
       "says": "medium. harnesses, tops, skirts, masks.",
-      "parts": "20 nei 20 nai 20 noi",
+      "parts": "10 nei 10 nai 10 noi",
       "price": "[€ ]",
       "becomes": [
         [
@@ -96,12 +97,13 @@
           "skirt"
         ]
       ],
-      "count": 20
+      "count": 10,
+      "name": "30"
     },
     {
       "size": "l",
       "says": "large. dresses, coats, structures.",
-      "parts": "30 nei 30 nai 30 noi",
+      "parts": "15 nei 15 nai 15 noi",
       "price": "[€ ]",
       "becomes": [
         [
@@ -123,7 +125,8 @@
           "structure"
         ]
       ],
-      "count": 30
+      "count": 15,
+      "name": "45"
     }
   ],
   "wall": [

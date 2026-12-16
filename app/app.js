@@ -112,6 +112,18 @@
     done.hidden = false;
   });
 
+  // which one are you: each word shows how it is worn, the photograph opens the wall at that word
+  const photo = document.querySelector('[data-way-photo]');
+  document.querySelectorAll('[data-way-pick]').forEach((b) => {
+    const pick = () => {
+      document.querySelectorAll('[data-way-pick]').forEach((o) => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+      const img = photo.querySelector('img'), w = b.textContent;
+      img.src = b.dataset.img; img.alt = `a look, worn ${w}`;
+      photo.querySelector('span').textContent = `no. ${b.dataset.no}, ${w}`; photo.href = `wall.html#${b.dataset.wayPick}`;
+    };
+    b.addEventListener('mouseenter', pick); b.addEventListener('focus', pick); b.addEventListener('click', pick);
+  });
+
   // the seal follows the page once the first screen has passed; it takes you back to the top
   const top = document.querySelector('.totop');
   if (top) {
