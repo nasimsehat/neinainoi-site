@@ -4,7 +4,7 @@ import html
 import pathlib
 import random
 
-from script import LETTERS, PERSIAN, count, layout, svg_parts, width, word
+from script import LETTERS, PERSIAN, P_VAV2, count, layout, svg_parts, width, word
 
 HERE = pathlib.Path(__file__).resolve().parent
 INK, WHITE, CHROME, LOUD, GREY = '#0A0A0B', '#EEF0F2', '#C7CBD1', '#2238D6', '#6B7078'
@@ -349,15 +349,16 @@ figcaption{{font:400 13px/1.45 "Geist Mono";margin-top:8px;max-width:80ch}}figca
 .buy{{display:flex;gap:16px;align-items:center;font:400 14px "Geist Mono"}}.btn{{background:{INK};color:{WHITE};padding:12px 16px}}
 @media (max-width:700px){{.sk2{{grid-template-columns:1fr}}}}
 </style></head><body>
+<nav style="font:400 13px 'Geist Mono';margin:0 0 28px">the script · <a href="world.html" style="color:inherit">world</a></nav>
 <h1>sketch board</h1>
 <p class="lead">a script made of the three parts. every letter here is nei, nai or noi, one limb wide, from the real outlines, at quarter turns; v, x, z and a few persian strokes take an eighth turn. m and w share a leg because the legs are 4w apart. the bar that runs out of a and e is the persian keshide. the dots are the buttons. it lives in the image layer only: titles, fields, things people make. prices, kits and the menu stay plain.</p>
 <figure><div class="art">{svg(1280, 520, big('abcdefghijklm', 40, 150, 7.6) + big('nopqrstuvwxyz', 40, 300, 7.6) + big('write back.', 40, 450, 7.6), label='the latin alphabet')}</div><figcaption><b>the latin alphabet</b>, all twenty six. <span>o is tall: an arch over a bowl.</span></figcaption></figure>
-<figure style="margin-top:28px"><div class="art">{persian_chart()}</div><figcaption><b>the persian alphabet</b>, all thirty two, isolated forms. <span>[a first study: the joined forms, and every letter's balance, are yours to correct]</span></figcaption></figure>
+<figure style="margin-top:28px"><div class="art">{persian_chart()}</div><figcaption><b>the persian alphabet</b>, all thirty two, isolated forms. <span>your corrections are in: sin, shin, sad and zad have a nei on the line joining the teeth or the loop to the bowl; mim is one piece, its tail dropping from the loop; ta and za have the stem at the far left tip. vav is mim mirrored, below with the alternate that leans back like a 9. [joined forms are yours to correct]</span></figcaption></figure>
+<figure style="margin-top:28px"><div class="art">{svg(1280, 300, wu('و', 380 / 7, 170 / 7, 7, rtl=True) + text(420, 270, 'و  mim mirrored', 13, anchor='middle') + f'<g transform="translate(760 170) scale(7)">{svg_parts(P_VAV2)}</g>' + text(800, 270, 'و  leaning back, like a 9', 13, anchor='middle'), label='two forms of vav')}</div><figcaption><b>vav, two ways.</b> <span>which one?</span></figcaption></figure>
 {group('A', 'the word is the title', 'one built word per section, large, cut by the page. the plain title sits small beside it, so it is still read in a second.', A, 'wide')}
 {group('B', 'dense and empty', 'each page gets one black mass of words, like the tehran posters that fill the sheet. everything else is japanese air.', B, 'page')}
 {group('B', 'further: the page is a letter', 'the mass is not random words any more. it is a letter from us to the person reading, and it is meant to be read.', B2, 'page').replace('<b>B', '<b>B').replace('>B1<', '>B6<').replace('>B2<', '>B7<').replace('>B3<', '>B8<').replace('>B4<', '>B9<').replace('>B5<', '>B10<')}
 {group('P', 'persian calligraphy, built', 'one letter repeated over and over, the way the posters you sent repeat a single stroke until it becomes a texture.', E, 'page')}
-{group('C', 'write with the parts', 'people spell a word or a name with parts and save it. the count tells them which kit writes it. private preview only, because it shows how the system works.', C, 'phone')}
 </body></html>'''
 (HERE / 'index.html').write_text(page)
 print('written', len(page))

@@ -57,18 +57,22 @@ P_BOAT = [bar(0, -0.5)]
 P_JIM = [bar(0, -0.5), ('nai', 5, 1.5, 3)]
 P_DAL = [('nai', 0.5, -2, 1)]
 P_RE = [('nei', D + 0.5, -1, 2.5)]
-P_SIN = [('nai', 2.5, 0, 2), ('nai', 6.5, -5, 2), ('nai', 10.5, -5, 2)]
+# the bowl sits under the line; a nei laid on the line joins it to the teeth or the loop (founder, 16 dec)
+P_BOWL = [('nai', 2.5, 0, 2)]
+P_JOIN = [bar(4, -0.5)]
+P_SIN = P_BOWL + P_JOIN + [('nai', 15, -5, 2), ('nai', 19, -5, 2)]
 P_LOOP = [('nai', 5.5, -2.5, 1), ('nai', 5.5, -2.5, 3)]
-P_SAD = [('nai', 2.5, 0, 2)] + [('nai', 9.5, -2.5, 1), ('nai', 9.5, -2.5, 3)]
-P_TA = P_LOOP + [('nei', 2.5, -0.5, 0)]
+P_SAD = P_BOWL + P_JOIN + [('nai', 14.5, -2.5, 1), ('nai', 14.5, -2.5, 3)]
+P_TA = P_LOOP + [('nei', 1, -2.5, 0)]          # the stem rises from the loop's far left tip
 P_AIN = [('nai', 5, -7, 3), ('nai', 5, -3, 3)]
 P_FA = [bar(0, -0.5), ('nai', 6.5, -0.5, 0)]
 P_QAF = [('nai', 2.5, 0, 2), ('nai', 6.5, 0, 0)]
 P_KAF = [('nei', 8.5, 0, 0), bar(0, -0.5), ('nei', 8.5, -9, 2.5)]
 P_LAM = [('nei', 4.5, 0, 0), ('nai', 2.5, 0, 2)]
-P_MIM = P_LOOP + [('nei', 0.5, 9, 0)]
+P_MIM = P_LOOP + [('nei', 1, 6.5, 0)]          # the tail drops from the same tip: one piece
 P_NUN = [('nai', 2.5, -5, 2)]
-P_VAV = [('nai', 6.5, 0, 0), ('nei', 4.5 + 0.35, 0, 2.5)]
+P_VAV = P_LOOP + [('nei', 10, 6.5, 0)]         # mim mirrored: the tail drops from the right tip
+P_VAV2 = P_LOOP + [('nei', 10 - D, -2.5 + D, 0.5)]   # alternate: the tail leans back under the loop, like a 9
 P_HE = [('nai', 2.5, -5, 0), ('nai', 2.5, -5, 2)]
 P_YE = [('nai', 5, -6.5, 1), ('nai', 5, -2.5, 3)]
 
@@ -92,12 +96,12 @@ PERSIAN = {
     'ر': (P_RE, D + 1, []),
     'ز': (P_RE, D + 1, dots([D], -3)),
     'ژ': (P_RE, D + 1, dots([D - 1, D + 0.5], -3) + dots([D - 0.25], -4.5)),
-    'س': (P_SIN, 13, []),
-    'ش': (P_SIN, 13, dots([6.5, 8.5], -7) + dots([7.5], -8.5)),
-    'ص': (P_SAD, 15, []),
-    'ض': (P_SAD, 15, dots([9.5], -7)),
-    'ط': (P_TA, 11, []),
-    'ظ': (P_TA, 11, dots([6.5], -7)),
+    'س': (P_SIN, 21.5, []),
+    'ش': (P_SIN, 21.5, dots([16, 18], -7) + dots([17], -8.5)),
+    'ص': (P_SAD, 19.5, []),
+    'ض': (P_SAD, 19.5, dots([14.5], -7)),
+    'ط': (P_TA, 10.5, []),
+    'ظ': (P_TA, 10.5, dots([5.5], -6.5)),
     'ع': (P_AIN, 5, []),
     'غ': (P_AIN, 5, dots([3], -11)),
     'ف': (P_FA, 9, dots([6.5], -7)),
@@ -105,9 +109,9 @@ PERSIAN = {
     'ک': (P_KAF, 9, []),
     'گ': (P_KAF + [('nei', 8.5, -11, 2.5)], 9, []),
     'ل': (P_LAM, 5, []),
-    'م': (P_MIM, 11, []),
+    'م': (P_MIM, 10.5, []),
     'ن': (P_NUN, 5, dots([2.5], -7.5)),
-    'و': (P_VAV, 9, []),
+    'و': (P_VAV, 10.5, []),
     'ه': (P_HE, 5, []),
     'ی': (P_YE, 10, dots([4, 6], 1.5)),
 }
