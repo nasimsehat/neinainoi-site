@@ -235,9 +235,12 @@ def kit_book(k):
 
 
 def kit_compare(k):
-    """The home row: the size, what it makes, the price. The detail is on the shop."""
-    return (f'<a class="kr" href="shop.html#kit-{k["size"]}"><span class="kn">{e(k["name"])}</span>'
-            f'<span class="kd">{e(k["says"].split(". ", 1)[1])}</span><span class="kp mono">{e(k["price"])}</span></a>')
+    """Home: the size, what it makes, its photographs and drawings, the price. Contents are on the shop."""
+    s = k['size']
+    return (f'<article class="kc {s}">'
+            f'<a class="kc-head" href="shop.html#kit-{s}"><span class="letter">{e(k["name"])}</span><span class="mono">{e(k["says"].split(". ", 1)[1])}</span></a>'
+            f'{kit_book(k)}'
+            f'<div class="kc-foot"><span class="mono">{e(k["price"])}</span></div></article>')
 
 
 def c_url(c):
@@ -320,7 +323,7 @@ page('index.html', 'neinainoi', f'''
 
 <section class="sec">
   <h2 class="big">kits</h2>{cjk("kits")}
-  <div class="krow">{"".join(kit_compare(k) for k in K)}</div>
+  <div class="compare">{"".join(kit_compare(k) for k in K)}</div>
   <p class="mono krow-more"><a href="shop.html#kits">see what each one builds</a></p>
 </section>
 

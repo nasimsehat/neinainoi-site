@@ -189,8 +189,8 @@ places not immediately obvious. Two things make that safe:
    parts in equal numbers. Placeholder counts (founder, 16 Dec): 5, 10 and 15 of each part. Kits are
    named S, M, L in capitals (founder, 16 Dec): the one named exception to the lowercase rule, set in
    Geist, never in the display face. Internal keys stay s, m, l. Counts and names live in
-   app/data.json (kits[].count, kits[].name). The home page shows one row: the size, what it makes, the
-   price. Photos, drawings, part counts and glyphs are on the shop only.
+   app/data.json (kits[].count, kits[].name). The home page shows per kit: the size, what it makes, its
+   photographs and drawings, the price. Part counts and glyphs are on the shop only.
    No single parts. Kits by part type may come later, so keep the kit definition in data.
 5. **The wall** (was Worn; worlds merged into it, 29 Nov). Photos and videos from posts that tag
    neinainoi, selected by the team. Filtered by who wears it: bold, playful, after dark (founder,

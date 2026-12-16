@@ -4,7 +4,7 @@ import html
 import pathlib
 import random
 
-from script import LETTERS, count, layout, svg_parts, width, word
+from script import LETTERS, PERSIAN, count, layout, svg_parts, width, word
 
 HERE = pathlib.Path(__file__).resolve().parent
 INK, WHITE, CHROME, LOUD, GREY = '#0A0A0B', '#EEF0F2', '#C7CBD1', '#2238D6', '#6B7078'
@@ -94,10 +94,11 @@ A.append(('内, built', 'nei in chinese is 内: a frame of three nei, one noi in
               + vtext(560, 70, '内耐挪', 22, INK, 'body') + vtext(600, 70, 'ネイナイノイ', 22, INK, 'body')
               + text(720, 380, 'what is neinainoi?', 22, 'body', weight=500) + cjk(720, 406, '什么是内耐挪？', 'ネイナイノイとは？')
               + text(720, 450, 'three parts. one limb wide. worn as you build them.', 13), label='nei as 内')))
-three = (f'<g transform="translate(120 400) scale(40)">{svg_parts([("nai", 2.5, 0, 0)])}</g>'
-         f'<g transform="translate(520 400) scale(40)">{svg_parts([("nai", 2.5, -5, 2)], [(2.5, -7.5)])}</g>'
-         f'<g transform="translate(980 440) scale(30)">{svg_parts([("nei", -4.5, 0, 0), ("nei", 4.5, 0, 0), ("nei", -4.5, -9, 1), ("noi", 0, -1.5, 0)])}</g>')
-A.append(('one part, three scripts', 'nai standing is n. nai hanging, with a button over it, is the persian ن. three nei and a noi are 内. [ن is a letter study: words in persian are yours to write]',
+S5 = 32   # one scale: every part keeps its width and its length
+three = (f'<g transform="translate(140 440) scale({S5})">{svg_parts([("nai", 2.5, 0, 0)])}</g>'
+         f'<g transform="translate(540 440) scale({S5})">{svg_parts([("nai", 2.5, -5, 2)], [(2.5, -7.5)])}</g>'
+         f'<g transform="translate(980 440) scale({S5})">{svg_parts([("nei", -4.5, 0, 0), ("nei", 4.5, 0, 0), ("nei", -4.5, -9, 1), ("noi", 0, -1.5, 0)])}</g>')
+A.append(('one part, three scripts', 'drawn at one scale, so every part keeps its width and length. nai standing is n. nai hanging, with a button over it, is the persian ن. three nei and a noi are 内. [ن is a letter study: words in persian are yours to write]',
           svg(W, H, three + text(220, 500, 'n', 13, anchor='middle') + text(620, 500, 'ن  nun', 13, anchor='middle')
               + text(980, 500, '内  nei', 13, anchor='middle'), label='n, nun, nei')))
 
@@ -147,22 +148,166 @@ C.append(('the weekly word', 'a challenge for the wall: the week has one word. p
               + text(24, 406, f'{used}. kit {k}.', 13) + photo(24, 450, 342, 280, '003-pair.jpg'), label='the weekly word')))
 
 # ---------- the kits row on home, and the kit in the shop ----------
-KITS = [('S', 'collars, cuffs, belts, headpieces.'), ('M', 'harnesses, tops, skirts, masks.'), ('L', 'dresses, coats, structures.')]
-row = ''.join(f'<a class="kr"><span class="kn">{n}</span><span class="kd">{d}</span><span class="kp">[€ ]</span></a>' for n, d in KITS)
-HOME_KITS = f'''<div class="mock"><h3 class="mbig">kits</h3><p class="mcjk">套装　キット</p>
-<div class="krow">{row}</div><p class="mmono"><a>see what each one builds</a></p></div>'''
+
+def wu(text, xu, yu, s, colour=INK, rtl=False):
+    """a word placed in units of w at scale s (word() itself takes outer coordinates)."""
+    return word(text, xu * s, yu * s, s, colour, rtl=rtl)
 
 
-def tiny(build):
-    from script import PARTS  # noqa
-    return build
+# ---------- B, further: the page is a letter ----------
+LETTER = ('dear you. we made three parts. a bar an arch and a fork. they join. what you build you wear. '
+          'we number every one. some of you wear it bold. some playful. some after dark. write back.')
 
 
-SHOP = f'''<div class="mock shopk"><h3 class="mbig">kits</h3>
-<div class="tabs"><b>S</b><b class="on">M</b><b>L</b></div>
-<div class="sk2"><div class="brd">{''.join(f'<figure><img src="img/{s}" alt=""><figcaption>{n}</figcaption></figure>' for s, n in [('001-harness.jpg', 'harness'), ('003-pair.jpg', 'top'), ('002-column.jpg', 'skirt')])}</div>
-<div class="inf"><p class="kd">harnesses, tops, skirts, masks.</p><ul><li><span>nei</span><span>10</span></li><li><span>nai</span><span>10</span></li><li><span>noi</span><span>10</span></li></ul>
-<p class="buy"><span>[€ ]</span><span class="btn">add kit M to bag</span></p></div></div></div>'''
+def wrap(text, maxw, rtl=False):
+    out, cur = [], ''
+    for wd in text.split(' '):
+        nxt = (cur + ' ' + wd).strip()
+        if cur and width(nxt, rtl) > maxw:
+            out.append(cur)
+            cur = wd
+        else:
+            cur = nxt
+    return out + ([cur] if cur else [])
+
+
+def rows(lines, x, y, s, step, colour=INK, rtl=False, right=None, hi=None):
+    out = []
+    for i, ln in enumerate(lines):
+        c = LOUD if hi and hi in ln else colour
+        lx = (right - width(ln, rtl) * s) if right is not None else x
+        out.append(wu(ln, lx / s, (y + i * step * s) / s, s, c, rtl=rtl))
+    return ''.join(out)
+
+
+W, H = 1280, 800
+B2 = []
+L6 = wrap(LETTER, 150)
+B2.append(('the letter', 'the page is a letter from us, written in parts, line by line. the plain words run small in the margin. the seal signs it.',
+           svg(W, H, rows(L6, 60, 130, 4.6, 17.5) + seal(1040, 600, 150)
+               + ''.join(text(1010, 120 + i * 20, ln, 12) for i, ln in enumerate(__import__('textwrap').wrap(LETTER, 34))),
+               label='a letter in parts')))
+rnd = random.Random(21)
+dense = []
+for i in range(14):
+    ind = rnd.uniform(0, 60)
+    dense.append((ind, wrap(LETTER * 2, rnd.uniform(200, 250))[i % 6]))
+B2.append(('the letter, dense', 'the same letter written again and again, line on line, each line its own length, like a hand that does not stop. one line in the loud colour: write back.',
+           svg(W, H, ''.join(wu(ln, (30 + ind * 3.4) / 3.4, (70 + k * 52) / 3.4, 3.4, LOUD if k == 9 else INK)
+                             for k, (ind, ln) in enumerate(dense[:9] + [(10, 'write back.')] + dense[9:13])), label='a dense letter')))
+pers = ['ن ی ن ی ن ی ن ی ن ی ن ی', 'ا ا ا ا ا ا ا ا ا ا ا ا ا ا ا ا ا ا ا', 'س س س س س س س', 'ه ه ه ه ه ه ه ه ه ه ه ه ه ه']
+both = ''
+lat = wrap(LETTER, 140)
+for k in range(8):
+    y = 90 + k * 86
+    if k % 2 == 0:
+        both += wu(lat[k // 2], 40 / 4.2, y / 4.2, 4.2)
+    else:
+        ln = pers[k // 2]
+        both += wu(ln, (1240 - width(ln, True) * 4.2) / 4.2, y / 4.2, 4.2, rtl=True)
+B2.append(('two hands', 'english lines from the left, persian lines from the right, taking turns like two people writing to each other. [the persian lines repeat single letters: joined words are yours to write]',
+           svg(W, H, both, label='english and persian lines in turn')))
+
+
+def around(text, x0, y0, x1, s, step, hole, n):
+    """Lines that run round a photograph: a line that meets the hole breaks and goes on after it."""
+    words, k, out = (text + ' ') * 6, 0, []
+    stream = words.split(' ')
+    hx0, hy0, hx1, hy1 = hole
+    for r in range(n):
+        y = y0 + r * step * s
+        segs = [(x0, x1)] if not (hy0 - 6 * s < y < hy1 + 10 * s) else [(x0, hx0 - 20), (hx1 + 20, x1)]
+        for a, b in segs:
+            cur = ''
+            while k < len(stream):
+                nxt = (cur + ' ' + stream[k]).strip()
+                if width(nxt) * s > b - a:
+                    break
+                cur, k = nxt, k + 1
+            if cur:
+                out.append(wu(cur, a / s, y / s, s))
+    return ''.join(out)
+
+
+hole = (470, 150, 810, 640)
+B2.append(('the letter round the body', 'the words run round the photograph and close in on it, the way a garment closes round the body.',
+           svg(W, H, around(LETTER, 40, 70, 1240, 3.6, 13, hole, 16) + photo(hole[0], hole[1], hole[2] - hole[0], hole[3] - hole[1], '002-column.jpg'),
+               label='words around a photograph')))
+B2.append(('write back', 'the signup is the end of the letter. as you type your name, it is written in parts below the line.',
+           svg(W, H, rows(['write back.'], 80, 260, 9, 0) + f'<rect x="80" y="380" width="460" height="48" fill="none" stroke="{INK}"/>'
+               + text(96, 410, 'lou', 15, 'body') + f'<rect x="540" y="380" width="120" height="48" fill="{INK}"/>' + text(600, 410, 'send', 13, fill=WHITE, anchor='middle')
+               + wu('lou', 80 / 9, 600 / 9, 9, LOUD) + seal(1020, 560, 170), label='write back')))
+
+# ---------- persian calligraphy, built: one letter, over and over ----------
+W, H = 1280, 800
+E = []
+s = 7
+nun = ''
+for col, x in enumerate([180, 330, 620, 770]):
+    for r in range(11):
+        nun += wu('ن', x / s, (70 + r * 9.2 * s + (col % 2) * 4.6 * s) / s, s, rtl=True)
+alef_col = ''.join(svg_parts([('nei', 66, -9 * k + 115, 0) for k in range(14)]) for _ in [0])
+E.append(('ن, stacked', 'nun on nun down the page, the columns half a letter out of step; one long alef of nei, end to end, runs between them.',
+          svg(W, H, nun + f'<g transform="scale({s})">{svg_parts([("nei", 1010 / s, 800 / s - 9 * k, 0) for k in range(13)])}</g>', label='nun stacked')))
+rnd = random.Random(5)
+hang = ''
+s = 3.2
+line = 'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی'
+hang += wu(line, (1240 - width(line, True) * s) / s, 120 / s, s, rtl=True)
+hp = []
+for k in range(60):
+    x = rnd.uniform(1240 - width(line, True) * s, 1240) / s
+    n = rnd.choice([1, 1, 2, 3, 4, 6, 8, 12, 16])
+    hp += [('nei', x, 126 / s + 9 * (j + 1), 0) for j in range(n)]
+hang += f'<g transform="scale({s})">{svg_parts(hp)}</g>'
+E.append(('the alphabet, hanging', 'the thirty two letters in one line, and nei hanging from it, one to sixteen long, like threads from a hem.',
+          svg(W, H, hang, label='letters with hanging lines')))
+s = 4.4
+rib = ''
+for r in range(13):
+    off = (r % 2) * 2
+    teeth = [('nai', (30 / s) + off + 4 * k, (70 + r * 55) / s, 2) for k in range(int((1220 / s) / 4))]
+    rib += f'<g transform="scale({s})">{svg_parts(teeth, [(30 / s + off + 2 + 4 * k, (70 + r * 55) / s - 2) for k in range(0, 70, 7)] if r % 3 == 1 else [])}</g>'
+E.append(('س, a rib', 'the teeth of sin, repeated without end. row on row they become a rib knit; every third row carries the dots of shin.',
+          svg(W, H, rib, label='sin teeth as rib')))
+s = 4.8
+waves = ''
+from script import PERSIAN as _P
+ye_parts, ye_dots = _P['ی'][0], _P['ی'][2]
+for r in range(11):
+    pp, dd = [], []
+    for k in range(40):
+        ox = (10 - (r % 2) * 3.5) + k * 6.5          # each ye starts inside the last one's swing
+        pp += [(p, ox + x, y, q) for p, x, y, q in ye_parts]
+        dd += [(ox + x, y) for x, y in ye_dots]
+    waves += f'<g transform="translate(0 {70 + r * 66}) scale({s})">{svg_parts(pp, dd, LOUD if r == 6 else INK)}</g>'
+E.append(('ی, waves', 'ye after ye, each swing laid on the last, the page moving like water. one row in the loud colour.',
+          svg(W, H, waves, label='ye waves')))
+rnd = random.Random(8)
+s = 4
+loops = []
+for k in range(900):
+    x, y = rnd.uniform(-60, 60), rnd.uniform(-60, 60)
+    if x * x + y * y < 55 * 55:
+        r = rnd.choice([0, 1])
+        loops += [('nai', 640 / s + x, 400 / s + y, r), ('nai', 640 / s + x, 400 / s + y, r + 2)]
+E.append(('ه, a knot', 'he is a loop. hundreds of them, standing and lying, packed into one round knot.',
+          svg(W, H, f'<g transform="scale({s})">{svg_parts(loops)}</g>', label='a knot of loops')))
+s = 7
+col = ''.join(wu('ع', 300 / s, (60 + 10.5 * s * r + 10 * s) / s, s, rtl=True) for r in range(7))
+nei_c = ''.join(f'<g transform="translate(640 {120 + r * 12 * s}) scale({s})">{svg_parts([("nei", -4.5, 0, 0), ("nei", 4.5, 0, 0), ("nei", -4.5, -9, 1), ("noi", 0, -1.5, 0)])}</g>' for r in range(6))
+lat_c = ''.join(wu(ch, 960 / s, (130 + r * 14 * s) / s, s) for r, ch in enumerate('nainoi'))
+E.append(('three scripts, three columns', 'ain stacked, 内 stacked, and nai noi read downwards: persian, chinese and english, each a column, each made of the same three parts.',
+          svg(W, H, col + nei_c + lat_c, label='three columns')))
+
+def persian_chart():
+    s, out, x, y = 5.6, [], 1240, 110
+    for ch, (ps, wd, dd) in PERSIAN.items():
+        if x - wd * s < 40:
+            x, y = 1240, y + 150
+        out.append(wu(ch, (x - wd * s) / s, y / s, s, rtl=True) + text(x - wd * s / 2, y + 66, ch, 15, 'body', GREY, 'middle'))
+        x -= wd * s + 44
+    return svg(1280, y + 110, ''.join(out), label='the persian alphabet')
 
 
 def group(letter, title, intro, items, cls):
@@ -205,14 +350,14 @@ figcaption{{font:400 13px/1.45 "Geist Mono";margin-top:8px;max-width:80ch}}figca
 @media (max-width:700px){{.sk2{{grid-template-columns:1fr}}}}
 </style></head><body>
 <h1>sketch board</h1>
-<p class="lead">a script made of the three parts. every letter here is nei, nai or noi, at quarter turns, one limb wide, from the real outlines. m and w share a leg because the legs are 4w apart. the bar that runs out of a and e is the persian keshide. it lives in the image layer only: titles, fields, things people make. prices, kits and the menu stay plain.</p>
-<p class="note">the alphabet so far: a b c d e h i l m n o p t u w y. letters that cannot be made at quarter turns yet (f g j k r s v x z) are left out on purpose; the words are chosen from what exists. drawn by your hand, or with a short nei, the rest follows.</p>
-<figure style="margin-top:28px"><div class="art">{svg(1280, 230, big('abcdehilmnoptuwy', 40, 170, 9.6), label='the alphabet')}</div></figure>
+<p class="lead">a script made of the three parts. every letter here is nei, nai or noi, one limb wide, from the real outlines, at quarter turns; v, x, z and a few persian strokes take an eighth turn. m and w share a leg because the legs are 4w apart. the bar that runs out of a and e is the persian keshide. the dots are the buttons. it lives in the image layer only: titles, fields, things people make. prices, kits and the menu stay plain.</p>
+<figure><div class="art">{svg(1280, 520, big('abcdefghijklm', 40, 150, 7.6) + big('nopqrstuvwxyz', 40, 300, 7.6) + big('write back.', 40, 450, 7.6), label='the latin alphabet')}</div><figcaption><b>the latin alphabet</b>, all twenty six. <span>o is tall: an arch over a bowl.</span></figcaption></figure>
+<figure style="margin-top:28px"><div class="art">{persian_chart()}</div><figcaption><b>the persian alphabet</b>, all thirty two, isolated forms. <span>[a first study: the joined forms, and every letter's balance, are yours to correct]</span></figcaption></figure>
 {group('A', 'the word is the title', 'one built word per section, large, cut by the page. the plain title sits small beside it, so it is still read in a second.', A, 'wide')}
 {group('B', 'dense and empty', 'each page gets one black mass of words, like the tehran posters that fill the sheet. everything else is japanese air.', B, 'page')}
+{group('B', 'further: the page is a letter', 'the mass is not random words any more. it is a letter from us to the person reading, and it is meant to be read.', B2, 'page').replace('<b>B', '<b>B').replace('>B1<', '>B6<').replace('>B2<', '>B7<').replace('>B3<', '>B8<').replace('>B4<', '>B9<').replace('>B5<', '>B10<')}
+{group('P', 'persian calligraphy, built', 'one letter repeated over and over, the way the posters you sent repeat a single stroke until it becomes a texture.', E, 'page')}
 {group('C', 'write with the parts', 'people spell a word or a name with parts and save it. the count tells them which kit writes it. private preview only, because it shows how the system works.', C, 'phone')}
-<section><h2>kits on home, new</h2><p class="intro">the title once. then one quiet row: the size, what it makes, the price. no photographs (the looks above carry them), no part counts, no drawings. S, M and L in capitals, as a named exception to the lowercase rule.</p>{HOME_KITS}</section>
-<section><h2>the kit in the shop</h2><p class="intro">here the detail lives, once each: what it builds, what is in the box, the price.</p>{SHOP}</section>
 </body></html>'''
 (HERE / 'index.html').write_text(page)
 print('written', len(page))

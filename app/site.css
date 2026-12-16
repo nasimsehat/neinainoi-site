@@ -533,3 +533,8 @@ body > main{flex:1 0 auto}
 /* shop tabs: S M L in the reading face, smaller than the title */
 .kitpick .size,.kitpick .size[aria-pressed=true]{font:500 32px/1 Geist}
 .wall-sec .way{font:500 32px/1.1 Geist;letter-spacing:0}.wall-sec .way[aria-pressed=true]{text-decoration-thickness:4px;text-underline-offset:6px}
+/* the kit name sits in the reading face, well under the section title */
+.kc-head .letter{font:500 32px/1 Geist !important;letter-spacing:0 !important;color:var(--ink)}
+.kc-head:hover .letter{color:var(--loud)}
+.kc-foot{justify-content:flex-end}
+.kc.m .kc-head .letter{color:var(--ink)}.kc .kc-head:hover .letter{color:var(--loud)}
