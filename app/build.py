@@ -235,11 +235,9 @@ def kit_book(k):
 
 
 def kit_compare(k):
-    s = k['size']
-    return (f'<article class="kc {s}">'
-            f'<a class="kc-head" href="shop.html#kit-{s}"><span class="letter">{kit_name(k)}</span><span class="mono">{e(k["says"].split(". ", 1)[1])}</span></a>'
-            f'{kit_book(k)}'
-            f'<div class="kc-foot"><span class="mono">{k["count"] * 3} parts</span><span class="mono">{e(k["price"])}</span></div></article>')
+    """The home row: the size, what it makes, the price. The detail is on the shop."""
+    return (f'<a class="kr" href="shop.html#kit-{k["size"]}"><span class="kn">{e(k["name"])}</span>'
+            f'<span class="kd">{e(k["says"].split(". ", 1)[1])}</span><span class="kp mono">{e(k["price"])}</span></a>')
 
 
 def c_url(c):
@@ -287,7 +285,7 @@ def way_img(w):
     return next(x for x in DATA['wall'] if x['way'] == w)
 
 
-WAYS = ''.join(f'<li><button type="button" class="way" data-way-pick="{e(w).replace(" ", "-")}" data-img="{way_img(w)["img"]}" data-no="{way_img(w)["no"]}" aria-pressed="{"true" if i == 0 else "false"}">{e(w)}</button></li>'
+WAYS = ''.join(f'<li><button type="button" class="way" data-way-pick="{e(w).replace(" ", "-")}" data-img="{way_img(w)["img"]}" data-no="{way_img(w)["no"]}" aria-pressed="false">{e(w)}</button></li>'
                for i, (w, _) in enumerate(DATA['ways']))
 W0 = DATA['ways'][0][0]
 WAY_PHOTO = (f'<a class="way-photo" href="wall.html#{e(W0).replace(" ", "-")}" data-way-photo><img src="{way_img(W0)["img"]}" alt="a look, worn {e(W0)}" loading="lazy">'
@@ -322,19 +320,15 @@ page('index.html', 'neinainoi', f'''
 
 <section class="sec">
   <h2 class="big">kits</h2>{cjk("kits")}
-  <div class="compare">{"".join(kit_compare(k) for k in K)}</div>
-</section>
-
-<section class="sec worlds-sec">
-  <div class="way-text"><h2 class="big">which one are you?</h2>{cjk("which")}
-  <p class="lead">the same look, worn by different people, says different things. <a href="wall.html">see how people wear it</a></p>
-  <ul class="ways" role="group" aria-label="ways of wearing it">{WAYS}</ul></div>
-  {WAY_PHOTO}
+  <div class="krow">{"".join(kit_compare(k) for k in K)}</div>
+  <p class="mono krow-more"><a href="shop.html#kits">see what each one builds</a></p>
 </section>
 
 <section class="sec wall-sec">
   <h2 class="big">the wall</h2>{cjk("wall")}
-  <p class="mono" style="margin:12px 0 24px">made by you. numbered by us. tag @nei.nai.noi. <a href="wall.html">see the wall</a></p>
+  <p class="lead">the same look, worn by different people, says different things. made by you, numbered by us. tag @nei.nai.noi</p>
+  <ul class="ways" role="group" aria-label="who wears it">{WAYS}</ul>
+  <p class="mono wall-more"><a href="wall.html">see the wall</a></p>
   <div class="wall">{"".join(wall_item(x) for x in DATA["wall"])}</div>
   <div class="challenge"><span class="mono">this week</span><p class="big">{e(CH["title"])}</p><span class="mono">{e(CH["tag"])}  until {e(CH["until"])}</span></div>
 </section>
@@ -416,7 +410,7 @@ page('shop.html', 'shop, neinainoi', f'''
 <section class="sec" id="kits">
   <h2 class="big">kits</h2>
   <div class="kitpick">
-    <div class="sizes" role="group" aria-label="kit">{"".join(f'<button class="size" data-size="{k["size"]}" aria-pressed="{"true" if k["size"] == "m" else "false"}">{kit_name(k)}</button>' for k in K)}</div>
+    <div class="sizes" role="group" aria-label="kit">{"".join(f'<button class="size" data-size="{k["size"]}" aria-pressed="{"true" if k["size"] == "m" else "false"}">{e(k["name"])}</button>' for k in K)}</div>
     <div>{"".join(f"""<div class="detail" id="kit-{k['size']}" data-kit="{k['size']}" {'' if k['size'] == 'm' else 'hidden'}>
       <div class="board" aria-label="what {kit_name(k)} can make">{''.join(f'<figure><div class="drawing">{drawing(x[1])}</div><figcaption class="mono">{e(x[1])}</figcaption></figure>' for x in k['becomes'] if x[0] == 'draw')}</div>
       <div class="kit-info">

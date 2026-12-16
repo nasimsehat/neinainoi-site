@@ -517,3 +517,19 @@ body > main{flex:1 0 auto}
 .foot{flex-wrap:wrap;overflow:visible;row-gap:12px}
 .board .drawing{width:clamp(110px,14vw,190px);height:clamp(140px,18vw,240px);display:flex;align-items:flex-end;justify-content:center}
 .way-photo img{max-height:78vh}
+
+/* 16 dec, second round. home kits: one quiet row, the size, what it makes, the price */
+.krow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:28px}
+.kr{display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:18px 20px 22px 0;border-bottom:1px solid var(--ink);min-height:150px;color:var(--ink);text-decoration:none}
+.kr+.kr{padding-left:20px;border-left:1px solid var(--chrome)}
+.kr:hover .kn,.kr:focus-visible .kn{color:var(--loud)}
+.kn{font:500 32px/1 var(--body,Geist)}.kd{font-size:17px}.kp{font-size:14px}
+.krow-more,.wall-more{margin:20px 0 0}
+@media (max-width:760px){.krow{grid-template-columns:1fr}.kr+.kr{padding-left:0;border-left:0}.kr{min-height:0}}
+/* the wall took in "which one are you": its three words filter the photographs */
+.wall-sec .ways{flex-direction:row;flex-wrap:wrap;gap:4px 32px;margin:20px 0 8px}
+.wall-sec .wall{margin-top:28px}
+.wall figure[hidden]{display:none}
+/* shop tabs: S M L in the reading face, smaller than the title */
+.kitpick .size,.kitpick .size[aria-pressed=true]{font:500 32px/1 Geist}
+.wall-sec .way{font:500 32px/1.1 Geist;letter-spacing:0}.wall-sec .way[aria-pressed=true]{text-decoration-thickness:4px;text-underline-offset:6px}
